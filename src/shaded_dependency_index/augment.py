@@ -35,12 +35,14 @@ def _spec_at_least(doc: dict[str, Any], major: int, minor: int) -> bool:
     return (ma, mi) >= (major, minor)
 
 
-def augment(doc: dict[str, Any], index: Index) -> tuple[dict[str, Any], int]:
+def augment(doc: dict[str, Any], index: Index, flat: bool = False) -> tuple[dict[str, Any], int]:
     """A copy of the SBOM with the embedded libraries (identified versions only) and their advisories added; and the
     number of components added. Components already nested with the same purl are not added twice; the components added
     are not looked up again (an embedded library that is itself indexed would repeat the outer jar's findings).
     Advisories of ties (no version, all candidates affected) are attached to the component that embeds the copy.
-    `vulnerabilities` need CycloneDX 1.4: older SBOMs get the components only."""
+    `vulnerabilities` need CycloneDX 1.4: older SBOMs get the components only.
+    With `flat`, the embedded libraries become top-level components with a `dependencies` entry from the component that
+    embeds them (for tools that read only top-level components, such as Trivy)."""
     out = json.loads(json.dumps(doc))  # a deep copy without recursion limits (json's C code handles the nesting we read)
     vulns: dict[str, list[str]] = {}
     tie_notes: dict[tuple[str, str], str] = {}
@@ -51,6 +53,7 @@ def augment(doc: dict[str, Any], index: Index) -> tuple[dict[str, Any], int]:
     if isinstance(meta, dict) and isinstance(meta.get("component"), dict):
         stack.append(([meta["component"]], "metadata/component"))
     with_properties = _spec_at_least(out, 1, 3)
+    depends: dict[str, list[str]] = {}
     while stack:
         components, path = stack.pop()
         if not isinstance(components, list):
@@ -68,10 +71,17 @@ def augment(doc: dict[str, Any], index: Index) -> tuple[dict[str, Any], int]:
             given = comp.get("bom-ref")
             ref = given if isinstance(given, str) else f"{path}/{i}:{purl}"
             comp.setdefault("bom-ref", ref)
-            nested = comp.setdefault("components", [])
-            if not isinstance(nested, list):
-                continue
-            have = {n.get("purl") for n in nested if isinstance(n, dict)}
+            if flat:
+                top = out.setdefault("components", [])
+                if not isinstance(top, list):
+                    continue
+                nested = top
+                have = {n.get("bom-ref") for n in top if isinstance(n, dict)}
+            else:
+                nested = comp.setdefault("components", [])
+                if not isinstance(nested, list):
+                    continue
+                have = {n.get("purl") for n in nested if isinstance(n, dict)}
             for e in entry.embedded:
                 if e.version is None:
                     for adv in e.advisories:
@@ -79,13 +89,28 @@ def augment(doc: dict[str, Any], index: Index) -> tuple[dict[str, Any], int]:
                         tie_notes[(adv, ref)] = f"{e.name}, one of {', '.join(e.candidates)}"
                     continue
                 new = _component(ref, e, with_properties)
-                if new["purl"] in have:
+                key = new["bom-ref"] if flat else new["purl"]
+                if key in have:
                     continue
                 nested.append(new)
-                have.add(new["purl"])
+                have.add(key)
                 added += 1
+                if flat:
+                    depends.setdefault(ref, []).append(new["bom-ref"])
                 for adv in e.advisories:
                     vulns.setdefault(adv, []).append(new["bom-ref"])
+    if depends:
+        deps = out.setdefault("dependencies", [])
+        if isinstance(deps, list):
+            by_ref = {d.get("ref"): d for d in deps if isinstance(d, dict)}
+            for parent, children in depends.items():
+                d = by_ref.get(parent)
+                if d is None:
+                    d = {"ref": parent, "dependsOn": []}
+                    deps.append(d)
+                on = d.setdefault("dependsOn", [])
+                if isinstance(on, list):
+                    on.extend(c for c in children if c not in on)
     if vulns and _spec_at_least(out, 1, 4):
         existing = out.setdefault("vulnerabilities", [])
         if isinstance(existing, list):

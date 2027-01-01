@@ -215,3 +215,14 @@ def test_second_review_fixes(tmp_path, capsys):
     empty = tmp_path / "e.txt"
     empty.write_text("")
     assert main(["--index", str(p), str(empty)]) == 2
+
+
+def test_flat_augmentation(tmp_path):
+    idx = Index.load(write_index(tmp_path))
+    doc = {"bomFormat": "CycloneDX", "specVersion": "1.6", "components": [{"bom-ref": "hive", "purl": "pkg:maven/org.apache.hive/hive-exec@4.0.1"}],
+           "dependencies": [{"ref": "hive", "dependsOn": []}]}
+    new, added = augment(doc, idx, flat=True)
+    assert added == 3 and len(new["components"]) == 4 and "components" not in new["components"][0]
+    assert new["dependencies"] == [{"ref": "hive", "dependsOn": [c["bom-ref"] for c in new["components"][1:]]}]
+    again, added2 = augment(new, idx, flat=True)
+    assert added2 == 0 and len(again["components"]) == 4 and len(again["dependencies"][0]["dependsOn"]) == 3

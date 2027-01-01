@@ -8,6 +8,8 @@ or `mvn dependency:tree` output, or a list of purls / group:artifact:version lin
   --all           list every embedded library (default: those with advisories)
   --cyclonedx OUT write the CycloneDX SBOM given as FILE with the embedded libraries added (nested components with
                   purls, and their advisories as vulnerabilities)
+  --flat          with --cyclonedx: embedded libraries as top-level components with a dependency from the jar that
+                  embeds them, instead of nested components (for tools that read only top-level components: Trivy)
   --index PATH    use another index file (index.jsonl[.gz])
   --latest-index  download the index as last rebuilt (daily) from the project's repository instead of the snapshot
                   shipped with this version (kept in ~/.cache/shaded-dependency-index; used when a later download
@@ -55,7 +57,7 @@ def main(argv: list[str] | None = None) -> int:
             opts[a] = args[i + 1]
             i += 2
             continue
-        if a in ("--json", "--all", "--latest-index"):
+        if a in ("--json", "--all", "--latest-index", "--flat"):
             flags.add(a)
         elif a.startswith("-") and a != "-":
             return _usage(f"unknown option {a}")
@@ -129,7 +131,7 @@ def main(argv: list[str] | None = None) -> int:
         if not isinstance(doc, dict) or doc.get("bomFormat") != "CycloneDX":
             print(f"shaded-dependency-index: --cyclonedx: {f} is not a CycloneDX JSON SBOM", file=sys.stderr)
             return 2
-        new, added = augment(doc, index)
+        new, added = augment(doc, index, flat="--flat" in flags)
         try:
             with open(opts["--cyclonedx"], "w", encoding="utf-8") as out:
                 json.dump(new, out, indent=2)
