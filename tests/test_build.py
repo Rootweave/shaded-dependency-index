@@ -70,3 +70,35 @@ def test_package_data_rejects_unexpected_text():
             raise AssertionError(f"accepted {field}={value!r}")
         except ValueError:
             pass
+
+
+def _load(name):
+    spec_ = importlib.util.spec_from_file_location(name, Path(__file__).parent.parent / "scripts" / f"{name}.py")
+    assert spec_ and spec_.loader
+    mod = importlib.util.module_from_spec(spec_)
+    spec_.loader.exec_module(mod)
+    return mod
+
+
+def test_merge_and_promote(tmp_path):
+    import json
+    merge, promote = _load("merge_index"), _load("promote_seeds")
+    a, b = tmp_path / "a.jsonl", tmp_path / "b.jsonl"
+    a.write_text(json.dumps({"group": "g", "artifact": "x", "version": "1", "embedded": []}) + "\n")
+    b.write_text(json.dumps({"group": "g", "artifact": "x", "version": "1", "embedded": [{"group": "l", "artifact": "m"}]}) + "\n"
+                 + json.dumps({"group": "g", "artifact": "y", "version": "2", "classifier": "all", "embedded": []}) + "\n")
+    out = tmp_path / "out.jsonl"
+    assert merge.main([str(out), str(a), str(b)]) == 0
+    rows = [json.loads(line) for line in out.read_text().splitlines()]
+    assert len(rows) == 2 and rows[0]["embedded"]  # the later file wins
+    disc = tmp_path / "d.tsv"
+    disc.write_text("g\tx\t\t1\t9\ng\ty\tall\t2\t3\n")
+    targets = tmp_path / "t.tsv"
+    assert promote.main(["targets", str(disc), str(targets), "--top", "1"]) == 0
+    assert targets.read_text() == "g\tx\t1\n"
+    seeds = tmp_path / "seeds.tsv"
+    seeds.write_text("# seeds\n")
+    assert promote.main(["seeds", str(out), str(disc), str(seeds)]) == 0
+    assert seeds.read_text().splitlines()[-1] == "g\tx"  # y embeds nothing
+    assert promote.main(["seeds", str(out), str(disc), str(seeds)]) == 0
+    assert seeds.read_text().count("g\tx") == 1  # not twice
