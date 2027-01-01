@@ -11,7 +11,9 @@ to data/seeds.tsv."""
 
 from __future__ import annotations
 
+import http.client
 import json
+import os
 import sys
 import time
 import urllib.error
@@ -62,13 +64,32 @@ def candidates(pages: int) -> dict[tuple[str, str, str], str]:
     return {k: v for k, (v, _) in out.items()}
 
 
-def dependents(group: str, artifact: str, version: str) -> int:
-    name = urllib.parse.quote(f"{group}:{artifact}", safe="")
-    url = f"https://api.deps.dev/v3alpha/systems/maven/packages/{name}/versions/{urllib.parse.quote(version, safe='')}:dependents"
-    try:
-        return int(get(url).get("dependentCount") or 0)
-    except urllib.error.HTTPError:
-        return 0
+class DepsDev:
+    """deps.dev's dependents count over one kept-alive HTTPS connection, backing off on HTTP 429."""
+
+    def __init__(self) -> None:
+        self.conn = http.client.HTTPSConnection("api.deps.dev", timeout=60)
+
+    def dependents(self, group: str, artifact: str, version: str) -> int:
+        name = urllib.parse.quote(f"{group}:{artifact}", safe="")
+        path = f"/v3alpha/systems/maven/packages/{name}/versions/{urllib.parse.quote(version, safe='')}:dependents"
+        for attempt in range(6):
+            try:
+                self.conn.request("GET", path, headers=UA)
+                r = self.conn.getresponse()
+                body = r.read()
+            except (OSError, http.client.HTTPException):
+                self.conn.close()
+                self.conn = http.client.HTTPSConnection("api.deps.dev", timeout=60)
+                time.sleep(2 * (attempt + 1))
+                continue
+            if r.status == 200:
+                return int(json.loads(body).get("dependentCount") or 0)
+            if r.status in (429, 500, 502, 503):
+                time.sleep(min(60, 5 * 2 ** attempt))
+                continue
+            return 0  # 404: unknown to deps.dev
+        return -1  # not answered: reported, not counted
 
 
 def main(argv: list[str]) -> int:
@@ -77,23 +98,37 @@ def main(argv: list[str]) -> int:
         return 2
     minimum = int(argv[argv.index("--min-dependents") + 1]) if "--min-dependents" in argv else 1
     pages = int(argv[argv.index("--pages") + 1]) if "--pages" in argv else 10
-    found = candidates(pages)
-    print(f"{len(found)} candidates", flush=True)
+    cand_path = argv[0] + ".candidates"
+    if os.path.exists(cand_path):
+        found = {}
+        for line in open(cand_path, encoding="utf-8"):
+            g, a, c, v = line.rstrip("\n").split("\t")
+            found[(g, a, c)] = v
+    else:
+        found = candidates(pages)
+        with open(cand_path, "w", encoding="utf-8") as f:
+            for (g, a, c), v in sorted(found.items()):
+                f.write(f"{g}\t{a}\t{c}\t{v}\n")
+    print(f"{len(found)} candidates (saved in {cand_path})", flush=True)
+    api = DepsDev()
     rows = []
+    unanswered = 0
     # Dependents are counted for the artifact (the classifier variant has no separate count).
     counts: dict[tuple[str, str, str], int] = {}
-    for (g, a, c), v in sorted(found.items()):
+    for k, ((g, a, c), v) in enumerate(sorted(found.items())):
         key = (g, a, v)
         if key not in counts:
-            counts[key] = dependents(g, a, v)
-            time.sleep(0.1)
+            counts[key] = api.dependents(g, a, v)
+            unanswered += counts[key] < 0
         if counts[key] >= minimum:
             rows.append((counts[key], g, a, c, v))
+        if k % 250 == 0:
+            print(f"{k}/{len(found)} looked up, {len(rows)} kept, {unanswered} unanswered", flush=True)
     rows.sort(key=lambda r: (-r[0], r[1], r[2], r[3]))
     with open(argv[0], "w", encoding="utf-8") as f:
         for n, g, a, c, v in rows:
             f.write(f"{g}\t{a}\t{c}\t{v}\t{n}\n")
-    print(f"{len(rows)} with at least {minimum} dependents -> {argv[0]}")
+    print(f"{len(rows)} with at least {minimum} dependents -> {argv[0]} ({unanswered} not answered by deps.dev)")
     return 0
 
 
