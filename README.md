@@ -53,9 +53,12 @@ org.apache.flink:flink-shaded-jackson:2.22.2-22.0 embeds:
 ```
 
 `--cyclonedx OUT` writes the SBOM back with each embedded library as a
-component nested under the artifact that embeds it (with its purl, so
-Dependency-Track, Grype and osv-scanner match it themselves) and its
-advisories as `vulnerabilities` (CycloneDX 1.4 or later). A copy whose
+component nested under the artifact that embeds it, with its purl, and its
+advisories as `vulnerabilities` (CycloneDX 1.4 or later). SBOM scanners then
+match the embedded libraries themselves: on the SBOM of the example above,
+Grype 0.124.0 reports 0 matches before and 41 after (34 advisories), and
+osv-scanner 2.8.1 0 vulnerabilities before and 33 after (checked
+2027-01-01; Dependency-Track not checked yet). A copy whose
 version is a tie between releases ("one of") is not added as a component;
 the advisories that apply to all of its candidate releases are attached to
 the component that embeds it.
