@@ -10,6 +10,8 @@
    with a read-only token. Each relocated or unrelocated copy of a known library becomes an embedded entry; modules of
    multi-artifact libraries (Netty, Jetty, gRPC, Bouncy Castle, ...) one by one; modules that resolve to one artifact
    merged; the artifact itself left out. A 4-hour job has a 150-minute scan budget; what is left waits for the next run.
+   Maven Central is a shared service: 3 scans at a time, a pause before each download, shaded-jar-audit backs off on
+   HTTP 429, and the build stops starting scans at the first 429 (the rest waits for the next run).
 3. **Evidence rules**: a version is recorded when shaded-jar-audit claims it (most identical classes, at least half of
    the copy's classes, more than any other release) or fills it from the library's other modules (marked
    `version_from`), and at least 5 classes are identical. Ties keep their candidates and no version.

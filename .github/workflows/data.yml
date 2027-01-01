@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           repository: Rootweave/shaded-jar-audit
-          ref: 526729842a13b6ae6bf8b94f7fc7aca444c9eef7  # v0.2.1 (checked out from git, not from PyPI)
+          ref: 6511fa4253fd1ed1ea0849d8affeef12c886c6a9  # v0.2.1 + 429 backoff (checked out from git, not from PyPI)
           path: shaded-jar-audit
           persist-credentials: false
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
@@ -48,7 +48,7 @@ jobs:
         run: |
           mkdir -p ../work
           python3 -I scripts/select_targets.py data/seeds.tsv ../work/targets.tsv --latest 3 --backfill 2 --index data/index.jsonl || echo "::warning::some seeds could not be read"
-          python3 -I scripts/build_index.py ../work/targets.tsv data/index.jsonl --jars ../work/jars --jobs 4 --budget-minutes 150 --tool "shaded-jar-audit@$(git -C ../shaded-jar-audit rev-parse --short=12 HEAD)" --sja "uv run --project ../shaded-jar-audit shaded-jar-audit" || echo "::warning::some artifacts could not be scanned"
+          python3 -I scripts/build_index.py ../work/targets.tsv data/index.jsonl --jars ../work/jars --jobs 3 --budget-minutes 150 --tool "shaded-jar-audit@$(git -C ../shaded-jar-audit rev-parse --short=12 HEAD)" --sja "uv run --project ../shaded-jar-audit shaded-jar-audit" || echo "::warning::some artifacts could not be scanned"
           python3 -I scripts/refresh_advisories.py data/index.jsonl
           python3 -I scripts/package_data.py data/index.jsonl src/shaded_dependency_index/data/index.jsonl.gz
           uv run --with pytest==9.2.0 pytest -q

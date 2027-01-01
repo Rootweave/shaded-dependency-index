@@ -17,6 +17,7 @@ import os
 import shlex
 import subprocess
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -105,6 +106,7 @@ def scan(group: str, artifact: str, version: str, classifier: str, jars: str, sj
     url = f"{CENTRAL}/{group.replace('.', '/')}/{artifact}/{version}/{name}"
     path = os.path.join(jars, name)
     if not os.path.exists(path):
+        time.sleep(1)  # a polite pace towards Maven Central
         data = fetch(url)
         expected = fetch(url + ".sha1", 60).decode().split()[0].strip().lower()
         if hashlib.sha1(data).hexdigest() != expected:
@@ -160,10 +162,12 @@ def main(argv: list[str]) -> int:
     started = time.monotonic()
     skipped = 0
 
+    stop = threading.Event()  # set at the first HTTP 429: Maven Central asks us to slow down
+
     def one(t: tuple[str, str, str, str]) -> dict | None:
         nonlocal skipped
         g, a, v, c = t
-        if budget is not None and time.monotonic() - started > budget:
+        if stop.is_set() or (budget is not None and time.monotonic() - started > budget):
             skipped += 1  # left for the next run (not a failure)
             return {}
         try:
@@ -171,6 +175,11 @@ def main(argv: list[str]) -> int:
             print(f"scanned {g}:{a}:{v}{':' + c if c else ''}", flush=True)
             return rec
         except urllib.error.HTTPError as e:
+            if e.code == 429:
+                stop.set()
+                print(f"STOPPING at {g}:{a}:{v}: Maven Central answered 429 (too many requests); the rest waits for the next run", file=sys.stderr, flush=True)
+                skipped += 1
+                return {}
             if e.code == 404:  # no such jar (e.g. a classifier that later releases do not publish): not a failure
                 print(f"skipped {g}:{a}:{v}{':' + c if c else ''}: no jar on Maven Central", flush=True)
                 skipped += 1
@@ -178,6 +187,9 @@ def main(argv: list[str]) -> int:
             print(f"FAILED {g}:{a}:{v}{':' + c if c else ''}: {e}", file=sys.stderr, flush=True)
             return None
         except Exception as e:  # noqa: BLE001 - one artifact's failure must not stop the build; reported and counted
+            if "HTTP 429" in str(e):  # inside shaded-jar-audit's lookups
+                stop.set()
+                print(f"STOPPING at {g}:{a}:{v}: Maven Central answered 429 during the scan", file=sys.stderr, flush=True)
             print(f"FAILED {g}:{a}:{v}{':' + c if c else ''}: {e}", file=sys.stderr, flush=True)
             return None
 
