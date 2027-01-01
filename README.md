@@ -60,7 +60,7 @@ version is a tie between releases ("one of") is not added as a component;
 the advisories that apply to all of its candidate releases are attached to
 the component that embeds it.
 
-The index so far: the latest 3 releases of 52 seed artifacts (`data/seeds.tsv`),
+The index so far: the latest 3 releases of 52 seed artifacts (68 seeds now; `data/seeds.tsv`),
 scanned with shaded-jar-audit 0.2 (50 libraries, relocated or not); the
 daily workflow adds new releases and 2 older ones per artifact and run, and
 refreshes the advisories.
