@@ -18,6 +18,7 @@ import shlex
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -157,6 +158,14 @@ def main(argv: list[str]) -> int:
             rec = scan(g, a, v, c, jars, sja)
             print(f"scanned {g}:{a}:{v}{':' + c if c else ''}", flush=True)
             return rec
+        except urllib.error.HTTPError as e:
+            if e.code == 404:  # no such jar (e.g. a classifier that later releases do not publish): not a failure
+                print(f"skipped {g}:{a}:{v}{':' + c if c else ''}: no jar on Maven Central", flush=True)
+                nonlocal skipped
+                skipped += 1
+                return {}
+            print(f"FAILED {g}:{a}:{v}{':' + c if c else ''}: {e}", file=sys.stderr, flush=True)
+            return None
         except Exception as e:  # noqa: BLE001 - one artifact's failure must not stop the build; reported and counted
             print(f"FAILED {g}:{a}:{v}{':' + c if c else ''}: {e}", file=sys.stderr, flush=True)
             return None
@@ -184,7 +193,7 @@ def main(argv: list[str]) -> int:
             if len(new) % 10 == 0:
                 save()
     save()
-    print(f"{len(new)} scanned, {failures} failed, {skipped} left for the next run (time budget), {len(existing)} records in {index_path}")
+    print(f"{len(new)} scanned, {failures} failed, {skipped} skipped (time budget or no jar), {len(existing)} records in {index_path}")
     return 1 if failures else 0
 
 
