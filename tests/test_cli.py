@@ -17,6 +17,8 @@ RECORD = {
          "advisories": ["GHSA-cccc"]},
         {"group": "com.google.code.gson", "artifact": "gson", "version": "2.11.0", "candidates": [],
          "relocated_under": "x/", "classes": 200, "identical": 199, "metadata": True, "advisories": []},
+        {"group": "io.netty", "artifact": "netty-handler", "version": "4.1.1", "candidates": [], "version_from": "the library's other modules",
+         "relocated_under": "", "classes": 10, "identical": 9, "metadata": False, "advisories": ["GHSA-dddd"]},
     ],
 }
 
@@ -73,6 +75,7 @@ def test_cli_text_json_and_exit_status(tmp_path, capsys):
     out = capsys.readouterr().out
     assert "jackson-databind 2.9.5 (relocated under org/apache/calcite/avatica/, 790/815 classes identical, no Maven metadata in the jar): GHSA-aaaa, GHSA-bbbb" in out
     assert "guava one of 19.0, 20.0" in out and "gson" not in out
+    assert "io.netty:netty-handler 4.1.1 (version from the library's other modules, not relocated, 9/10 classes identical" in out
     assert "3 Maven components; 1 in the index" in out and "1 more are versions of indexed artifacts" in out
     assert main(["--index", idx, "--all", str(deps)]) == 1
     assert "gson 2.11.0" in capsys.readouterr().out
@@ -97,10 +100,10 @@ def test_cyclonedx_augmentation(tmp_path, capsys):
            "components": [{"bom-ref": "hive", "purl": "pkg:maven/org.apache.hive/hive-exec@4.0.1"},
                           {"purl": "pkg:maven/foo/bar@1"}]}
     new, added = augment(doc, idx)
-    assert added == 2 and "components" not in doc["components"][0]  # the input is not modified
+    assert added == 3 and "components" not in doc["components"][0]  # the input is not modified
     nested = new["components"][0]["components"]
-    assert [n["purl"] for n in nested] == ["pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.9.5", "pkg:maven/com.google.code.gson/gson@2.11.0"]
-    assert {v["id"] for v in new["vulnerabilities"]} == {"GHSA-aaaa", "GHSA-bbbb"}
+    assert [n["purl"] for n in nested] == ["pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.9.5", "pkg:maven/com.google.code.gson/gson@2.11.0", "pkg:maven/io.netty/netty-handler@4.1.1"]
+    assert {v["id"] for v in new["vulnerabilities"]} == {"GHSA-aaaa", "GHSA-bbbb", "GHSA-dddd"}
     assert new["vulnerabilities"][0]["affects"] == [{"ref": nested[0]["bom-ref"]}]
     # Applying it twice adds nothing.
     again, added2 = augment(new, idx)
@@ -110,5 +113,5 @@ def test_cyclonedx_augmentation(tmp_path, capsys):
     sbom.write_text(json.dumps(doc))
     out = tmp_path / "out.json"
     assert main(["--index", str(tmp_path / "index.jsonl"), "--cyclonedx", str(out), str(sbom)]) == 1
-    assert len(json.loads(out.read_text())["components"][0]["components"]) == 2
-    assert "2 embedded components added" in capsys.readouterr().err
+    assert len(json.loads(out.read_text())["components"][0]["components"]) == 3
+    assert "3 embedded components added" in capsys.readouterr().err

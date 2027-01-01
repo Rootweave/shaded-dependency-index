@@ -33,6 +33,8 @@ class Embedded:
     identical: int = 0
     metadata: bool = False
     advisories: tuple[str, ...] = ()
+    #: Set when the version comes from the library's other modules (the module's own classes tie on it).
+    version_from: str = ""
 
     @property
     def name(self) -> str:
@@ -54,7 +56,7 @@ def _entry(obj: dict[str, object]) -> Entry | None:
         for e in obj.get("embedded") or []:  # type: ignore[attr-defined]
             emb.append(Embedded(str(e["group"]), str(e["artifact"]), e.get("version"), tuple(e.get("candidates") or ()),
                                 str(e.get("relocated_under") or ""), int(e.get("classes") or 0), int(e.get("identical") or 0),
-                                bool(e.get("metadata")), tuple(e.get("advisories") or ())))
+                                bool(e.get("metadata")), tuple(e.get("advisories") or ()), str(e.get("version_from") or "")))
         return Entry(coord, tuple(emb), str(obj.get("scanned") or ""), str(obj.get("tool") or ""))
     except (KeyError, TypeError, ValueError, AttributeError):
         return None

@@ -86,7 +86,8 @@ def main(argv: list[str] | None = None) -> int:
                            "embedded": [] if entry is None else [
                                {"library": emb.name, "version": emb.version, "candidates": list(emb.candidates),
                                 "relocated_under": emb.relocated_under, "classes": emb.classes, "identical": emb.identical,
-                                "maven_metadata_in_jar": emb.metadata, "advisories": list(emb.advisories)}
+                                "maven_metadata_in_jar": emb.metadata, "advisories": list(emb.advisories),
+                                "version_from": emb.version_from or None}
                                for emb in entry.embedded]})
     if "--cyclonedx" in opts and not failed:
         f = files[0]
@@ -118,6 +119,8 @@ def main(argv: list[str] | None = None) -> int:
             for x in shown:
                 version = x["version"] or ("one of " + ", ".join(x["candidates"][:4]) + (" ..." if len(x["candidates"]) > 4 else "") if x["candidates"] else "(version not identified)")
                 where = f"relocated under {x['relocated_under']}" if x["relocated_under"] else "not relocated"
+                if x["version_from"]:
+                    where = f"version from {x['version_from']}, " + where
                 meta = "" if x["maven_metadata_in_jar"] else ", no Maven metadata in the jar"
                 ids = f": {', '.join(x['advisories'])}" if x["advisories"] else ""
                 print(f"  {x['library']} {version} ({where}, {x['identical']}/{x['classes']} classes identical{meta}){ids}")
