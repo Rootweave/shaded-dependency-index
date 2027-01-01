@@ -3,7 +3,7 @@
 Usage: python3 -I scripts/build_index.py TARGETS.tsv INDEX.jsonl [--jars DIR] [--sja "COMMAND"]
 
 TARGETS.tsv: group<TAB>artifact<TAB>version[<TAB>classifier] per line. Each jar is downloaded from Maven Central
-(checked against its .sha1), scanned with `COMMAND --json JAR` (default: shaded-jar-audit), and its record replaces
+(checked against its .sha1), scanned with `COMMAND --json --unrelocated JAR` (default: shaded-jar-audit, 0.2 or later), and its record replaces
 any earlier record of the same coordinate in INDEX.jsonl (other records are kept). Ties between releases get the
 advisories that apply to every candidate (OSV querybatch)."""
 
@@ -48,8 +48,35 @@ def osv_batch(pairs: list[tuple[str, str]]) -> dict[tuple[str, str], set[str]]:
     return out
 
 
+#: Fewest identical classes for a version (or tie) to be recorded: a module of one or two classes matches many
+#: releases by chance (a netty-codec-xml "copy" of 1 class tied 4.2.x releases inside a Netty 4.1 copy).
+MIN_IDENTICAL = 5
+
+
 def records_from_sja(rows: list[dict]) -> list[dict]:
-    """shaded-jar-audit --json rows -> embedded entries (modules of multi-artifact libraries one by one)."""
+    """shaded-jar-audit --json rows -> embedded entries (modules of multi-artifact libraries one by one; modules that
+    resolve to the same artifact and version under the same prefix merged)."""
+    out = _units(rows)
+    merged: dict[tuple, dict] = {}
+    for e in out:
+        key = (e["group"], e["artifact"], e["version"], tuple(e["candidates"]), e["relocated_under"])
+        if key in merged:
+            m = merged[key]
+            m["classes"] += e["classes"]
+            m["identical"] += e["identical"]
+            m["advisories"] = sorted(set(m["advisories"]) | set(e["advisories"]))
+        else:
+            merged[key] = dict(e)
+    result = []
+    for e in merged.values():
+        if e["identical"] < MIN_IDENTICAL:
+            e.update(version=None, candidates=[], advisories=[], note="too few identical classes to identify")
+            e.pop("version_from", None)
+        result.append(e)
+    return result
+
+
+def _units(rows: list[dict]) -> list[dict]:
     out = []
     for r in rows:
         units = r.get("modules") or [r]
@@ -85,14 +112,15 @@ def scan(group: str, artifact: str, version: str, classifier: str, jars: str, sj
             f.write(data)
         os.replace(path + ".tmp", path)
     sha1 = hashlib.sha1(open(path, "rb").read()).hexdigest()
-    proc = subprocess.run([*sja, "--json", path], capture_output=True, text=True, timeout=3600)
+    proc = subprocess.run([*sja, "--json", "--unrelocated", path], capture_output=True, text=True, timeout=3600)
     if proc.returncode == 2:
         raise RuntimeError(f"shaded-jar-audit failed on {name}: {proc.stderr.strip()[-500:]}")
     rows = json.loads(proc.stdout)
     version_out = subprocess.run([*sja, "--version"], capture_output=True, text=True).stdout.strip()
     return {"group": group, "artifact": artifact, "version": version, "classifier": classifier, "sha1": sha1,
             "scanned": datetime.date.today().isoformat(), "tool": f"shaded-jar-audit {version_out}",
-            "embedded": records_from_sja(rows)}
+            # Not the artifact itself (its own classes are found as an unrelocated copy when it is a library).
+            "embedded": [e for e in records_from_sja(rows) if (e["group"], e["artifact"]) != (group, artifact)]}
 
 
 def tie_advisories(records: list[dict]) -> None:
