@@ -43,9 +43,10 @@ def from_purl(purl: str) -> Coordinate | None:
     if not m:
         return None
     group, artifact, version = (urllib.parse.unquote(x) for x in m.group(1, 2, 3))
-    qualifiers = urllib.parse.parse_qs(m.group(4) or "")
+    # Qualifier keys are case-insensitive (purl spec: lowercased).
+    qualifiers = {k.lower(): v for k, v in urllib.parse.parse_qs(m.group(4) or "").items()}
     classifier = qualifiers.get("classifier", [""])[0]
-    if qualifiers.get("type", ["jar"])[0] not in ("jar", "bundle", "maven-plugin"):
+    if qualifiers.get("type", ["jar"])[0] not in ("jar", "bundle", "maven-plugin", "test-jar"):
         return None
     return Coordinate(group, artifact, version, classifier) if _valid(group, artifact, version, classifier) else None
 

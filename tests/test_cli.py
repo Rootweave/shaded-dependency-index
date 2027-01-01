@@ -206,6 +206,12 @@ def test_second_review_fixes(tmp_path, capsys):
     lst.write_text("org.apache.hive:hive-exec:4.0.1\n")
     assert main(["--index", str(p), str(lst)]) == 0
     assert "its all jar is and embeds libraries with advisories" in capsys.readouterr().out
+    u16 = tmp_path / "u16.txt"
+    u16.write_text("org.apache.hive:hive-exec:jar:all:4.0.1\n", encoding="utf-16")
+    assert main(["--index", str(p), str(u16)]) == 1
+    capsys.readouterr()
+    assert from_purl("pkg:maven/a/b@1?Classifier=core") == Coordinate("a", "b", "1", "core")
+    assert from_purl("pkg:maven/a/b@1?type=test-jar") == Coordinate("a", "b", "1")
     empty = tmp_path / "e.txt"
     empty.write_text("")
     assert main(["--index", str(p), str(empty)]) == 2

@@ -88,8 +88,10 @@ def main(argv: list[str] | None = None) -> int:
             if f == "-":
                 text = sys.stdin.read(MAX_INPUT + 1)
             else:
-                with open(f, encoding="utf-8-sig") as fh:
-                    text = fh.read(MAX_INPUT + 1)
+                with open(f, "rb") as fb:
+                    raw = fb.read(MAX_INPUT + 1)
+                # UTF-16 with a byte order mark (Windows PowerShell 5 writes it), else UTF-8 (with or without one).
+                text = raw.decode("utf-16") if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else raw.decode("utf-8-sig")
             if len(text) > MAX_INPUT:
                 raise ValueError(f"larger than {MAX_INPUT // (1024 * 1024)} MB")
         except (OSError, UnicodeDecodeError, ValueError) as e:
