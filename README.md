@@ -73,15 +73,15 @@ that other projects depend on, per deps.dev); those that embed libraries
 become seeds. Scanned with shaded-jar-audit 0.2.2 (50 libraries, relocated
 or not); advisories refreshed every run.
 
-On 2027-01-01 after the first runs: 472 artifact versions of 124
-artifacts, 372 of them embedding known libraries, 295 embedding libraries
-with OSV advisories - 8,313 advisory findings, none of which OSV lists
-under the embedding artifact's own coordinates (8 of the 295 have
+On 2027-01-01 after the first runs: 804 artifact versions of 274
+artifacts, 589 of them embedding known libraries, 484 embedding libraries
+with OSV advisories - 13,062 advisory findings, none of which OSV lists
+under the embedding artifact's own coordinates (16 of the 484 have
 advisories of their own; none of them is one of the embedded libraries'
 advisories).
 
-Precision (`.github/workflows/measure.yml`, 2027-01-01): 56 of those
-artifact versions publish a CycloneDX SBOM on Maven Central. Of the
+Precision (`.github/workflows/measure.yml`, 2027-01-01, on the first 472
+versions): 56 of those artifact versions publish a CycloneDX SBOM on Maven Central. Of the
 embedded libraries the index identified in them that the SBOM lists, 729 of
 808 single copies have the SBOM's version (90.2%); for 188 libraries with
 several copies, the SBOM's version is among them for 186. Of the 81 that
