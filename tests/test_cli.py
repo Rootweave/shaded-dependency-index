@@ -103,7 +103,9 @@ def test_cyclonedx_augmentation(tmp_path, capsys):
     assert added == 3 and "components" not in doc["components"][0]  # the input is not modified
     nested = new["components"][0]["components"]
     assert [n["purl"] for n in nested] == ["pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.9.5", "pkg:maven/com.google.code.gson/gson@2.11.0", "pkg:maven/io.netty/netty-handler@4.1.1"]
-    assert {v["id"] for v in new["vulnerabilities"]} == {"GHSA-aaaa", "GHSA-bbbb", "GHSA-dddd"}
+    assert {v["id"] for v in new["vulnerabilities"]} == {"GHSA-aaaa", "GHSA-bbbb", "GHSA-cccc", "GHSA-dddd"}
+    tie = next(v for v in new["vulnerabilities"] if v["id"] == "GHSA-cccc")
+    assert tie["affects"] == [{"ref": "hive"}] and "guava, one of 19.0, 20.0" in tie["properties"][0]["value"]
     assert new["vulnerabilities"][0]["affects"] == [{"ref": nested[0]["bom-ref"]}]
     # Applying it twice adds nothing.
     again, added2 = augment(new, idx)
@@ -142,3 +144,32 @@ def test_fetch_latest_checks_the_download(tmp_path, monkeypatch):
         except (ValueError, OSError, EOFError):
             pass
     assert len(Index.load(path)) == 1  # the good copy is kept
+
+
+def test_augment_does_not_look_up_what_it_added_and_respects_old_spec_versions(tmp_path):
+    inner = {"group": "com.google.guava", "artifact": "guava", "version": "20.0", "classifier": "",
+             "embedded": [{"group": "x", "artifact": "y", "version": "1", "relocated_under": "p/", "classes": 9, "identical": 9,
+                           "advisories": ["GHSA-yyyy"]}]}
+    outer = {"group": "a", "artifact": "fat", "version": "1", "classifier": "",
+             "embedded": [{"group": "com.google.guava", "artifact": "guava", "version": "20.0", "relocated_under": "q/",
+                           "classes": 9, "identical": 9, "advisories": ["GHSA-gggg"]}]}
+    idx = Index(read([json.dumps(inner), json.dumps(outer)]))
+    doc = {"bomFormat": "CycloneDX", "specVersion": "1.6", "components": [{"bom-ref": "fat", "purl": "pkg:maven/a/fat@1"}]}
+    new, added = augment(doc, idx)
+    assert added == 1 and [n["purl"] for n in new["components"][0]["components"]] == ["pkg:maven/com.google.guava/guava@20.0"]
+    assert "components" not in new["components"][0]["components"][0]
+    old = dict(doc, specVersion="1.2")
+    new, added = augment(old, idx)
+    assert added == 1 and "vulnerabilities" not in new
+
+
+def test_output_escapes_control_characters_and_reads_bom(tmp_path, capsys):
+    rec = json.loads(json.dumps(RECORD))
+    rec["embedded"][0]["relocated_under"] = "evil\x1b[2J/"
+    p = tmp_path / "i.jsonl"
+    p.write_text(json.dumps(rec) + "\n")
+    deps = tmp_path / "bom.json"
+    deps.write_text("﻿" + json.dumps({"bomFormat": "CycloneDX", "components": [{"purl": "pkg:maven/org.apache.hive/hive-exec@4.0.1"}]}), encoding="utf-8")
+    assert main(["--index", str(p), str(deps)]) == 1
+    out = capsys.readouterr().out
+    assert "\x1b" not in out and "evil\\x1b[2J/" in out

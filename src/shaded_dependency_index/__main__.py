@@ -10,7 +10,8 @@ output, or a list of purls / group:artifact:version lines ("-" reads standard in
                   purls, and their advisories as vulnerabilities)
   --index PATH    use another index file (index.jsonl[.gz])
   --latest-index  download the index as last rebuilt (daily) from the project's repository instead of the snapshot
-                  shipped with this version (cached in ~/.cache/shaded-dependency-index)
+                  shipped with this version (kept in ~/.cache/shaded-dependency-index; used when a later download
+                  fails)
 
 Exit status: 0 no embedded library with advisories, 1 some, 2 a file could not be read or wrong usage."""
 
@@ -22,10 +23,16 @@ from typing import Any
 
 from . import __version__
 from .augment import augment
-from .index import Index, fetch_latest
+from .index import Index, cached_latest, fetch_latest
 from .inputs import parse
 
 HELP = __doc__ or ""
+MAX_INPUT = 512 * 1024 * 1024
+
+
+def _safe(text: object) -> str:
+    """Printable text only (index fields come from names inside third-party jars)."""
+    return "".join(ch if ch.isprintable() else f"\\x{ord(ch):02x}" for ch in str(text))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -61,7 +68,14 @@ def main(argv: list[str] | None = None) -> int:
         return _usage("--cyclonedx takes exactly one CycloneDX input file")
     try:
         if "--latest-index" in flags and "--index" not in opts:
-            opts["--index"] = str(fetch_latest())
+            try:
+                opts["--index"] = str(fetch_latest())
+            except (OSError, ValueError, EOFError) as e:
+                cached = cached_latest()
+                if cached is None:
+                    raise
+                print(f"shaded-dependency-index: could not download the latest index ({e}); using the copy downloaded earlier", file=sys.stderr)
+                opts["--index"] = str(cached)
         index = Index.load(opts.get("--index"))
     except (OSError, ValueError, EOFError) as e:
         print(f"shaded-dependency-index: cannot read the index: {e}", file=sys.stderr)
@@ -71,8 +85,14 @@ def main(argv: list[str] | None = None) -> int:
     texts: dict[str, str] = {}
     for f in files:
         try:
-            text = sys.stdin.read() if f == "-" else open(f, encoding="utf-8").read()
-        except (OSError, UnicodeDecodeError) as e:
+            if f == "-":
+                text = sys.stdin.read(MAX_INPUT + 1)
+            else:
+                with open(f, encoding="utf-8-sig") as fh:
+                    text = fh.read(MAX_INPUT + 1)
+            if len(text) > MAX_INPUT:
+                raise ValueError(f"larger than {MAX_INPUT // (1024 * 1024)} MB")
+        except (OSError, UnicodeDecodeError, ValueError) as e:
             print(f"shaded-dependency-index: {f}: {e}", file=sys.stderr)
             failed = True
             continue
@@ -119,7 +139,7 @@ def main(argv: list[str] | None = None) -> int:
             shown = [x for x in r["embedded"] if "--all" in flags or x["advisories"]]
             if not shown:
                 continue
-            print(f"{r['coordinate']} embeds:")
+            print(f"{_safe(r['coordinate'])} embeds:")
             for x in shown:
                 version = x["version"] or ("one of " + ", ".join(x["candidates"][:4]) + (" ..." if len(x["candidates"]) > 4 else "") if x["candidates"] else "(version not identified)")
                 where = f"relocated under {x['relocated_under']}" if x["relocated_under"] else "not relocated"
@@ -127,7 +147,7 @@ def main(argv: list[str] | None = None) -> int:
                     where = f"version from {x['version_from']}, " + where
                 meta = "" if x["maven_metadata_in_jar"] else ", no Maven metadata in the jar"
                 ids = f": {', '.join(x['advisories'])}" if x["advisories"] else ""
-                print(f"  {x['library']} {version} ({where}, {x['identical']}/{x['classes']} classes identical{meta}){ids}")
+                print(_safe(f"  {x['library']} {version} ({where}, {x['identical']}/{x['classes']} classes identical{meta}){ids}"))
         total = len(report)
         indexed = sum(1 for r in report if r["indexed"])
         pending = sum(1 for r in report if r["other_versions_indexed"])

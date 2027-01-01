@@ -13,6 +13,7 @@ clearly; "advisories" then holds the advisories that apply to every candidate (n
 from __future__ import annotations
 
 import gzip
+import io
 import json
 import os
 import urllib.request
@@ -102,27 +103,47 @@ class Index:
         """The index shipped with the package, or a file (index.jsonl or index.jsonl.gz)."""
         if path is None:
             data = resources.files("shaded_dependency_index").joinpath("data/index.jsonl.gz").read_bytes()
-            return cls(read(gzip.decompress(data).decode("utf-8").splitlines()))
+            return cls(read(_gunzip(data).splitlines()))
         p = Path(path)
         raw = p.read_bytes()
-        text = gzip.decompress(raw).decode("utf-8") if raw[:2] == b"\x1f\x8b" else raw.decode("utf-8")
+        text = _gunzip(raw) if raw[:2] == b"\x1f\x8b" else raw.decode("utf-8")
         return cls(read(text.splitlines()))
 
 
 LATEST_URL = "https://raw.githubusercontent.com/Rootweave/shaded-dependency-index/main/src/shaded_dependency_index/data/index.jsonl.gz"
 MAX_INDEX = 256 * 1024 * 1024
+MAX_INDEX_TEXT = 2 * 1024 * 1024 * 1024
+
+
+def _gunzip(data: bytes) -> str:
+    """Decompressed text, at most MAX_INDEX_TEXT bytes (a small download must not expand without bound)."""
+    with gzip.GzipFile(fileobj=io.BytesIO(data)) as g:
+        text = g.read(MAX_INDEX_TEXT + 1)
+    if len(text) > MAX_INDEX_TEXT:
+        raise ValueError("the index expands beyond 2 GB")
+    return text.decode("utf-8")
+
+
+def _cache_dir() -> Path:
+    return Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "shaded-dependency-index"
+
+
+def cached_latest(cache: Path | None = None) -> Path | None:
+    """The index downloaded by an earlier --latest-index, if any."""
+    p = (cache if cache is not None else _cache_dir()) / "index.jsonl.gz"
+    return p if p.is_file() else None
 
 
 def fetch_latest(cache: Path | None = None, url: str = LATEST_URL) -> Path:
     """Downloads the index the data workflow last committed (it is rebuilt daily; releases ship a snapshot) into the
     cache (default ~/.cache/shaded-dependency-index) and returns its path. The download must be a gzip file of valid
     records before it replaces the cached copy."""
-    base = cache if cache is not None else Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "shaded-dependency-index"
+    base = cache if cache is not None else _cache_dir()
     with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "shaded-dependency-index"}), timeout=120) as r:
         data = r.read(MAX_INDEX + 1)
     if len(data) > MAX_INDEX:
         raise ValueError("the index download is too large")
-    text = gzip.decompress(data).decode("utf-8")
+    text = _gunzip(data)
     lines = [line for line in text.splitlines() if line.strip()]
     if sum(1 for _ in read(lines)) != len(lines):
         raise ValueError("the downloaded index has unreadable records")

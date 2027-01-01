@@ -33,13 +33,43 @@ shaded-dependency-index will be:
 
 ## On `main` so far
 
-- The CLI (`uv run shaded-dependency-index FILE... [--json] [--all]
-  [--cyclonedx OUT]`) with CycloneDX/SPDX JSON, Gradle lockfile,
-  `mvn dependency:list` and coordinate-list inputs.
-- The build: seed artifacts (`data/seeds.tsv`), their latest releases,
-  scanned with shaded-jar-audit 0.2 (50 libraries, relocated or not), advisories
-  refreshed daily (`.github/workflows/data.yml`). The packaged index is still
-  empty; the first build is being checked.
+```
+uv run shaded-dependency-index bom.json            # CycloneDX or SPDX JSON, gradle.lockfile,
+                                                   # `mvn dependency:list` output, purls, g:a:v lines
+uv run shaded-dependency-index bom.json --cyclonedx bom-with-embedded.json
+```
+
+Example (a CycloneDX SBOM listing `org.apache.hive:hive-exec:4.2.1` and
+`org.apache.flink:flink-shaded-jackson:2.22.2-22.0`, excerpt):
+
+```
+org.apache.hive:hive-exec:4.2.1 embeds:
+  com.fasterxml.jackson.core:jackson-databind 2.16.1 (relocated under org/apache/hive/, 698/778 classes identical, no Maven metadata in the jar): GHSA-3pjw-73gf-8qr5, ...
+  com.google.guava:guava 22.0 (relocated under org/apache/hive/, 1811/1862 classes identical): GHSA-5mg8-w23w-74h3, GHSA-7g45-4rm6-3mm3, ...
+  org.apache.thrift:libthrift 0.16.0 (not relocated, 250/250 classes identical, no Maven metadata in the jar): GHSA-6h9h-5c4r-fqgf, ...
+  org.apache.thrift:libthrift one of 0.19.0, 0.20.0, 0.21.0 (relocated under shaded/parquet/, 66/73 classes identical, no Maven metadata in the jar): ...
+org.apache.flink:flink-shaded-jackson:2.22.2-22.0 embeds:
+  com.fasterxml.jackson.core:jackson-databind 2.22.2 (relocated under org/apache/flink/shaded/jackson2/, 731/812 classes identical, no Maven metadata in the jar): ...
+```
+
+`--cyclonedx OUT` writes the SBOM back with each embedded library as a
+component nested under the artifact that embeds it (with its purl, so
+Dependency-Track, Grype and osv-scanner match it themselves) and its
+advisories as `vulnerabilities` (CycloneDX 1.4 or later). A copy whose
+version is a tie between releases ("one of") is not added as a component;
+the advisories that apply to all of its candidate releases are attached to
+the component that embeds it.
+
+The index so far: the latest 3 releases of 52 seed artifacts (`data/seeds.tsv`),
+scanned with shaded-jar-audit 0.2 (50 libraries, relocated or not); the
+daily workflow adds new releases and 2 older ones per artifact and run, and
+refreshes the advisories.
+
+Measured on that index (2027-01-01, `scripts/measure_coverage.py`,
+`scripts/measure_precision.py`):
+
+- MEASURE_COVERAGE
+- MEASURE_PRECISION
 
 Design: [docs/design.md](docs/design.md). Why, who needs it, and what exists today: [docs/why.md](docs/why.md).
 

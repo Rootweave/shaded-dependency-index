@@ -57,9 +57,10 @@ def main(argv: list[str]) -> int:
             failures += 1
             print(f"FAILED {g}:{a}: {e}", file=sys.stderr)
             continue
-        picked = [v for v in vs[-latest:] if (g, a, v, c) not in have]
+        newest = vs[-latest:] if latest > 0 else []
+        picked = [v for v in newest if (g, a, v, c) not in have]
         # Older releases, newest first, a few per run: the index grows backwards over the days.
-        older = [v for v in reversed(vs[:-latest] if latest else vs) if (g, a, v, c) not in have][:backfill]
+        older = [v for v in reversed(vs[:len(vs) - len(newest)]) if (g, a, v, c) not in have][:backfill]
         for v in picked + older:
             rows.append("\t".join([g, a, v] + ([c] if c else [])))
     with open(out, "w", encoding="utf-8") as f:

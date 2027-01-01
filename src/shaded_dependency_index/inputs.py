@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import re
 import urllib.parse
+from collections.abc import Iterator
 from dataclasses import dataclass
 
 
@@ -51,6 +52,12 @@ def from_gav(text: str) -> Coordinate | None:
     """Maven's coordinate order: group:artifact:version, group:artifact:type:version,
     group:artifact:type:classifier:version, each optionally followed by :scope (as `mvn dependency:list` prints them)."""
     parts = text.strip().split(":")
+    # `mvn dependency:list -DoutputAbsoluteArtifactFilename` appends the jar's path (possibly with a drive letter):
+    # everything from the first segment that looks like a path is not part of the coordinates.
+    for k, part in enumerate(parts):
+        if "/" in part or "\\" in part or (k >= 4 and len(part) == 1 and part.isalpha()):
+            parts = parts[:k]
+            break
     if len(parts) == 3:
         g, a, v, c = parts[0], parts[1], parts[2], ""
     elif len(parts) == 4:
@@ -82,11 +89,12 @@ def parse(text: str) -> tuple[str, list[Coordinate]]:
 
 
 def _parse(text: str) -> tuple[str, list[Coordinate]]:
+    text = text.lstrip("\ufeff")  # a UTF-8 byte order mark (some Windows tools write one)
     stripped = text.lstrip()
     if stripped.startswith("{"):
         try:
             doc = json.loads(text)
-        except ValueError:
+        except (ValueError, RecursionError):  # not JSON, or nested too deeply to read
             return "unknown", []
         if isinstance(doc, dict) and doc.get("bomFormat") == "CycloneDX":
             return "CycloneDX", list(_cyclonedx(doc))
@@ -112,24 +120,31 @@ def _parse(text: str) -> tuple[str, list[Coordinate]]:
 
 
 def _cyclonedx(doc: dict[str, object]) -> list[Coordinate]:
+    """Purls of metadata.component and all components, nested ones included, in document order - iteratively (SBOMs
+    from untrusted sources can nest deeply)."""
     out: list[Coordinate] = []
-
-    def walk(components: object) -> None:
-        if not isinstance(components, list):
-            return
-        for comp in components:
-            if not isinstance(comp, dict):
-                continue
-            purl = comp.get("purl")
-            c = from_purl(purl) if isinstance(purl, str) else None
-            if c:
-                out.append(c)
-            walk(comp.get("components"))
-
+    stack: list[Iterator[object]] = []
+    roots = doc.get("components")
+    if isinstance(roots, list):
+        stack.append(iter(roots))
     meta = doc.get("metadata")
     if isinstance(meta, dict) and isinstance(meta.get("component"), dict):
-        walk([meta["component"]])
-    walk(doc.get("components"))
+        stack.append(iter([meta["component"]]))  # on top: read first
+    while stack:
+        try:
+            comp = next(stack[-1])
+        except StopIteration:
+            stack.pop()
+            continue
+        if not isinstance(comp, dict):
+            continue
+        purl = comp.get("purl")
+        c = from_purl(purl) if isinstance(purl, str) else None
+        if c:
+            out.append(c)
+        children = comp.get("components")
+        if isinstance(children, list):
+            stack.append(iter(children))
     return out
 
 

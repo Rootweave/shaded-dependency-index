@@ -56,10 +56,17 @@ def records_from_sja(rows: list[dict]) -> list[dict]:
             m["classes"] += e["classes"]
             m["identical"] += e["identical"]
             m["advisories"] = sorted(set(m["advisories"]) | set(e["advisories"]))
+            m["also_as"] = sorted(set(m["also_as"]) | set(e["also_as"]))
+            m["metadata"] = m["metadata"] or e["metadata"]
+            # A merged version came from elsewhere only if every part's did.
+            if "version_from" not in e:
+                m.pop("version_from", None)
         else:
             merged[key] = dict(e)
     result = []
     for e in merged.values():
+        if not e["also_as"]:
+            del e["also_as"]
         if e["identical"] < MIN_IDENTICAL:
             e.update(version=None, candidates=[], advisories=[], note="too few identical classes to identify")
             e.pop("version_from", None)
@@ -82,13 +89,13 @@ def _units(rows: list[dict]) -> list[dict]:
             # The name advisories may also be filed under (okhttp for okhttp-jvm, netty-codec-compression for netty-codec).
             other = (r["library"] if u.get("artifact") else None) if u is r else u.get("module")
             out.append({
-                **({"also_as": other} if other and other != name and not other.endswith(":*") else {}),
+                "also_as": [other] if other and other != name and not other.endswith(":*") else [],
                 "group": group, "artifact": artifact, "version": version,
                 "candidates": [] if version else list(u.get("candidates") or []),
                 "relocated_under": r["prefix"], "classes": u.get("classes", r["classes"]), "identical": identical,
                 "metadata": bool(version and version in (r.get("metadata_versions") or [])),
                 "advisories": sorted(u.get("advisories") or []) if version else [],
-                **({"version_from": "the library's other modules"} if u.get("from") else {}),
+                **({"version_from": str(u["from"])} if u.get("from") else {}),
             })
     return out
 
@@ -107,7 +114,11 @@ def scan(group: str, artifact: str, version: str, classifier: str, jars: str, sj
         os.replace(path + ".tmp", path)
     sha1 = hashlib.sha1(open(path, "rb").read()).hexdigest()
     proc = subprocess.run([*sja, "--json", "--unrelocated", path], capture_output=True, text=True, timeout=3600)
-    if proc.returncode == 2:
+    warnings = [line[len("warning: "):] for line in proc.stderr.splitlines() if line.startswith("warning: ")]
+    # Exit 2: failed lookups (Maven Central, OSV: "warning: https://...") make the result incomplete - no record;
+    # unreadable entries inside the jar (nested jars too deep, corrupt entries) are kept as the record's warnings.
+    lookups_failed = any(w.startswith("https://") for w in warnings)
+    if proc.returncode == 2 and (lookups_failed or not proc.stdout.strip().startswith("[")):
         raise RuntimeError(f"shaded-jar-audit failed on {name}: {proc.stderr.strip()[-500:]}")
     rows = json.loads(proc.stdout)
     if not KEEP_JARS:
@@ -115,6 +126,7 @@ def scan(group: str, artifact: str, version: str, classifier: str, jars: str, sj
     label = TOOL or "shaded-jar-audit " + subprocess.run([*sja, "--version"], capture_output=True, text=True).stdout.strip()
     return {"group": group, "artifact": artifact, "version": version, "classifier": classifier, "sha1": sha1,
             "scanned": datetime.date.today().isoformat(), "tool": label,
+            **({"warnings": [w[:300] for w in warnings[:20]]} if warnings else {}),
             # Not the artifact itself (its own classes are found as an unrelocated copy when it is a library).
             "embedded": [e for e in records_from_sja(rows) if (e["group"], e["artifact"]) != (group, artifact)]}
 

@@ -22,9 +22,15 @@ def test_sja_rows_become_entries_merged_and_with_minimum_evidence():
     got = build.records_from_sja(rows)
     codec, xml, okhttp, guava = got
     assert (codec["artifact"], codec["classes"], codec["identical"], codec["advisories"]) == ("netty-codec", 9, 9, ["A", "B"])
+    assert codec["also_as"] == ["io.netty:netty-codec-compression"] and "version_from" not in codec
     assert xml["version"] is None and xml["advisories"] == [] and "too few" in xml["note"]
     assert (okhttp["artifact"], okhttp["relocated_under"], okhttp["candidates"], okhttp["identical"]) == ("okhttp-jvm", "", ["5.5.0", "5.5.1"], 335)
-    assert guava["metadata"] is True and guava["advisories"] == ["G"]
+    assert guava["metadata"] is True and guava["advisories"] == ["G"] and "also_as" not in guava
+    assert okhttp["also_as"] == ["com.squareup.okhttp3:okhttp"]
+    meta = build.records_from_sja([{"library": "com.fasterxml.woodstox:woodstox-core", "prefix": "p/", "classes": 205,
+                                    "metadata_versions": ["5.4.0"], "version": "5.4.0", "from": "the jar's Maven metadata",
+                                    "scores": [["5.4.0", 177], ["6.0.0", 196]], "advisories": []}])[0]
+    assert (meta["identical"], meta["version_from"]) == (177, "the jar's Maven metadata")
 
 
 def test_refresh_uses_both_names_and_ties():
@@ -33,7 +39,7 @@ def test_refresh_uses_both_names_and_ties():
     refresh = importlib.util.module_from_spec(spec2)
     spec2.loader.exec_module(refresh)
     records = [{"embedded": [
-        {"group": "com.squareup.okhttp3", "artifact": "okhttp-jvm", "also_as": "com.squareup.okhttp3:okhttp", "version": "5.0.0", "advisories": []},
+        {"group": "com.squareup.okhttp3", "artifact": "okhttp-jvm", "also_as": ["com.squareup.okhttp3:okhttp"], "version": "5.0.0", "advisories": []},
         {"group": "g", "artifact": "a", "version": None, "candidates": ["1", "2"], "advisories": ["OLD"]},
         {"group": "g", "artifact": "b", "version": None, "candidates": [], "advisories": ["OLD"]}]}]
     answers = {("com.squareup.okhttp3:okhttp-jvm", "5.0.0"): set(), ("com.squareup.okhttp3:okhttp", "5.0.0"): {"O"},
@@ -45,3 +51,22 @@ def test_refresh_uses_both_names_and_ties():
 def test_all_scripts_compile():
     for path in (Path(__file__).parent.parent / "scripts").glob("*.py"):
         compile(path.read_text(), str(path), "exec")
+
+
+def test_package_data_rejects_unexpected_text():
+    spec3 = importlib.util.spec_from_file_location("package_data", Path(__file__).parent.parent / "scripts" / "package_data.py")
+    assert spec3 and spec3.loader
+    pkg = importlib.util.module_from_spec(spec3)
+    spec3.loader.exec_module(pkg)
+    import json
+    good = {"group": "g", "artifact": "a", "version": "1", "embedded": [{"group": "x", "artifact": "y", "version": "2",
+            "relocated_under": "p/q$/", "advisories": ["GHSA-1"], "also_as": ["x:z"]}]}
+    pkg.check(json.dumps(good), 1)
+    for field, value in (("relocated_under", "p/\x1b]0;x\x07"), ("advisories", ["GHSA-1; rm"]), ("also_as", ["nocolon"]), ("candidates", ["1 2"])):
+        bad = json.loads(json.dumps(good))
+        bad["embedded"][0][field] = value
+        try:
+            pkg.check(json.dumps(bad), 1)
+            raise AssertionError(f"accepted {field}={value!r}")
+        except ValueError:
+            pass

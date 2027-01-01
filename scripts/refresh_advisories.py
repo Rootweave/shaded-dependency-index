@@ -17,7 +17,8 @@ from osvquery import osv_batch  # noqa: E402
 
 
 def names(e: dict) -> list[str]:
-    return list(dict.fromkeys([f"{e['group']}:{e['artifact']}"] + ([e["also_as"]] if e.get("also_as") else [])))
+    also = e.get("also_as") or []
+    return list(dict.fromkeys([f"{e['group']}:{e['artifact']}"] + ([also] if isinstance(also, str) else list(also))))
 
 
 def refresh(records: list[dict], query=osv_batch) -> int:

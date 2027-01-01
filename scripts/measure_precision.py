@@ -68,7 +68,8 @@ def main(argv: list[str]) -> int:
             if e.get("version"):
                 by_name.setdefault(f"{e['group']}:{e['artifact']}", []).append(e)
         for name, copies in by_name.items():
-            names = [name] + ([copies[0]["also_as"]] if copies[0].get("also_as") else [])
+            also = copies[0].get("also_as") or []
+            names = [name] + ([also] if isinstance(also, str) else list(also))
             listed = set().union(*(comps.get(n, set()) for n in names))
             versions = {e["version"] for e in copies}
             if not listed:
