@@ -33,7 +33,7 @@ as Avatica's Jackson inside hive-exec) are counted separately, not as errors.
 
 ## Known limits
 
-- Only libraries in shaded-jar-audit's table (24 widely shaded libraries) are found.
+- Only libraries in shaded-jar-audit's table (50 widely embedded libraries) are found.
 - Only seed artifacts are indexed; an artifact that is not in the index gets no answer (the CLI says how many
   components were found in the index).
 - Jars over 400 MB are not downloaded (software.amazon.awssdk:bundle).

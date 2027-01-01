@@ -29,7 +29,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           repository: Rootweave/shaded-jar-audit
-          ref: 18b532b2b7330d71a90e81426852be5bcf84bbe9  # main after v0.1.0: + --unrelocated
+          ref: 6b46c1d602f71f2ea317d9cfd07e62b0c0d2909f  # main after v0.1.0: + --unrelocated, 50 libraries
           path: shaded-jar-audit
           persist-credentials: false
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
