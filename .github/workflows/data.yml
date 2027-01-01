@@ -32,7 +32,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           repository: Rootweave/shaded-jar-audit
-          ref: 6511fa4253fd1ed1ea0849d8affeef12c886c6a9  # v0.2.1 + 429 backoff (checked out from git, not from PyPI)
+          ref: 7fb8cfca6884ea8193e99ba964afce8738212de4  # v0.2.2 (checked out from git, not from PyPI)
           path: shaded-jar-audit
           persist-credentials: false
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0

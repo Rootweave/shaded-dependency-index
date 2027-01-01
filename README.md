@@ -63,14 +63,23 @@ version is a tie between releases ("one of") is not added as a component;
 the advisories that apply to all of its candidate releases are attached to
 the component that embeds it.
 
-The index so far: the latest 3 releases of 52 seed artifacts (68 seeds now; `data/seeds.tsv`),
-scanned with shaded-jar-audit 0.2.1 (50 libraries, relocated or not); the
-daily workflow adds new releases and 2 older ones per artifact and run,
-scans 60 more of 1,193 discovered fat-jar candidates per run (those that
-embed libraries become seeds), and refreshes the advisories.
+The index grows daily: seed artifacts (`data/seeds.tsv`) are followed release
+by release (new releases, and 2 older ones per artifact and run), and each
+run scans the latest release of 60 more of 1,193 discovered fat-jar
+candidates (artifacts named or classified shaded/standalone/bundle/uber/all
+that other projects depend on, per deps.dev); those that embed libraries
+become seeds. Scanned with shaded-jar-audit 0.2.2 (50 libraries, relocated
+or not); advisories refreshed every run.
 
-Measured on that index (2027-01-01, `scripts/measure_coverage.py`,
-`scripts/measure_precision.py`):
+On 2027-01-01 after the first runs: 472 artifact versions of 124
+artifacts, 372 of them embedding known libraries, 295 embedding libraries
+with OSV advisories - 8,313 advisory findings, none of which OSV lists
+under the embedding artifact's own coordinates (8 of the 295 have
+advisories of their own; none of them is one of the embedded libraries'
+advisories).
+
+Measured on the first 154 artifact versions (52 seed artifacts, 2027-01-01,
+`scripts/measure_coverage.py`, `scripts/measure_precision.py`):
 
 - Of 154 indexed artifact versions (52 artifacts), 136 embed at least one
   known library and 92 embed libraries with OSV advisories - 2,322
