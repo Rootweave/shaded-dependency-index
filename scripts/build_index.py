@@ -1,6 +1,6 @@
 """Scans Maven artifact versions with shaded-jar-audit and writes index records.
 
-Usage: python3 -I scripts/build_index.py TARGETS.tsv INDEX.jsonl [--jars DIR] [--sja "COMMAND"] [--jobs N] [--keep-jars]
+Usage: python3 -I scripts/build_index.py TARGETS.tsv INDEX.jsonl [--jars DIR] [--sja "COMMAND"] [--jobs N] [--keep-jars] [--budget-minutes M]
 
 TARGETS.tsv: group<TAB>artifact<TAB>version[<TAB>classifier] per line. Each jar is downloaded from Maven Central
 (checked against its .sha1), scanned with `COMMAND --json --unrelocated JAR` (default: shaded-jar-audit, 0.2 or later), and its record replaces
@@ -17,6 +17,7 @@ import os
 import shlex
 import subprocess
 import sys
+import time
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -140,8 +141,16 @@ def main(argv: list[str]) -> int:
             continue
         todo.append((parts[0], parts[1], parts[2], parts[3] if len(parts) > 3 else ""))
 
+    budget = float(argv[argv.index("--budget-minutes") + 1]) * 60 if "--budget-minutes" in argv else None
+    started = time.monotonic()
+    skipped = 0
+
     def one(t: tuple[str, str, str, str]) -> dict | None:
+        nonlocal skipped
         g, a, v, c = t
+        if budget is not None and time.monotonic() - started > budget:
+            skipped += 1  # left for the next run (not a failure)
+            return {}
         try:
             rec = scan(g, a, v, c, jars, sja)
             print(f"scanned {g}:{a}:{v}{':' + c if c else ''}", flush=True)
@@ -150,18 +159,30 @@ def main(argv: list[str]) -> int:
             print(f"FAILED {g}:{a}:{v}{':' + c if c else ''}: {e}", file=sys.stderr, flush=True)
             return None
 
+    def save() -> None:
+        with open(index_path + ".tmp", "w", encoding="utf-8") as f:
+            for key in sorted(existing):
+                f.write(json.dumps(existing[key], sort_keys=True) + "\n")
+        os.replace(index_path + ".tmp", index_path)
+
+    new: list[dict] = []
+    failures = 0
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, jobs)) as pool:
-        results = list(pool.map(one, todo))
-    new = [r for r in results if r is not None]
-    failures = len(results) - len(new)
-    refresh(new)
-    for r in new:
-        existing[(r["group"], r["artifact"], r["version"], r["classifier"])] = r
-    with open(index_path + ".tmp", "w", encoding="utf-8") as f:
-        for key in sorted(existing):
-            f.write(json.dumps(existing[key], sort_keys=True) + "\n")
-    os.replace(index_path + ".tmp", index_path)
-    print(f"{len(new)} scanned, {failures} failed, {len(existing)} records in {index_path}")
+        for fut in concurrent.futures.as_completed([pool.submit(one, t) for t in todo]):
+            rec = fut.result()
+            if rec is None:
+                failures += 1
+                continue
+            if not rec:
+                continue
+            refresh([rec])
+            new.append(rec)
+            existing[(rec["group"], rec["artifact"], rec["version"], rec["classifier"])] = rec
+            # Progress survives a time limit: written every 10 records.
+            if len(new) % 10 == 0:
+                save()
+    save()
+    print(f"{len(new)} scanned, {failures} failed, {skipped} left for the next run (time budget), {len(existing)} records in {index_path}")
     return 1 if failures else 0
 
 

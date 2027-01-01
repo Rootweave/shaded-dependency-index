@@ -1,0 +1,90 @@
+name: data
+
+# Daily: scans the newest releases of the seed artifacts (data/seeds.tsv) that the index does not have yet, with
+# shaded-jar-audit checked out at a pinned commit; refreshes the advisories of every record from OSV; checks the index
+# and writes the packaged copy (src/shaded_dependency_index/data/index.jsonl.gz); commits both when they changed.
+# Two jobs: "build" parses untrusted jars from Maven Central with a read-only token; "commit" only writes the
+# resulting files back (with the write token), rebasing on concurrent pushes.
+on:
+  schedule:
+    - cron: "50 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: data
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          path: shaded-dependency-index
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: Rootweave/shaded-jar-audit
+          ref: 18b532b2b7330d71a90e81426852be5bcf84bbe9  # main after v0.1.0: + --unrelocated
+          path: shaded-jar-audit
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+        with:
+          python-version: "3.14"
+      # Release jars of the embedded libraries (immutable, from Maven Central), kept between runs.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: ~/.cache/shaded-jar-audit
+          key: sja-cache-${{ github.run_id }}
+          restore-keys: sja-cache-
+      - name: Scan new releases, refresh advisories, package
+        working-directory: shaded-dependency-index
+        run: |
+          mkdir -p ../work
+          python3 -I scripts/select_targets.py data/seeds.tsv ../work/targets.tsv --latest 3 --index data/index.jsonl || echo "::warning::some seeds could not be read"
+          python3 -I scripts/build_index.py ../work/targets.tsv data/index.jsonl --jars ../work/jars --jobs 4 --budget-minutes 150 --sja "uv run --project ../shaded-jar-audit shaded-jar-audit" || echo "::warning::some artifacts could not be scanned"
+          python3 -I scripts/refresh_advisories.py data/index.jsonl
+          python3 -I scripts/package_data.py data/index.jsonl src/shaded_dependency_index/data/index.jsonl.gz
+          uv run --with pytest==9.2.0 pytest -q
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: data
+          path: |
+            shaded-dependency-index/data/index.jsonl
+            shaded-dependency-index/src/shaded_dependency_index/data/index.jsonl.gz
+          if-no-files-found: error
+
+  commit:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          name: data
+          path: work/data
+      - name: Check the index again and commit it if it changed
+        run: |
+          cp work/data/data/index.jsonl data/index.jsonl
+          python3 -I scripts/package_data.py data/index.jsonl src/shaded_dependency_index/data/index.jsonl.gz
+          cmp src/shaded_dependency_index/data/index.jsonl.gz work/data/src/shaded_dependency_index/data/index.jsonl.gz
+          rm -rf work
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/index.jsonl src/shaded_dependency_index/data/index.jsonl.gz
+          if git diff --cached --quiet; then echo "data unchanged"; exit 0; fi
+          git commit -m "Data: $(date -u +%Y-%m-%d)"
+          # Pushes to main during the build: rebase on them (data/ is written only by this workflow).
+          for i in 1 2 3; do
+            if git pull --rebase --quiet origin main && git push --quiet origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          exit 1

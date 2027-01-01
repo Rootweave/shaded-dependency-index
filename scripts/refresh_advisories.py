@@ -8,7 +8,6 @@ when OSV cannot be read (the index then keeps yesterday's advisories)."""
 
 from __future__ import annotations
 
-import datetime
 import json
 import os
 import sys
@@ -51,10 +50,8 @@ def main(argv: list[str]) -> int:
     path = argv[0]
     records = [json.loads(line) for line in open(path, encoding="utf-8") if line.strip()]
     changed = refresh(records)
-    today = datetime.date.today().isoformat()
     with open(path + ".tmp", "w", encoding="utf-8") as f:
         for r in records:
-            r["advisories_checked"] = today
             f.write(json.dumps(r, sort_keys=True) + "\n")
     os.replace(path + ".tmp", path)
     print(f"{len(records)} records, {changed} embedded libraries with changed advisories")
