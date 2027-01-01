@@ -11,7 +11,7 @@ to data/seeds.tsv."""
 
 from __future__ import annotations
 
-import http.client
+import concurrent.futures
 import json
 import os
 import sys
@@ -64,32 +64,21 @@ def candidates(pages: int) -> dict[tuple[str, str, str], str]:
     return {k: v for k, (v, _) in out.items()}
 
 
-class DepsDev:
-    """deps.dev's dependents count over one kept-alive HTTPS connection, backing off on HTTP 429."""
-
-    def __init__(self) -> None:
-        self.conn = http.client.HTTPSConnection("api.deps.dev", timeout=60)
-
-    def dependents(self, group: str, artifact: str, version: str) -> int:
-        name = urllib.parse.quote(f"{group}:{artifact}", safe="")
-        path = f"/v3alpha/systems/maven/packages/{name}/versions/{urllib.parse.quote(version, safe='')}:dependents"
-        for attempt in range(6):
-            try:
-                self.conn.request("GET", path, headers=UA)
-                r = self.conn.getresponse()
-                body = r.read()
-            except (OSError, http.client.HTTPException):
-                self.conn.close()
-                self.conn = http.client.HTTPSConnection("api.deps.dev", timeout=60)
-                time.sleep(2 * (attempt + 1))
-                continue
-            if r.status == 200:
-                return int(json.loads(body).get("dependentCount") or 0)
-            if r.status in (429, 500, 502, 503):
-                time.sleep(min(60, 5 * 2 ** attempt))
-                continue
-            return 0  # 404: unknown to deps.dev
-        return -1  # not answered: reported, not counted
+def dependents(group: str, artifact: str, version: str) -> int:
+    """deps.dev's dependent count of a version (urllib: honours proxy settings); -1 when not answered."""
+    name = urllib.parse.quote(f"{group}:{artifact}", safe="")
+    url = f"https://api.deps.dev/v3alpha/systems/maven/packages/{name}/versions/{urllib.parse.quote(version, safe='')}:dependents"
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+                return int(json.loads(r.read()).get("dependentCount") or 0)
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return 0
+            time.sleep(min(60, 5 * 2 ** attempt))
+        except (OSError, ValueError):
+            time.sleep(2 * (attempt + 1))
+    return -1
 
 
 def main(argv: list[str]) -> int:
@@ -110,20 +99,12 @@ def main(argv: list[str]) -> int:
             for (g, a, c), v in sorted(found.items()):
                 f.write(f"{g}\t{a}\t{c}\t{v}\n")
     print(f"{len(found)} candidates (saved in {cand_path})", flush=True)
-    api = DepsDev()
-    rows = []
-    unanswered = 0
-    # Dependents are counted for the artifact (the classifier variant has no separate count).
-    counts: dict[tuple[str, str, str], int] = {}
-    for k, ((g, a, c), v) in enumerate(sorted(found.items())):
-        key = (g, a, v)
-        if key not in counts:
-            counts[key] = api.dependents(g, a, v)
-            unanswered += counts[key] < 0
-        if counts[key] >= minimum:
-            rows.append((counts[key], g, a, c, v))
-        if k % 250 == 0:
-            print(f"{k}/{len(found)} looked up, {len(rows)} kept, {unanswered} unanswered", flush=True)
+    keys = sorted({(g, a, v) for (g, a, c), v in found.items()})
+    # 8 requests at a time (each opens its own TLS connection).
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        counts = dict(zip(keys, pool.map(lambda k: dependents(*k), keys)))
+    unanswered = sum(1 for n in counts.values() if n < 0)
+    rows = [(counts[(g, a, v)], g, a, c, v) for (g, a, c), v in sorted(found.items()) if counts[(g, a, v)] >= minimum]
     rows.sort(key=lambda r: (-r[0], r[1], r[2], r[3]))
     with open(argv[0], "w", encoding="utf-8") as f:
         for n, g, a, c, v in rows:
