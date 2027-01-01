@@ -1,0 +1,55 @@
+# group<TAB>artifact[<TAB>classifier]: artifacts whose jars embed other libraries. Sources: shaded-jar-audit's
+# 37-jar measurement, random samples of Maven Central fat jars (2027-01-01), shaded third-party artifacts of Apache projects.
+net.snowflake	snowflake-jdbc
+io.trino	trino-jdbc
+com.facebook.presto	presto-jdbc
+com.databricks	databricks-jdbc
+com.amazon.redshift	redshift-jdbc42
+com.clickhouse	clickhouse-jdbc	all
+org.neo4j.driver	neo4j-java-driver-all
+org.apache.hadoop	hadoop-client-runtime
+org.apache.hadoop	hadoop-client-api
+org.apache.hbase	hbase-shaded-client
+org.apache.hive	hive-jdbc	standalone
+org.apache.iceberg	iceberg-spark-runtime-3.5_2.12
+org.apache.iceberg	iceberg-flink-runtime-1.20
+org.apache.hudi	hudi-spark3.5-bundle_2.12
+org.apache.parquet	parquet-hadoop-bundle
+org.apache.avro	avro-tools
+software.amazon.awssdk	bundle
+com.amazonaws	aws-java-sdk-bundle
+com.google.cloud.bigdataoss	gcs-connector	shaded
+org.apache.pulsar	pulsar-client
+org.apache.pulsar	pulsar-client-admin
+io.grpc	grpc-netty-shaded
+org.elasticsearch	elasticsearch-hadoop
+org.python	jython-standalone
+org.wiremock	wiremock-standalone
+org.seleniumhq.selenium	selenium-server
+io.trino	trino-cli	executable
+org.apache.flink	flink-sql-connector-kafka
+org.apache.kafka	kafka-clients
+org.apache.spark	spark-sql-kafka-0-10_2.12
+org.apache.hive	hive-exec
+org.apache.pinot	pinot-jdbc-client	shaded
+org.finos.legend.shared	legend-shared-server	shaded
+io.littlehorse	littlehorse-server	all
+dev.cerbos	cerbos-sdk-java	all
+software.amazon.neptune	amazon-neptune-jdbc-driver	all
+org.apache.flink	flink-shaded-guava
+org.apache.flink	flink-shaded-jackson
+org.apache.flink	flink-shaded-netty
+org.apache.flink	flink-shaded-zookeeper-3
+org.apache.hbase.thirdparty	hbase-shaded-netty
+org.apache.hbase.thirdparty	hbase-shaded-protobuf
+org.apache.hbase.thirdparty	hbase-shaded-gson
+org.apache.hbase.thirdparty	hbase-shaded-miscellaneous
+org.apache.hadoop.thirdparty	hadoop-shaded-guava
+org.apache.calcite.avatica	avatica
+org.apache.ratis	ratis-thirdparty-misc
+org.apache.hbase	hbase-shaded-client-byo-hadoop
+org.apache.hbase	hbase-shaded-mapreduce
+org.apache.spark	spark-connect-client-jvm_2.13
+org.apache.iceberg	iceberg-aws-bundle
+org.apache.iceberg	iceberg-gcp-bundle
+org.apache.iceberg	iceberg-azure-bundle

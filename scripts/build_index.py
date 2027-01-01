@@ -1,6 +1,6 @@
 """Scans Maven artifact versions with shaded-jar-audit and writes index records.
 
-Usage: python3 -I scripts/build_index.py TARGETS.tsv INDEX.jsonl [--jars DIR] [--sja "COMMAND"]
+Usage: python3 -I scripts/build_index.py TARGETS.tsv INDEX.jsonl [--jars DIR] [--sja "COMMAND"] [--jobs N] [--keep-jars]
 
 TARGETS.tsv: group<TAB>artifact<TAB>version[<TAB>classifier] per line. Each jar is downloaded from Maven Central
 (checked against its .sha1), scanned with `COMMAND --json --unrelocated JAR` (default: shaded-jar-audit, 0.2 or later), and its record replaces
@@ -9,6 +9,7 @@ advisories that apply to every candidate (OSV querybatch)."""
 
 from __future__ import annotations
 
+import concurrent.futures
 import datetime
 import hashlib
 import json
@@ -21,6 +22,7 @@ import urllib.request
 CENTRAL = "https://repo1.maven.org/maven2"
 UA = {"User-Agent": "shaded-dependency-index-build"}
 MAX_JAR = 400 * 1024 * 1024
+KEEP_JARS = False  # --keep-jars
 
 
 def fetch(url: str, timeout: int = 300) -> bytes:
@@ -116,6 +118,8 @@ def scan(group: str, artifact: str, version: str, classifier: str, jars: str, sj
     if proc.returncode == 2:
         raise RuntimeError(f"shaded-jar-audit failed on {name}: {proc.stderr.strip()[-500:]}")
     rows = json.loads(proc.stdout)
+    if not KEEP_JARS:
+        os.remove(path)
     version_out = subprocess.run([*sja, "--version"], capture_output=True, text=True).stdout.strip()
     return {"group": group, "artifact": artifact, "version": version, "classifier": classifier, "sha1": sha1,
             "scanned": datetime.date.today().isoformat(), "tool": f"shaded-jar-audit {version_out}",
@@ -150,20 +154,30 @@ def main(argv: list[str]) -> int:
             if line.strip():
                 o = json.loads(line)
                 existing[(o["group"], o["artifact"], o["version"], o.get("classifier", ""))] = o
-    new = []
-    failures = 0
+    jobs = int(argv[argv.index("--jobs") + 1]) if "--jobs" in argv else 1
+    global KEEP_JARS
+    KEEP_JARS = "--keep-jars" in argv
+    todo = []
     for line in open(targets, encoding="utf-8"):
         parts = line.rstrip("\n").split("\t")
         if len(parts) < 3 or line.startswith("#"):
             continue
-        g, a, v = parts[:3]
-        c = parts[3] if len(parts) > 3 else ""
+        todo.append((parts[0], parts[1], parts[2], parts[3] if len(parts) > 3 else ""))
+
+    def one(t: tuple[str, str, str, str]) -> dict | None:
+        g, a, v, c = t
         try:
-            new.append(scan(g, a, v, c, jars, sja))
+            rec = scan(g, a, v, c, jars, sja)
             print(f"scanned {g}:{a}:{v}{':' + c if c else ''}", flush=True)
+            return rec
         except Exception as e:  # noqa: BLE001 - one artifact's failure must not stop the build; reported and counted
-            failures += 1
             print(f"FAILED {g}:{a}:{v}{':' + c if c else ''}: {e}", file=sys.stderr, flush=True)
+            return None
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, jobs)) as pool:
+        results = list(pool.map(one, todo))
+    new = [r for r in results if r is not None]
+    failures = len(results) - len(new)
     tie_advisories(new)
     for r in new:
         existing[(r["group"], r["artifact"], r["version"], r["classifier"])] = r
