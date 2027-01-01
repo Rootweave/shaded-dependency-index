@@ -1,6 +1,6 @@
 """Scans Maven artifact versions with shaded-jar-audit and writes index records.
 
-Usage: python3 -I scripts/build_index.py TARGETS.tsv INDEX.jsonl [--jars DIR] [--sja "COMMAND"] [--jobs N] [--keep-jars] [--budget-minutes M]
+Usage: python3 -I scripts/build_index.py TARGETS.tsv INDEX.jsonl [--jars DIR] [--sja "COMMAND"] [--jobs N] [--keep-jars] [--budget-minutes M] [--tool LABEL]
 
 TARGETS.tsv: group<TAB>artifact<TAB>version[<TAB>classifier] per line. Each jar is downloaded from Maven Central
 (checked against its .sha1), scanned with `COMMAND --json --unrelocated JAR` (default: shaded-jar-audit, 0.2 or later), and its record replaces
@@ -27,6 +27,7 @@ CENTRAL = "https://repo1.maven.org/maven2"
 UA = {"User-Agent": "shaded-dependency-index-build"}
 MAX_JAR = 400 * 1024 * 1024
 KEEP_JARS = False  # --keep-jars
+TOOL = ""  # --tool LABEL (e.g. shaded-jar-audit@COMMIT), else "shaded-jar-audit VERSION"
 
 
 def fetch(url: str, timeout: int = 300) -> bytes:
@@ -110,9 +111,9 @@ def scan(group: str, artifact: str, version: str, classifier: str, jars: str, sj
     rows = json.loads(proc.stdout)
     if not KEEP_JARS:
         os.remove(path)
-    version_out = subprocess.run([*sja, "--version"], capture_output=True, text=True).stdout.strip()
+    label = TOOL or "shaded-jar-audit " + subprocess.run([*sja, "--version"], capture_output=True, text=True).stdout.strip()
     return {"group": group, "artifact": artifact, "version": version, "classifier": classifier, "sha1": sha1,
-            "scanned": datetime.date.today().isoformat(), "tool": f"shaded-jar-audit {version_out}",
+            "scanned": datetime.date.today().isoformat(), "tool": label,
             # Not the artifact itself (its own classes are found as an unrelocated copy when it is a library).
             "embedded": [e for e in records_from_sja(rows) if (e["group"], e["artifact"]) != (group, artifact)]}
 
@@ -132,8 +133,9 @@ def main(argv: list[str]) -> int:
                 o = json.loads(line)
                 existing[(o["group"], o["artifact"], o["version"], o.get("classifier", ""))] = o
     jobs = int(argv[argv.index("--jobs") + 1]) if "--jobs" in argv else 1
-    global KEEP_JARS
+    global KEEP_JARS, TOOL
     KEEP_JARS = "--keep-jars" in argv
+    TOOL = argv[argv.index("--tool") + 1] if "--tool" in argv else ""
     todo = []
     for line in open(targets, encoding="utf-8"):
         parts = line.rstrip("\n").split("\t")
