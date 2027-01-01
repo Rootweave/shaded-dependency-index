@@ -161,7 +161,6 @@ def main(argv: list[str]) -> int:
         except urllib.error.HTTPError as e:
             if e.code == 404:  # no such jar (e.g. a classifier that later releases do not publish): not a failure
                 print(f"skipped {g}:{a}:{v}{':' + c if c else ''}: no jar on Maven Central", flush=True)
-                nonlocal skipped
                 skipped += 1
                 return {}
             print(f"FAILED {g}:{a}:{v}{':' + c if c else ''}: {e}", file=sys.stderr, flush=True)

@@ -40,3 +40,8 @@ def test_refresh_uses_both_names_and_ties():
                ("g:a", "1"): {"X", "Y"}, ("g:a", "2"): {"Y"}}
     assert refresh.refresh(records, query=lambda pairs: answers) == 3
     assert [e["advisories"] for e in records[0]["embedded"]] == [["O"], ["Y"], []]
+
+
+def test_all_scripts_compile():
+    for path in (Path(__file__).parent.parent / "scripts").glob("*.py"):
+        compile(path.read_text(), str(path), "exec")
