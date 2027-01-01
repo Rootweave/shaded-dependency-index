@@ -67,7 +67,7 @@ the component that embeds it.
 
 The index grows daily: seed artifacts (`data/seeds.tsv`) are followed release
 by release (new releases, and 2 older ones per artifact and run), and each
-run scans the latest release of 60 more of 1,193 discovered fat-jar
+run scans the latest release of 150 more of 1,193 discovered fat-jar
 candidates (artifacts named or classified shaded/standalone/bundle/uber/all
 that other projects depend on, per deps.dev); those that embed libraries
 become seeds. Scanned with shaded-jar-audit 0.2.2 (50 libraries, relocated

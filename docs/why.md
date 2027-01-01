@@ -27,6 +27,11 @@ gRPC's netty-shaded, SDKs published as `-all`/`-shaded` jars.
   SDK family, 7 embed a relocated copy with OSV advisories; of 40 `-all` jars, 7 do - not counting libraries embedded
   without relocation, which `-all` jars mostly do.
 
+- The index itself (2027-01-01, first runs): of 472 indexed artifact versions (124 artifacts), 295 embed libraries
+  with OSV advisories - 8,313 advisory findings, none listed under the embedding artifact's own coordinates. On a
+  CycloneDX SBOM listing hive-exec 4.2.1, snowflake-jdbc 4.4.2 and flink-shaded-jackson, Grype 0.124.0 finds 0
+  matches and osv-scanner 2.8.1 0 vulnerabilities; after adding the embedded libraries, 41 and 33.
+
 ## What exists today
 
 - Commercial SCA databases (Sonatype, Black Duck, JFrog) fingerprint classes and track embedded copies.

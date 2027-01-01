@@ -49,9 +49,9 @@ jobs:
         run: |
           mkdir -p ../work
           python3 -I scripts/select_targets.py data/seeds.tsv ../work/targets.tsv --latest 3 --backfill 2 --index data/index.jsonl || echo "::warning::some seeds could not be read"
-          # Discovery: the latest release of the next 60 candidates (data/candidates.tsv, most-depended-upon first) that
+          # Discovery: the latest release of the next 150 candidates (data/candidates.tsv, most-depended-upon first) that
           # have no indexed version yet - after the seeds' targets, within the same budget.
-          python3 -I scripts/promote_seeds.py targets data/candidates.tsv ../work/candidate-targets.tsv --top 60 --index data/index.jsonl
+          python3 -I scripts/promote_seeds.py targets data/candidates.tsv ../work/candidate-targets.tsv --top 150 --index data/index.jsonl
           cat ../work/candidate-targets.tsv >> ../work/targets.tsv
           python3 -I scripts/build_index.py ../work/targets.tsv data/index.jsonl --jars ../work/jars --jobs 3 --budget-minutes 150 --tool "shaded-jar-audit@$(git -C ../shaded-jar-audit rev-parse --short=12 HEAD)" --sja "uv run --project ../shaded-jar-audit shaded-jar-audit" || echo "::warning::some artifacts could not be scanned"
           python3 -I scripts/refresh_advisories.py data/index.jsonl
