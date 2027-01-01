@@ -4,8 +4,8 @@ Usage: python3 -I scripts/build_index.py TARGETS.tsv INDEX.jsonl [--jars DIR] [-
 
 TARGETS.tsv: group<TAB>artifact<TAB>version[<TAB>classifier] per line. Each jar is downloaded from Maven Central
 (checked against its .sha1), scanned with `COMMAND --json --unrelocated JAR` (default: shaded-jar-audit, 0.2 or later), and its record replaces
-any earlier record of the same coordinate in INDEX.jsonl (other records are kept). Ties between releases get the
-advisories that apply to every candidate (OSV querybatch)."""
+any earlier record of the same coordinate in INDEX.jsonl (other records are kept). Advisories as refresh_advisories.py
+computes them (ties: those of every candidate)."""
 
 from __future__ import annotations
 
@@ -19,6 +19,9 @@ import subprocess
 import sys
 import urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from refresh_advisories import refresh  # noqa: E402
+
 CENTRAL = "https://repo1.maven.org/maven2"
 UA = {"User-Agent": "shaded-dependency-index-build"}
 MAX_JAR = 400 * 1024 * 1024
@@ -31,23 +34,6 @@ def fetch(url: str, timeout: int = 300) -> bytes:
     if len(data) > MAX_JAR:
         raise ValueError("too large")
     return data
-
-
-def osv_batch(pairs: list[tuple[str, str]]) -> dict[tuple[str, str], set[str]]:
-    """(group:artifact, version) -> advisory ids (raises on failure: a build must not record "no advisories" wrongly)."""
-    out: dict[tuple[str, str], set[str]] = {}
-    unique = sorted(set(pairs))
-    for k in range(0, len(unique), 500):
-        chunk = unique[k:k + 500]
-        body = json.dumps({"queries": [{"package": {"name": n, "ecosystem": "Maven"}, "version": v} for n, v in chunk]}).encode()
-        req = urllib.request.Request("https://api.osv.dev/v1/querybatch", data=body, headers={"content-type": "application/json", **UA})
-        with urllib.request.urlopen(req, timeout=120) as r:
-            results = json.loads(r.read())["results"]
-        if len(results) != len(chunk):
-            raise ValueError("OSV answer of the wrong length")
-        for pair, res in zip(chunk, results):
-            out[pair] = {v["id"] for v in res.get("vulns") or []}
-    return out
 
 
 #: Fewest identical classes for a version (or tie) to be recorded: a module of one or two classes matches many
@@ -90,7 +76,10 @@ def _units(rows: list[dict]) -> list[dict]:
             version = u.get("version")
             scores = u.get("scores") or []
             identical = next((n for v, n in scores if v == version), scores[0][1] if scores else 0)
+            # The name advisories may also be filed under (okhttp for okhttp-jvm, netty-codec-compression for netty-codec).
+            other = (r["library"] if u.get("artifact") else None) if u is r else u.get("module")
             out.append({
+                **({"also_as": other} if other and other != name and not other.endswith(":*") else {}),
                 "group": group, "artifact": artifact, "version": version,
                 "candidates": [] if version else list(u.get("candidates") or []),
                 "relocated_under": r["prefix"], "classes": u.get("classes", r["classes"]), "identical": identical,
@@ -125,19 +114,6 @@ def scan(group: str, artifact: str, version: str, classifier: str, jars: str, sj
             "scanned": datetime.date.today().isoformat(), "tool": f"shaded-jar-audit {version_out}",
             # Not the artifact itself (its own classes are found as an unrelocated copy when it is a library).
             "embedded": [e for e in records_from_sja(rows) if (e["group"], e["artifact"]) != (group, artifact)]}
-
-
-def tie_advisories(records: list[dict]) -> None:
-    """For embedded copies without a version but with candidates: the advisories common to all candidates."""
-    pairs = [(f"{e['group']}:{e['artifact']}", v) for r in records for e in r["embedded"] if not e["version"] for v in e["candidates"]]
-    if not pairs:
-        return
-    adv = osv_batch(pairs)
-    for r in records:
-        for e in r["embedded"]:
-            if not e["version"] and e["candidates"]:
-                sets = [adv[(f"{e['group']}:{e['artifact']}", v)] for v in e["candidates"]]
-                e["advisories"] = sorted(set.intersection(*sets)) if sets else []
 
 
 def main(argv: list[str]) -> int:
@@ -178,7 +154,7 @@ def main(argv: list[str]) -> int:
         results = list(pool.map(one, todo))
     new = [r for r in results if r is not None]
     failures = len(results) - len(new)
-    tie_advisories(new)
+    refresh(new)
     for r in new:
         existing[(r["group"], r["artifact"], r["version"], r["classifier"])] = r
     with open(index_path + ".tmp", "w", encoding="utf-8") as f:

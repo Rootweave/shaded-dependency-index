@@ -27,9 +27,16 @@ def test_sja_rows_become_entries_merged_and_with_minimum_evidence():
     assert guava["metadata"] is True and guava["advisories"] == ["G"]
 
 
-def test_tie_advisories_are_those_of_every_candidate(monkeypatch):
-    records = [{"embedded": [{"group": "g", "artifact": "a", "version": None, "candidates": ["1", "2"], "advisories": []},
-                             {"group": "g", "artifact": "a", "version": "3", "candidates": [], "advisories": ["Z"]}]}]
-    monkeypatch.setattr(build, "osv_batch", lambda pairs: {("g:a", "1"): {"X", "Y"}, ("g:a", "2"): {"Y"}})
-    build.tie_advisories(records)
-    assert records[0]["embedded"][0]["advisories"] == ["Y"] and records[0]["embedded"][1]["advisories"] == ["Z"]
+def test_refresh_uses_both_names_and_ties():
+    spec2 = importlib.util.spec_from_file_location("refresh_advisories", Path(__file__).parent.parent / "scripts" / "refresh_advisories.py")
+    assert spec2 and spec2.loader
+    refresh = importlib.util.module_from_spec(spec2)
+    spec2.loader.exec_module(refresh)
+    records = [{"embedded": [
+        {"group": "com.squareup.okhttp3", "artifact": "okhttp-jvm", "also_as": "com.squareup.okhttp3:okhttp", "version": "5.0.0", "advisories": []},
+        {"group": "g", "artifact": "a", "version": None, "candidates": ["1", "2"], "advisories": ["OLD"]},
+        {"group": "g", "artifact": "b", "version": None, "candidates": [], "advisories": ["OLD"]}]}]
+    answers = {("com.squareup.okhttp3:okhttp-jvm", "5.0.0"): set(), ("com.squareup.okhttp3:okhttp", "5.0.0"): {"O"},
+               ("g:a", "1"): {"X", "Y"}, ("g:a", "2"): {"Y"}}
+    assert refresh.refresh(records, query=lambda pairs: answers) == 3
+    assert [e["advisories"] for e in records[0]["embedded"]] == [["O"], ["Y"], []]
