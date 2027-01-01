@@ -1,0 +1,105 @@
+"""The index: per scanned Maven artifact version, the libraries its jar embeds. One JSON object per line
+(data/index.jsonl, shipped gzipped in the package):
+
+    {"group": "org.apache.hive", "artifact": "hive-exec", "version": "4.0.1", "classifier": "",
+     "sha1": "...", "scanned": "2027-01-01", "tool": "shaded-jar-audit 0.1.0",
+     "embedded": [{"group": "com.fasterxml.jackson.core", "artifact": "jackson-databind", "version": "2.9.5",
+                   "candidates": [], "relocated_under": "org/apache/calcite/avatica/", "classes": 815,
+                   "identical": 790, "metadata": false, "advisories": ["GHSA-..."]}]}
+
+"version" is null when the embedded copy's classes match several releases equally ("candidates" lists them) or none
+clearly; "advisories" then holds the advisories that apply to every candidate (none without candidates)."""
+
+from __future__ import annotations
+
+import gzip
+import json
+from collections.abc import Iterable, Iterator
+from dataclasses import dataclass, field
+from importlib import resources
+from pathlib import Path
+
+from .inputs import Coordinate
+
+
+@dataclass(frozen=True)
+class Embedded:
+    group: str
+    artifact: str
+    version: str | None
+    candidates: tuple[str, ...] = ()
+    relocated_under: str = ""
+    classes: int = 0
+    identical: int = 0
+    metadata: bool = False
+    advisories: tuple[str, ...] = ()
+
+    @property
+    def name(self) -> str:
+        return f"{self.group}:{self.artifact}"
+
+
+@dataclass(frozen=True)
+class Entry:
+    coordinate: Coordinate
+    embedded: tuple[Embedded, ...] = field(default_factory=tuple)
+    scanned: str = ""
+    tool: str = ""
+
+
+def _entry(obj: dict[str, object]) -> Entry | None:
+    try:
+        coord = Coordinate(str(obj["group"]), str(obj["artifact"]), str(obj["version"]), str(obj.get("classifier") or ""))
+        emb = []
+        for e in obj.get("embedded") or []:  # type: ignore[attr-defined]
+            emb.append(Embedded(str(e["group"]), str(e["artifact"]), e.get("version"), tuple(e.get("candidates") or ()),
+                                str(e.get("relocated_under") or ""), int(e.get("classes") or 0), int(e.get("identical") or 0),
+                                bool(e.get("metadata")), tuple(e.get("advisories") or ())))
+        return Entry(coord, tuple(emb), str(obj.get("scanned") or ""), str(obj.get("tool") or ""))
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return None
+
+
+def read(lines: Iterable[str]) -> Iterator[Entry]:
+    for line in lines:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            obj = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(obj, dict):
+            e = _entry(obj)
+            if e:
+                yield e
+
+
+class Index:
+    def __init__(self, entries: Iterable[Entry]) -> None:
+        self._by: dict[Coordinate, Entry] = {e.coordinate: e for e in entries}
+        self._versions: dict[tuple[str, str, str], set[str]] = {}
+        for c in self._by:
+            self._versions.setdefault((c.group, c.artifact, c.classifier), set()).add(c.version)
+
+    def __len__(self) -> int:
+        return len(self._by)
+
+    def get(self, c: Coordinate) -> Entry | None:
+        """The entry of exactly this artifact version (and classifier)."""
+        return self._by.get(c)
+
+    def knows_artifact(self, c: Coordinate) -> bool:
+        """Other versions of this artifact are indexed (this version may not be yet)."""
+        return (c.group, c.artifact, c.classifier) in self._versions
+
+    @classmethod
+    def load(cls, path: str | Path | None = None) -> "Index":
+        """The index shipped with the package, or a file (index.jsonl or index.jsonl.gz)."""
+        if path is None:
+            data = resources.files("shaded_dependency_index").joinpath("data/index.jsonl.gz").read_bytes()
+            return cls(read(gzip.decompress(data).decode("utf-8").splitlines()))
+        p = Path(path)
+        raw = p.read_bytes()
+        text = gzip.decompress(raw).decode("utf-8") if raw[:2] == b"\x1f\x8b" else raw.decode("utf-8")
+        return cls(read(text.splitlines()))

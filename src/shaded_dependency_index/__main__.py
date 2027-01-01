@@ -1,0 +1,148 @@
+"""shaded-dependency-index FILE... [--json] [--all] [--cyclonedx OUT] [--index PATH]
+
+The libraries that the Maven artifacts in FILE embed (shaded jars, fat jars, -all jars), from the index shipped with
+this package, and their advisories. FILE: a CycloneDX or SPDX JSON SBOM, a Gradle lockfile, `mvn dependency:list`
+output, or a list of purls / group:artifact:version lines ("-" reads standard input).
+
+  --json          machine-readable output
+  --all           list every embedded library (default: those with advisories)
+  --cyclonedx OUT write the CycloneDX SBOM given as FILE with the embedded libraries added (nested components with
+                  purls, and their advisories as vulnerabilities)
+  --index PATH    use another index file (index.jsonl[.gz])
+
+Exit status: 0 no embedded library with advisories, 1 some, 2 a file could not be read or wrong usage."""
+
+from __future__ import annotations
+
+import json
+import sys
+from typing import Any
+
+from . import __version__
+from .augment import augment
+from .index import Index
+from .inputs import parse
+
+HELP = __doc__ or ""
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = list(sys.argv[1:] if argv is None else argv)
+    if "--help" in args or "-h" in args:
+        print(HELP.strip())
+        return 0
+    if "--version" in args:
+        print(__version__)
+        return 0
+    opts: dict[str, str] = {}
+    files: list[str] = []
+    flags = set()
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a in ("--cyclonedx", "--index"):
+            if i + 1 >= len(args):
+                return _usage(f"{a} needs a value")
+            opts[a] = args[i + 1]
+            i += 2
+            continue
+        if a in ("--json", "--all"):
+            flags.add(a)
+        elif a.startswith("-") and a != "-":
+            return _usage(f"unknown option {a}")
+        else:
+            files.append(a)
+        i += 1
+    if not files:
+        return _usage("no file given")
+    if "--cyclonedx" in opts and len(files) != 1:
+        return _usage("--cyclonedx takes exactly one CycloneDX input file")
+    try:
+        index = Index.load(opts.get("--index"))
+    except (OSError, ValueError) as e:
+        print(f"shaded-dependency-index: cannot read the index: {e}", file=sys.stderr)
+        return 2
+    failed = False
+    report: list[dict[str, Any]] = []
+    texts: dict[str, str] = {}
+    for f in files:
+        try:
+            text = sys.stdin.read() if f == "-" else open(f, encoding="utf-8").read()
+        except (OSError, UnicodeDecodeError) as e:
+            print(f"shaded-dependency-index: {f}: {e}", file=sys.stderr)
+            failed = True
+            continue
+        texts[f] = text
+        kind, coords = parse(text)
+        if kind == "unknown" or (kind == "list" and not coords and text.strip()):
+            print(f"shaded-dependency-index: {f}: not a recognized SBOM, lockfile or coordinate list", file=sys.stderr)
+            failed = True
+            continue
+        for c in coords:
+            entry = index.get(c)
+            report.append({"file": f, "input": kind, "coordinate": str(c), "purl": c.purl,
+                           "indexed": entry is not None,
+                           "other_versions_indexed": entry is None and index.knows_artifact(c),
+                           "embedded": [] if entry is None else [
+                               {"library": emb.name, "version": emb.version, "candidates": list(emb.candidates),
+                                "relocated_under": emb.relocated_under, "classes": emb.classes, "identical": emb.identical,
+                                "maven_metadata_in_jar": emb.metadata, "advisories": list(emb.advisories)}
+                               for emb in entry.embedded]})
+    if "--cyclonedx" in opts and not failed:
+        f = files[0]
+        try:
+            doc = json.loads(texts[f])
+        except ValueError:
+            doc = None
+        if not isinstance(doc, dict) or doc.get("bomFormat") != "CycloneDX":
+            print(f"shaded-dependency-index: --cyclonedx: {f} is not a CycloneDX JSON SBOM", file=sys.stderr)
+            return 2
+        new, added = augment(doc, index)
+        try:
+            with open(opts["--cyclonedx"], "w", encoding="utf-8") as out:
+                json.dump(new, out, indent=2)
+                out.write("\n")
+        except OSError as e:
+            print(f"shaded-dependency-index: {opts['--cyclonedx']}: {e}", file=sys.stderr)
+            return 2
+        print(f"{opts['--cyclonedx']}: {added} embedded components added", file=sys.stderr)
+    with_adv = [r for r in report if any(e["advisories"] for e in r["embedded"])]
+    if "--json" in flags:
+        print(json.dumps(report, indent=1))
+    else:
+        for r in report:
+            shown = [x for x in r["embedded"] if "--all" in flags or x["advisories"]]
+            if not shown:
+                continue
+            print(f"{r['coordinate']} embeds:")
+            for x in shown:
+                version = x["version"] or ("one of " + ", ".join(x["candidates"][:4]) + (" ..." if len(x["candidates"]) > 4 else "") if x["candidates"] else "(version not identified)")
+                where = f"relocated under {x['relocated_under']}" if x["relocated_under"] else "not relocated"
+                meta = "" if x["maven_metadata_in_jar"] else ", no Maven metadata in the jar"
+                ids = f": {', '.join(x['advisories'])}" if x["advisories"] else ""
+                print(f"  {x['library']} {version} ({where}, {x['identical']}/{x['classes']} classes identical{meta}){ids}")
+        total = len(report)
+        indexed = sum(1 for r in report if r["indexed"])
+        pending = sum(1 for r in report if r["other_versions_indexed"])
+        print(f"{total} Maven components; {indexed} in the index ({len(index)} artifact versions); {len(with_adv)} embed libraries with advisories."
+              + (f" {pending} more are versions of indexed artifacts that are not indexed yet." if pending else ""))
+    if failed:
+        return 2
+    return 1 if with_adv else 0
+
+
+def _usage(msg: str) -> int:
+    print(f"shaded-dependency-index: {msg} (see --help)", file=sys.stderr)
+    return 2
+
+
+def run() -> int:
+    try:
+        return main()
+    except Exception as e:  # noqa: BLE001 - last line of defence; exit 1 means findings
+        print(f"shaded-dependency-index: {type(e).__name__}: {e}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(run())

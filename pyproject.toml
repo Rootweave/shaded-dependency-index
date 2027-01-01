@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "shaded-dependency-index"
+dynamic = ["version"]
+description = "An index of the libraries Maven artifacts embed (shaded, relocated or not), with their versions and advisories, and a CLI that adds them to SBOMs (not released yet)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Rootweave" }]
+keywords = ["sbom", "cyclonedx", "maven", "shaded", "fat-jar", "uber-jar", "vulnerability", "osv", "sca"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.scripts]
+shaded-dependency-index = "shaded_dependency_index.__main__:run"
+
+[project.urls]
+Homepage = "https://github.com/Rootweave/shaded-dependency-index"
+Issues = "https://github.com/Rootweave/shaded-dependency-index/issues"
+
+[tool.hatch.version]
+path = "src/shaded_dependency_index/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "CHANGELOG.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib"]
