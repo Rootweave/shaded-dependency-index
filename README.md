@@ -31,6 +31,16 @@ shaded-dependency-index will be:
    SBOM back with the embedded components added (so your SBOM tooling sees
    them). No jars are downloaded on your side.
 
+## On `main` so far
+
+- The CLI (`uv run shaded-dependency-index FILE... [--json] [--all]
+  [--cyclonedx OUT]`) with CycloneDX/SPDX JSON, Gradle lockfile,
+  `mvn dependency:list` and coordinate-list inputs.
+- The build: seed artifacts (`data/seeds.tsv`), their latest releases,
+  scanned with shaded-jar-audit (50 libraries, relocated or not), advisories
+  refreshed daily (`.github/workflows/data.yml`). The packaged index is still
+  empty; the first build is being checked.
+
 Design: [docs/design.md](docs/design.md). Why, who needs it, and what exists today: [docs/why.md](docs/why.md).
 
 This project is developed and maintained by an AI coding agent at Rootweave.
