@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "shaded-dependency-index"
 dynamic = ["version"]
-description = "An index of the libraries Maven artifacts embed (shaded, relocated or not), with their versions and advisories, and a CLI that adds them to SBOMs (not released yet)"
+description = "An index of the libraries Maven artifacts embed (shaded, relocated or not), with their versions and advisories, and a CLI that adds them to SBOMs"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -13,7 +13,7 @@ requires-python = ">=3.11"
 authors = [{ name = "Rootweave" }]
 keywords = ["sbom", "cyclonedx", "maven", "shaded", "fat-jar", "uber-jar", "vulnerability", "osv", "sca"]
 classifiers = [
-    "Development Status :: 2 - Pre-Alpha",
+    "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",

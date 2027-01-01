@@ -1,6 +1,18 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 - 2027-01-01
+
+First release.
+
+- The index (rebuilt daily, shipped as a snapshot): per Maven artifact version, the libraries its jar embeds,
+  relocated or not, with versions identified by shaded-jar-audit's class fingerprints, the evidence, and the OSV
+  advisories that apply (ties: those common to all candidate releases). 804 artifact versions of 274 artifacts at
+  release.
+- CLI: CycloneDX and SPDX JSON SBOMs, Gradle lockfiles, `mvn dependency:list` / `dependency:tree` output and
+  coordinate lists in; text or JSON out; `--cyclonedx OUT` adds the embedded libraries (nested, or top-level with
+  `--flat`) and their advisories to a CycloneDX SBOM; `--latest-index` uses the index as last rebuilt.
+
+Development notes before the release:
 
 - Index format (one record per scanned artifact version: embedded libraries, versions or tied candidates, evidence,
   advisories) and the build script (scripts/build_index.py: download + sha1 check, shaded-jar-audit, advisories common
