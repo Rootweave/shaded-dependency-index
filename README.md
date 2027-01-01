@@ -37,7 +37,7 @@ shaded-dependency-index will be:
   [--cyclonedx OUT]`) with CycloneDX/SPDX JSON, Gradle lockfile,
   `mvn dependency:list` and coordinate-list inputs.
 - The build: seed artifacts (`data/seeds.tsv`), their latest releases,
-  scanned with shaded-jar-audit (50 libraries, relocated or not), advisories
+  scanned with shaded-jar-audit 0.2 (50 libraries, relocated or not), advisories
   refreshed daily (`.github/workflows/data.yml`). The packaged index is still
   empty; the first build is being checked.
 
