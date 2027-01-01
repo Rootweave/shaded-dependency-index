@@ -68,3 +68,24 @@ com.datastax.oss	java-driver-shaded-guava
 org.apache.beam	beam-vendor-guava-32_1_2-jre
 org.apache.beam	beam-vendor-grpc-1_69_0
 org.apache.beam	beam-vendor-grpc-1_60_1
+# Discovered 2027-01-01 (scripts/discover.py; their latest release embeds libraries):
+com.twitter	parquet-hadoop-bundle
+com.eed3si9n	shaded-apache-httpasyncclient
+com.eed3si9n	shaded-apache-httpclient5
+org.apache.jena	jena-shaded-guava
+io.get-coursier	lm-coursier-shaded_2.12
+org.openeuler	bgmprovider	jar-with-dependencies
+io.minio	minio	all
+org.apache.inlong	inlong-common	jar-with-dependencies
+com.konghq	unirest-java	standalone
+software.amazon.msk	aws-msk-iam-auth	all
+org.sonatype.ossindex	ossindex-service-client	uber
+com.alibaba.alink	shaded_tensorflow_core_api
+com.alibaba.alink	shaded_alink_metadata_def
+com.alibaba.alink	shaded_flink_ai_extended_tf2
+com.alibaba.alink	shaded_protobuf_java
+io.appium	java-client	all
+org.apache.drill	drill-shaded-guava
+org.apache.hudi	hudi-io	shaded
+org.apache.pulsar	bouncy-castle-bc-shaded
+io.streamnative	bouncy-castle-bc-shaded
