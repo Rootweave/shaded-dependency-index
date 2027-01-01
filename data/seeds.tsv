@@ -89,3 +89,57 @@ org.apache.drill	drill-shaded-guava
 org.apache.hudi	hudi-io	shaded
 org.apache.pulsar	bouncy-castle-bc-shaded
 io.streamnative	bouncy-castle-bc-shaded
+# Discovered 2027-01-01 (scripts/discover.py; their latest release embeds libraries):
+org.jboss.shrinkwrap.resolver	shrinkwrap-resolver-impl-maven	shaded
+com.yahoo.vespa	jdisc_core	jar-with-dependencies
+org.reactivemongo	reactivemongo-shaded
+org.apache.streampark	streampark-shaded-jackson
+org.apache.streampark	streampark-shaded-slf4j
+ch.exense.step	step-functions-handler	shaded
+org.apache.storm	storm-shaded-deps
+org.spincast	spincast-shaded-dependencies
+org.apache.flink	flink-shaded-hadoop2_2.11
+com.github.wechatpay-apiv3	wechatpay-java-core	all
+com.github.wechatpay-apiv3	wechatpay-java	all
+com.typesafe.play	shaded-asynchttpclient
+org.apache.zeppelin	zeppelin-interpreter-shaded
+fr.lirmm.graphik	view-parser	jar-with-dependencies
+org.apache.flink	flink-shaded-include-yarn
+ch.exense.step	step-functions-plugins-java-handler	jar-with-dependencies
+org.eclipse.ecsp	entities	shaded
+org.seleniumhq.selenium	htmlunit3-driver	jar-with-dependencies
+ch.exense.step	step-functions-plugins-composite-handler	jar-with-dependencies
+net.sansa-stack.thirdparty.it.unibz.inf.ontop	ontop-shaded-guava
+org.apache.fluss	fluss-shaded-guava
+org.apache.fluss	fluss-shaded-jackson
+org.apache.fluss	fluss-shaded-netty
+org.apache.parquet	parquet-pig-bundle
+org.apache.flink	flink-shaded-hadoop1_2.10
+org.playframework	shaded-asynchttpclient
+com.alibaba.lindorm.thirdparty	lindorm-shaded-avatica
+com.facebook	ktfmt	jar-with-dependencies
+com.squareup.wire	wire-compiler	jar-with-dependencies
+org.apache.hudi	hudi-hadoop-mr-bundle
+org.apache.paimon	paimon-bundle
+ai.h2o	h2o-core	all
+org.into-cps.maestro	fmi	jar-with-dependencies
+org.nuiton	nuiton-utils	jar-with-dependencies
+org.eclipse.ecsp	utils	shaded
+org.apache.hudi	hudi-utilities-bundle_2.12
+org.apache.iotdb	iotdb-session	jar-with-dependencies
+org.projectnessie.cel	cel-standalone
+com.linkedin.calcite	calcite-core	shaded
+net.welen.jmole	jmole-kernel	jar-with-dependencies
+org.apache.hudi	hudi-hive-sync-bundle
+org.apache.hudi	hudi-spark-bundle_2.12
+com.alibaba.fluss	fluss-shaded-guava
+com.clickhouse	client-v2	all
+com.uber.hoodie	hoodie-timeline-service
+io.codekontor.mvnresolver	mvnresolver-uber
+org.apache.hudi	hudi-spark3.2-bundle_2.12
+org.apache.kyuubi	kyuubi-shaded-zookeeper-34
+org.eclipse.ecsp	transformers	shaded
+ai.platon.pulsar	pulsar-ql-common	shaded
+com.alibaba.fluss	fluss-shaded-jackson
+com.alibaba.fluss	fluss-shaded-netty
+com.twilio.sdk	twilio	jar-with-dependencies
