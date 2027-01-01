@@ -78,6 +78,18 @@ under the embedding artifact's own coordinates (8 of the 295 have
 advisories of their own; none of them is one of the embedded libraries'
 advisories).
 
+Precision (`.github/workflows/measure.yml`, 2027-01-01): 56 of those
+artifact versions publish a CycloneDX SBOM on Maven Central. Of the
+embedded libraries the index identified in them that the SBOM lists, 729 of
+808 single copies have the SBOM's version (90.2%); for 188 libraries with
+several copies, the SBOM's version is among them for 186. Of the 81 that
+differ, 69 are copies under `org/apache/hbase/thirdparty/` (HBase's shaded
+third-party artifacts; the SBOM lists Hadoop versions these jars do not
+ship), 8 are Jetty versions that avro-tools' own `pom.properties` names, and
+4 are unresolved: hbase-shaded-client's Woodstox, whose classes match 6.0.0
+(200 of 205) while its SBOM names 5.3.0 - both affected by the same
+advisory (GHSA-3f7h-mf4q-vrm4).
+
 Measured on the first 154 artifact versions (52 seed artifacts, 2027-01-01,
 `scripts/measure_coverage.py`, `scripts/measure_precision.py`):
 
