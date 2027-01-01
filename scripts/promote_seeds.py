@@ -1,8 +1,9 @@
 """From discovery to seeds.
 
 Usage:
-  python3 -I scripts/promote_seeds.py targets DISCOVERED.tsv TARGETS.tsv [--top N]
-      the latest version of the N most-depended-upon candidates (default all) as build targets
+  python3 -I scripts/promote_seeds.py targets DISCOVERED.tsv TARGETS.tsv [--top N] [--index INDEX.jsonl]
+      the latest version of the N most-depended-upon candidates (default all) as build targets; with --index, only
+      candidates of which no version is indexed yet (so a daily run takes the next N)
   python3 -I scripts/promote_seeds.py seeds INDEX.jsonl DISCOVERED.tsv data/seeds.tsv
       appends the candidates whose scanned version embeds at least one library and that are not seeds yet
 
@@ -30,7 +31,13 @@ def main(argv: list[str]) -> int:
         return 2
     if argv[0] == "targets":
         top = int(argv[argv.index("--top") + 1]) if "--top" in argv else None
-        rows = discovered(argv[1])[:top]
+        known: set[tuple[str, str, str]] = set()
+        if "--index" in argv:
+            for line in open(argv[argv.index("--index") + 1], encoding="utf-8"):
+                if line.strip():
+                    o = json.loads(line)
+                    known.add((o["group"], o["artifact"], o.get("classifier", "")))
+        rows = [r for r in discovered(argv[1]) if (r[0], r[1], r[2]) not in known][:top]
         with open(argv[2], "w", encoding="utf-8") as f:
             for g, a, c, v, _ in rows:
                 f.write("\t".join([g, a, v] + ([c] if c else [])) + "\n")

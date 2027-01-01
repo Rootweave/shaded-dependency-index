@@ -5,6 +5,10 @@
 1. **Targets** (`scripts/select_targets.py`): for each seed artifact (`data/seeds.tsv`: fat jars, shaded jars, `-all`
    jars, shaded third-party artifacts), its latest 3 releases from `maven-metadata.xml` (pre-releases left out) that the
    index does not have yet, and 2 older ones per run (newest first), so the index grows backwards in time.
+   **Discovery** (`scripts/discover.py`, run by hand): Maven Central artifacts that look like fat jars (names with
+   shaded/standalone/bundle/uber/all-in-one; classifiers shaded/all/standalone/uber/jar-with-dependencies) that other
+   projects depend on (deps.dev), most-depended-upon first, in `data/candidates.tsv`. Each run scans the latest
+   release of the next 60 not yet indexed; those that embed libraries become seeds (`scripts/promote_seeds.py`).
 2. **Scan** (`scripts/build_index.py`): the jar from Maven Central (checked against its `.sha1`), scanned by
    [shaded-jar-audit](https://github.com/Rootweave/shaded-jar-audit) (`--json --unrelocated`, pinned commit) in a job
    with a read-only token. Each relocated or unrelocated copy of a known library becomes an embedded entry; modules of

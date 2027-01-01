@@ -1,0 +1,1193 @@
+org.jetbrains.kotlin	kotlin-stdlib	all	2.2.0	27958
+org.conscrypt	conscrypt-openjdk-uber		2.5.2	3073
+org.apache.hadoop.thirdparty	hadoop-shaded-protobuf_3_7		1.1.1	1499
+org.postgresql	postgresql	all	42.7.7	1457
+com.eed3si9n	shaded-scalajson_2.12		1.0.0-M4	864
+org.apache.hadoop.thirdparty	hadoop-shaded-guava		1.5.0	773
+org.jetbrains.kotlin	kotlin-test	all	2.2.0	750
+org.osgi	org.osgi.annotation.bundle		2.0.0	745
+com.twitter	parquet-hadoop-bundle		1.6.0	743
+org.apache.hadoop.thirdparty	hadoop-shaded-protobuf_3_25		1.5.0	733
+com.datastax.oss	java-driver-shaded-guava		25.1-jre-graal-sub-1	698
+com.eed3si9n	shaded-apache-httpasyncclient		0.7.0	597
+com.eed3si9n	shaded-scalajson_3		1.0.0-M4	538
+com.eed3si9n	shaded-jawn-parser_2.12		1.3.2	481
+com.eed3si9n	shaded-apache-httpclient5		0.9.3	463
+com.eed3si9n	shaded-jawn-parser_3		1.3.2	407
+org.apache.flink	flink-shaded-asm-7		7.1-14.0	394
+org.apache.hadoop.thirdparty	hadoop-shaded-protobuf_3_21		1.2.0	370
+org.apache.jena	jena-shaded-guava		4.8.0	252
+io.get-coursier	lm-coursier-shaded_2.12		2.1.10	239
+org.openeuler	bgmprovider	jar-with-dependencies	1.1.4	239
+io.fabric8	maven-model-helper	uber	37	220
+io.pebbletemplates	pebble	jar-with-dependencies	3.2.4	215
+org.apache.flink	flink-shaded-asm-9		9.9.1-21.0	213
+org.apache.flink	flink-shaded-guava		33.5.0-jre-21.0	213
+org.apache.flink	flink-shaded-asm-6		6.2.1-7.0	211
+org.apache.cassandra	java-driver-guava-shaded		4.19.3	205
+org.apache.flink	flink-shaded-jackson		2.20.1-21.0	198
+com.uber	h3		4.1.1	180
+io.grpc	grpc-netty-shaded		1.73.0	171
+com.github.os72	protobuf-java-shaded-351		0.9	165
+io.minio	minio	all	8.5.17	165
+com.github.os72	protobuf-java-util-shaded-351		0.9	164
+org.apache.flink	flink-shaded-netty		4.2.6.Final-21.0	162
+org.tallison.xmp	xmpcore-shaded		6.1.11	144
+org.apache.inlong	inlong-common	jar-with-dependencies	2.3.0	114
+org.apache.xbean	xbean-finder-shaded		4.30	111
+com.thinkaurelius.groovy-shaded-asm	groovy-shaded-asm		1.8.9	107
+io.prometheus	prometheus-metrics-shaded-protobuf		1.3.1	98
+com.eed3si9n	shaded-scalajson_2.13		1.0.0-M4	96
+com.konghq	unirest-java	standalone	3.14.5	96
+org.apache.flink	flink-shaded-asm		5.0.4-6.0	92
+software.amazon.msk	aws-msk-iam-auth	all	2.3.2	92
+com.google.errorprone	javac-shaded		9-dev-r4023-3	88
+org.sonatype.ossindex	ossindex-service-client	uber	1.8.2	88
+org.apache.openejb.patch	openjpa-asm-shaded		2.2.0	87
+com.sun.jersey	jersey-bundle		1.19.4	84
+com.alibaba.alink	shaded_tensorflow_core_api		0.2.0-0.6	81
+com.alibaba.alink	shaded_alink_metadata_def		3.21.1-0.6	80
+com.alibaba.alink	shaded_flink_ai_extended_tf2		0.3.0-SNAPSHOT-0.6	80
+com.alibaba.alink	shaded_protobuf_java		3.6.1-0.6	80
+io.appium	java-client	all	9.4.0	79
+com.typesafe.play	play-ws-standalone_2.11		2.0.8	77
+org.apache.drill	drill-shaded-guava		28.2-jre	75
+org.apache.hudi	hudi-io	shaded	1.2.0	73
+org.apache.aries.spifly	org.apache.aries.spifly.dynamic.bundle		1.3.7	70
+com.typesafe.play	play-ws-standalone-json_2.11		2.0.8	67
+org.jboss.windup	gremlin-shaded		6.3.9.Final	67
+com.typesafe.play	play-ws-standalone-xml_2.11		2.0.8	66
+org.apache.pulsar	protobuf-shaded		2.1.1-incubating	64
+com.eed3si9n	shaded-jawn-parser_2.13		1.3.2	61
+org.python	jython-standalone		2.7.4	61
+org.apache.pulsar	bouncy-castle-bc-shaded		2.6.4	60
+com.netflix.astyanax	astyanax-cassandra-all-shaded		3.10.2	59
+io.streamnative	bouncy-castle-bc-shaded		2.6.3.4	57
+it.uniroma2.art.coda	coda-standalone		1.8.1	57
+org.jreleaser	jreleaser-resource-bundle		1.18.0	57
+org.ikasan	ikasan-uber-spec		4.1.0	56
+org.jboss.shrinkwrap.resolver	shrinkwrap-resolver-impl-maven	shaded	3.3.4	55
+com.yugabyte	jdbc-yugabytedb	all	42.7.3-yb-4	54
+io.mvnpm	esbuild-java-bundle-original		1.5.2	54
+org.apache.cxf	cxf-bundle		3.0.0-milestone2	54
+dev.zio	izumi-reflect-thirdparty-boopickle-shaded_native0.4_3		2.3.8	52
+org.apache.shardingsphere	shardingsphere-standalone-mode-repository-api		5.5.3	52
+dev.zio	izumi-reflect-thirdparty-boopickle-shaded_3		3.0.3	51
+org.apache.hbase.thirdparty	hbase-shaded-gson		4.1.13	51
+org.apache.hbase.thirdparty	hbase-shaded-miscellaneous		4.1.13	51
+org.apache.hbase.thirdparty	hbase-shaded-netty		4.1.13	51
+org.apache.shardingsphere	shardingsphere-standalone-mode-core		5.5.3	51
+org.netbeans.external	wagon-http-3.5.1-shaded		RELEASE140	51
+com.yahoo.vespa	jdisc_core	jar-with-dependencies	8.524.25	50
+org.reactivemongo	reactivemongo-shaded		1.1.0-RC15	50
+org.apache.cassandra	cassandra-driver-core	shaded	3.12.1	49
+org.apache.streampark	streampark-shaded-jackson		1.0.0	49
+org.apache.streampark	streampark-shaded-slf4j		1.0.0	49
+org.apache.fesod	fesod-shaded		2.0.2-incubating	48
+org.apache.shardingsphere	shardingsphere-standalone-mode-repository-memory		5.5.3	48
+org.sonatype.nexus	nexus-plugin-bundle-model		1.3	48
+dev.zio	izumi-reflect-thirdparty-boopickle-shaded_2.13		3.0.3	47
+ch.exense.step	step-functions-handler	shaded	3.27.5	46
+org.apache.storm	storm-shaded-deps		2.8.8	46
+dev.zio	izumi-reflect-thirdparty-boopickle-shaded_2.12		3.0.3	45
+dev.zio	izumi-reflect-thirdparty-boopickle-shaded_native0.4_2.13		2.3.8	45
+org.apache.hbase.thirdparty	hbase-shaded-protobuf		4.1.13	44
+org.apache.hive	hive-standalone-metastore-common		4.2.0	44
+org.spincast	spincast-shaded-dependencies		2.0.1	44
+com.yahoo.vespa	metrics	jar-with-dependencies	8.524.25	42
+org.apache.flink	flink-shaded-hadoop2_2.11		0.10.2	42
+org.apache.shardingsphere	shardingsphere-standalone-mode-repository-file		5.1.2	42
+ch.exense.step	step-functions-plugins-java-keyword-handler	jar-with-dependencies	3.27.5	41
+com.github.wechatpay-apiv3	wechatpay-java-core	all	0.2.17	41
+com.github.jiconfont	jiconfont-bundle		1.4.0	39
+com.github.wechatpay-apiv3	wechatpay-java	all	0.2.17	39
+com.microsoft.playwright	driver-bundle		1.52.0	38
+org.ikasan	ikasan-standalone-persistence		4.1.0	38
+com.typesafe.play	shaded-asynchttpclient		2.2.11	37
+io.streamnative	jetcd-core-shaded		4.0.5.2	37
+org.apache.flink	flink-shaded-hadoop1		0.10.2-hadoop1	37
+org.objectweb.proactive	proactive-programming-bundle		5.2.0-update-12	37
+com.uber.m3	tally-core		0.14.2	36
+com.vaadin	vaadin-dev-bundle		24.7.4	36
+com.eed3si9n	shaded-scalajson_2.11		1.0.0-M4	35
+com.linecorp.armeria	armeria-shaded		0.75.0	35
+com.typesafe.play	play-ws-standalone_2.12		2.1.11	35
+org.apache.zeppelin	zeppelin-interpreter-shaded		0.12.0	35
+fr.lirmm.graphik	view-parser	jar-with-dependencies	1.0.2	33
+io.github.greycode	shardingsphere-standalone-mode-repository-api		5.3.3.1	33
+org.apache.flink	flink-shaded-include-yarn		0.9.1	33
+ch.exense.step	step-functions-plugins-java-handler	jar-with-dependencies	3.27.5	32
+com.typesafe.play	play-ws-standalone-json_2.12		2.1.11	31
+com.typesafe.play	shaded-oauth		2.2.11	31
+io.github.greycode	shardingsphere-standalone-mode-core		5.3.3.1	31
+org.eclipse.ecsp	entities	shaded	1.1.1	31
+org.seleniumhq.selenium	htmlunit3-driver	jar-with-dependencies	4.32.0	31
+ch.exense.step	step-functions-plugins-composite-handler	jar-with-dependencies	3.27.5	30
+com.ascentstream.pulsar	jetcd-core-shaded		3.0.8.0-SNAPSHOT-16a7bcc	30
+com.typesafe.play	play-ws-standalone_3		2.2.11	30
+dev.zio	izumi-reflect-thirdparty-boopickle-shaded_3.0.0-RC3		1.1.1	30
+net.sansa-stack.thirdparty.it.unibz.inf.ontop	ontop-shaded-guava		4.3.0-2	30
+org.ikasan	ikasan-eip-standalone		4.1.0	30
+com.typesafe.play	play-ahc-ws-standalone_2.12		2.1.11	29
+org.apache.fluss	fluss-shaded-guava		32.1.3-jre-1.0-incubating	29
+org.metaeffekt.bundle.jsonschemafriend	ae-jsonschemafriend-core		0.12.5-1	29
+org.apache.fluss	fluss-shaded-jackson		2.15.3-1.0-incubating	28
+org.apache.fluss	fluss-shaded-netty		4.1.104.Final-1.0-incubating	28
+org.apache.hbase.thirdparty	hbase-shaded-jersey		4.1.13	28
+org.apache.hbase.thirdparty	hbase-shaded-jetty		4.1.13	28
+org.apache.parquet	parquet-pig-bundle		1.15.2	28
+org.metaeffekt.bundle.sevenzip	ae-7zip-java-util		0.4.0	28
+com.typesafe.play	play-ahc-ws-standalone_2.11		2.0.8	27
+dev.zio	izumi-reflect-thirdparty-boopickle-shaded_native0.4_2.12		2.3.8	27
+com.linkedin.pegasus	restli-netty-standalone		27.7.18	26
+org.apache.flink	flink-shaded-hadoop1_2.10		1.1.5-hadoop1	26
+org.glassfish.tyrus.bundles	tyrus-standalone-client		2.2.0	26
+org.playframework	shaded-asynchttpclient		3.1.0-M6	26
+org.playframework	shaded-oauth		3.1.0-M6	26
+pl.tlinkowski.unij	pl.tlinkowski.unij.bundle.jdk8		0.1.3	26
+org.apache.openejb	xbean-asm-shaded		3.6-r779512	25
+org.apache.pulsar	jetcd-core-shaded		4.2.2	25
+org.apache.pulsar	jetcd-core-shaded	shaded	4.2.2	25
+org.ikasan	ikasan-h2-standalone-persistence		4.1.0	25
+ai.platon.pulsar	gora-shaded-mongodb		0.9	24
+org.apache.openejb	xbean-finder-shaded		3.6-r779512	24
+org.apache.iotdb	pipe-api	jar-with-dependencies	2.0.8	23
+za.co.absa.shaded	absa-shaded-jackson		0.0.1	23
+com.alibaba.lindorm.thirdparty	lindorm-shaded-avatica		1.13.7	22
+com.facebook	ktfmt	jar-with-dependencies	0.54	22
+com.yahoo.vespa	container-apache-http-client-bundle		8.524.25	22
+dev.zio	izumi-reflect-thirdparty-boopickle-shaded_3.0.0-RC1		1.0.0-M16	22
+com.squareup.wire	wire-compiler	jar-with-dependencies	5.3.3	21
+com.uber.hoodie	hoodie-common		0.4.7	21
+org.apache.hudi	hudi-hadoop-mr-bundle		1.2.0	21
+org.apache.paimon	paimon-bundle		1.4.1	21
+ai.h2o	h2o-core	all	3.46.0.7	20
+com.aliyun.hbase	alihbase-protocol-shaded		2.8.7	20
+com.typesafe.play	play-ahc-ws-standalone_3		2.2.11	20
+io.7mind.izumi	fundamentals-thirdparty-boopickle-shaded_2.12		0.10.7	20
+io.7mind.izumi	fundamentals-thirdparty-boopickle-shaded_2.13		0.10.7	20
+nz.co.senanque	madura-bundle		4.5.9	20
+org.aksw.sparqlify	obda-api-bundle		0.9.8	20
+org.apache.hbase	hbase-protocol-shaded		3.0.0-beta-1	20
+org.apache.hive	hive-standalone-metastore-client		4.2.0	20
+org.into-cps.maestro	fmi	jar-with-dependencies	4.0.0	20
+org.nuiton	nuiton-utils	jar-with-dependencies	3.2	20
+org.webjars.npm	glslify-bundle		5.1.1	20
+com.jcabi	jcabi-xml	jar-with-dependencies	0.35.0	19
+com.typesafe.play	play-ws-standalone_2.13		2.2.11	19
+com.uber.hoodie	hoodie-hadoop-mr		0.4.7	19
+dev.zio	izumi-reflect-thirdparty-boopickle-shaded_3.0.0-RC2		1.1.0	19
+org.eclipse.ecsp	utils	shaded	1.1.1	19
+be.atbash.ee.security	octopus-se-standalone		0.6	18
+com.jcabi.incubator	xembly	jar-with-dependencies	0.32.2	18
+dev.zio	izumi-reflect-thirdparty-boopickle-shaded_sjs0.6_2.12		0.12.0-M0	18
+dev.zio	izumi-reflect-thirdparty-boopickle-shaded_sjs0.6_2.13		0.12.0-M0	18
+io.github.greycode	shardingsphere-standalone-mode-repository-jdbc		5.3.3.1	18
+org.apache.hudi	hudi-utilities-bundle_2.12		1.2.0	18
+org.apache.iotdb	iotdb-session	jar-with-dependencies	2.0.8	18
+org.eclipse.xtend	org.eclipse.xtend.standalone		2.4.3	18
+org.projectnessie.cel	cel-standalone		0.5.1	18
+ch.cern.hbase	hbase-protocol-shaded		2.2.4_1	17
+com.linkedin.calcite	calcite-core	shaded	1.21.0.267	17
+dev.zio	izumi-reflect-thirdparty-boopickle-shaded_sjs1_2.12		3.0.3	17
+dev.zio	izumi-reflect-thirdparty-boopickle-shaded_sjs1_2.13		3.0.3	17
+io.github.greycode	shardingsphere-standalone-mode-repository-jdbc-core		5.3.2.4	17
+ml.combust.bundle	bundle-ml_2.11		0.17.0	17
+ml.combust.bundle	bundle-ml_2.12		0.23.3	17
+net.welen.jmole	jmole-kernel	jar-with-dependencies	2.0.4	17
+org.apache.hudi	hudi-hive-sync-bundle		1.2.0	17
+org.apache.hudi	hudi-spark-bundle_2.12		1.0.0-beta2	17
+com.alibaba.fluss	fluss-shaded-guava		32.1.3-jre-2.2	16
+com.alibaba.ververica	ververica-connector-planner-common	jar-with-dependencies	1.20-vvr-11.1.2-jdk11	16
+com.clickhouse	client-v2	all	0.9.0	16
+com.typesafe.conductr	conductr-bundle-lib		2.2.0	16
+com.typesafe.play	play-ws-standalone-json_3		2.2.11	16
+com.typesafe.play	play-ws-standalone-xml_3		2.2.11	16
+com.uber.hoodie	hoodie-hive		0.4.7	16
+com.uber.hoodie	hoodie-timeline-service		0.4.7	16
+io.codekontor.mvnresolver	mvnresolver-uber		1.0.0.RC1	16
+org.apache.hudi	hudi-spark3.2-bundle_2.12		1.0.0-beta2	16
+org.apache.kyuubi	kyuubi-shaded-zookeeper-34		0.1.0	16
+org.apache.streampipes	streampipes-wrapper-standalone		0.98.0	16
+org.apereo.cas	cas-server-core-logging-api	all	7.0.10.1	16
+org.eclipse.ecsp	transformers	shaded	1.0.0	16
+org.playframework	play-ws-standalone_2.13		3.1.0-M6	16
+org.playframework	play-ws-standalone_3		3.1.0-M6	16
+org.webjars.npm	sigstore__bundle		3.1.0	16
+ai.platon.pulsar	pulsar-ql-common	shaded	3.0.15	15
+com.alibaba.fluss	fluss-shaded-jackson		2.15.3-2.2	15
+com.alibaba.fluss	fluss-shaded-netty		4.1.104-2.2	15
+com.alibaba.ververica	ververica-connector-planner-loader	jar-with-dependencies	1.20-vvr-11.1.2-jdk11	15
+com.aliyun.odps	odps-sdk-commons	shaded	0.52.3-public	15
+com.twilio.sdk	twilio	jar-with-dependencies	10.9.2	15
+com.typesafe.play	play-ahc-ws-standalone_2.13		2.2.11	15
+com.typesafe.play	play-ws-standalone-json_2.13		2.2.11	15
+com.uber.hoodie	hoodie-client		0.4.7	15
+dev.zio	izumi-reflect-thirdparty-boopickle-shaded_0.27		1.0.0-M9	15
+dev.zio	izumi-reflect-thirdparty-boopickle-shaded_sjs1_3		3.0.3	15
+io.github.greycode	shardingsphere-standalone-mode-repository-jdbc-h2		5.3.2.4	15
+io.liftwizard	liftwizard-bundle-prioritized-api		2.1.32	15
+org.apache.iotdb	external-service-api	jar-with-dependencies	2.0.8	15
+org.apache.iotdb	udf-api	jar-with-dependencies	2.0.8	15
+org.apache.shardingsphere	shardingsphere-standalone-mode-repository-jdbc-core		5.3.2	15
+org.apache.streampipes	streampipes-container-standalone		0.90.0	15
+com.alibaba.ververica	ververica-connector-common	jar-with-dependencies	1.20-vvr-11.1.2-jdk11	14
+com.linecorp.armeria	armeria-thrift0.9-shaded		0.75.0	14
+com.scylladb	java-driver-guava-shaded		4.19.0.1	14
+com.typesafe.play	play-ws-standalone-xml_2.13		2.2.11	14
+io.helidon.config	helidon-config-bundle		0.10.6	14
+org.apache.pinot	pinot-avro-base	shaded	1.5.0	14
+org.testingisdocumenting.webtau	webtau-standalone-runner-groovy		2.4	14
+com.github.samtools	htsjdk	all	4.3.0	13
+com.larksuite.oapi	larksuite-oapi-shaded-protobuf		2.4.6	13
+com.nablarch.framework	nablarch-fw-standalone		2.0.0	13
+com.uber.hoodie	hoodie-spark		0.4.7	13
+dev.zio	izumi-reflect-thirdparty-boopickle-shaded_sjs0.6_2.11		0.12.0-M0	13
+io.opentelemetry.instrumentation	opentelemetry-jdbc	all	2.16.0-alpha	13
+io.pinecone	pinecone-client	all	4.0.1	13
+org.apache.apex	apex-shaded-ning19		1.0.0	13
+org.apache.iotdb	trigger-api	jar-with-dependencies	2.0.8	13
+org.apache.shardingsphere	shardingsphere-standalone-mode-repository-jdbc-h2		5.3.2	13
+org.jetbrains.kotlinx	dataframe-core	all	0.16.0-dev-6263	13
+org.kiwiproject	consul-client	shaded	1.5.1	13
+org.playframework	play-ws-standalone-json_2.13		3.1.0-M6	13
+org.playframework	play-ws-standalone-json_3		3.1.0-M6	13
+org.playframework	play-ws-standalone-xml_2.13		3.1.0-M6	13
+org.playframework	play-ws-standalone-xml_3		3.1.0-M6	13
+za.co.absa.shaded	absa-shaded-jackson-module-scala_2.12		0.0.2	13
+co.elastic.apm	apm-agent-attach	standalone	1.22.0	12
+com.aliyun.odps	odps-sdk-core	shaded	0.52.3-public	12
+com.github.japgolly.scalajs-react	core-bundle-cb_io_sjs1_3		3.0.0-beta12	12
+com.uber.autodispose	autodispose		1.4.1	12
+com.uber.hoodie	hoodie-spark-bundle		0.4.7	12
+com.uber.jaeger	jaeger-thrift		0.27.0	12
+com.yugabyte	java-driver-guava-shaded		4.19.0-yb-1	12
+org.apache.gravitino	gravitino-spark-common	all	1.2.1	12
+org.apache.hudi	hudi-spark-bundle		0.5.0-incubating	12
+org.apache.sedona	shade-proto	shaded	1.9.0	12
+org.apache.tsfile	common	jar-with-dependencies	2.3.0	12
+org.eclipse.ecsp	cache-enabler	shaded	1.0.0	12
+org.jboss.arquillian.osgi	arquillian-osgi-bundle		2.2.2.Final	12
+org.jetbrains.kotlin	kotlin-osgi-bundle		2.2.0	12
+org.liblouis	liblouis-java	standalone	4.4.0	12
+org.playframework	play-ahc-ws-standalone_2.13		3.1.0-M6	12
+org.playframework	play-ahc-ws-standalone_3		3.1.0-M6	12
+com.hortonworks.registries	jersey-shaded		0.9.1	11
+com.oracle.apm.agent.java	apm-java-agent-opentracing-shaded		1.17.1.2	11
+com.uber.jaeger	jaeger-core		0.27.0	11
+com.yahoo.vespa	config-application-package	jar-with-dependencies	8.524.25	11
+dev.zio	izumi-reflect-thirdparty-boopickle-shaded_0.23		1.0.0-M2	11
+io.minio	minio-admin	all	8.5.17	11
+io.quarkus	quarkus-grpc-protoc-plugin	shaded	3.23.0	11
+org.alluxio	alluxio-shaded-client		313	11
+org.apache.geronimo	geronimo-jcache-simple	standalone	1.0.5	11
+com.ascentstream.pulsar	kafka-connect-avro-converter-shaded		2.10.7.4	10
+com.datadoghq	java-dogstatsd-client	jar-with-dependencies	4.4.4	10
+com.github.nbbrd.spreadsheet4j	spreadsheet-standalone		2.5.9	10
+com.github.siom79.japicmp	japicmp	jar-with-dependencies	0.23.1	10
+com.hurence.logisland	logisland-elasticsearch-shaded		2.3.3	10
+com.linecorp.centraldogma	centraldogma-common-shaded		0.32.1	10
+com.stripe	rainier-shaded-asm		6.0_0	10
+io.streamnative	kafka-connect-avro-converter-shaded		2.11.4.3-22cb86	10
+org.apache.pulsar	kafka-connect-avro-converter-shaded		2.11.4	10
+org.apache.tsfile	tsfile	jar-with-dependencies	2.3.0	10
+org.eclipse.ecsp	nosql-dao	shaded	1.1.1	10
+org.jboss.as	jboss-as-standalone-client		7.0.0.Alpha1	10
+com.alibaba.blink	flink-shaded-hadoop3		blink-3.7.0	9
+com.axway.ats.framework.agent.standalone	ats-agent-systemoperations		4.0.8	9
+com.clickhouse	clickhouse-http-client	shaded	0.9.0	9
+com.oracle.apm.agent.java	apm-java-agent-tracer-shaded		1.17.1.2	9
+com.sparkutils	kogito_shaded		0.0.12	9
+com.twosigma.webtau	webtau-standalone-runner-groovy		1.20	9
+com.uber.tchannel	tchannel-core		0.8.30	9
+cz.seznam.euphoria	shaded-guava		21.0	9
+gov.nih.ncats	molwitch-cdk	jar-with-dependencies	1.0.24	9
+io.github.aliyunmq	rocketmq-shaded-slf4j-api-bridge		1.0.0	9
+io.github.spannm	ucanaccess	uber	5.1.3	9
+io.openlineage	openlineage-java	all	1.34.0	9
+io.opentracing.contrib	jaeger-client-bundle		1.0.0	9
+org.apache.pinot	pinot-yammer	shaded	1.5.0	9
+org.apache.ratis	ratis-proto-shaded		0.2.0	9
+org.apache.tinkerpop	gremlin-shaded		4.0.0-beta.2	9
+org.beryx.viewreka	viewreka-bundle-util		0.2.1-alpha-3	9
+org.eclipse.jetty.aggregate	jetty-all	uber	9.4.57.v20241219	9
+org.eclipse.kapua	kapua-device-management-bundle-api		1.6.12	9
+org.finos.legend.engine	legend-engine-xt-relationalStore-spanner-jdbc-shaded		4.88.8	9
+org.finos.legend.shared	legend-shared-server	shaded	0.27.0	9
+org.jboss.webbeans	webbeans-osgi-bundle		1.0.0.PREVIEW1	9
+org.openksavi.sponge	sponge-core-shaded		1.0.6	9
+org.opensearch.migrations.snapshots	RfsCommon	all	0.3.3.3	9
+org.telegram	telegrambots-meta	jar-with-dependencies	9.0.0	9
+org.tinygroup	org.tinygroup.bundle		2.0.1	9
+pl.fhframework	cache-standalone		4.10.401	9
+pl.fhframework	fhJpa-standalone		4.10.401	9
+pl.fhframework	pubsub-standalone		4.10.401	9
+uk.co.real-logic	artio-codecs	all	0.168	9
+com.alibaba.blink	flink-shaded-hadoop2		1.5.1	8
+com.atlan	atlan-java	jar-with-dependencies	5.2.2	8
+com.datastax.oss	java-driver-core-shaded		4.17.0	8
+com.kohlschutter.jdk	standalone-util		1.1.3	8
+com.scalar-labs	scalardb-analytics-spark-scalardb-shaded		3.12.0	8
+com.typesafe.conductr	scala-conductr-bundle-lib_2.11		2.2.0	8
+com.uber.autodispose	autodispose-coroutines-interop		1.4.1	8
+com.uber.autodispose	autodispose-lifecycle		1.4.1	8
+de.darmstadt.tu.crossing.CrySL	de.darmstadt.tu.crossing.CrySL	jar-with-dependencies	4.0.4	8
+de.gematik.test	tiger-httpbin	jar-with-dependencies	3.7.9	8
+io.7mind.izumi	fundamentals-thirdparty-boopickle-shaded_sjs0.6_2.12		0.10.7	8
+io.7mind.izumi	fundamentals-thirdparty-boopickle-shaded_sjs0.6_2.13		0.10.7	8
+ml.combust.bundle	bundle-ml_2.10		0.9.6	8
+org.apache.directory.api	api-ldap-codec-standalone		2.1.8	8
+org.apache.directory.shared	shared-ldap-codec-standalone		1.0.0-M13	8
+org.apache.pinot	pinot-java-client	shaded	1.5.0	8
+org.apache.pinot	pinot-json	shaded	1.5.0	8
+org.apache.pinot	pinot-kafka-base	shaded	1.5.0	8
+org.apache.tephra	tephra-core-shaded		0.16.1	8
+org.apache.tomee	tomee-embedded	uber	10.1.5	8
+org.arquillian.ape	arquillian-ape-sql-standalone-core		2.0.0-alpha.7	8
+org.beryx.viewreka	viewreka-bundle-repo		0.2.1-alpha-3	8
+org.objectweb.joram	joram-common-util-bundle		5.3.0	8
+org.plumelib	reflection-util	all	1.1.5	8
+ch.leadrian.stubr	stubr-shaded-dependencies		1.1.0	7
+com.atlan	package-toolkit-runtime	jar-with-dependencies	5.2.2	7
+com.duosecurity	duo-client	jar-with-dependencies	0.7.1	7
+com.eed3si9n.remoteapis.shaded	shaded-remoteapis-java		2.3.0-M1-52317e00d8d4c37fa778c628485d220fb68a8d08	7
+com.kakao.mango	mango-shaded_2.10		0.5.0	7
+com.kakao.mango	mango-shaded_2.11		0.5.0	7
+com.linecorp.centraldogma	centraldogma-client-shaded		0.32.1	7
+com.linecorp.centraldogma	centraldogma-common-legacy-shaded		0.32.1	7
+com.twitter	parquet-hive-bundle		1.6.0	7
+com.typesafe.play	play-ws-standalone_2.13.0-RC2		2.1.0-M2	7
+com.uber.rib	rib-coroutines		0.16.3	7
+eu.europa.ec.joinup.sat	jdplus-toolkit-cli-plugin	uber	3.5.0	7
+io.gatling	gatling-asm-shaded		9.8.0	7
+io.gatling	gatling-recorder-bc-shaded		1.80.0	7
+io.mongock	mongock-standalone-base		5.5.1	7
+org.apache.zeppelin	zeppelin-jupyter-interpreter-shaded		0.12.0	7
+org.eclipse.ecsp	api-common	shaded	1.0.1	7
+org.foundationdb	fdb-record-layer-core	all	4.3.6.0	7
+org.glavo.kala	kala-common	all	0.82.0	7
+org.lockss	lockss-spring-bundle		2.15.2	7
+org.mvnpm.at.sigstore	bundle		3.1.0	7
+org.objectweb.joram	jcup-bundle		5.3.0	7
+org.opensearch.migrations.snapshots	SearchSnapshotExtractor	all	0.3.3.3	7
+pl.touk.nussknacker	nussknacker-standalone-api_2.11		0.4.3	7
+com.aliyun	ocr_api20210707	shaded	3.1.3	6
+com.clickhouse	clickhouse-jdbc	all	0.9.0	6
+com.duosecurity	duo-universal-sdk	jar-with-dependencies	1.3.1	6
+com.github.mcollovati	hilla-shaded-deps		24.8.0-alpha1	6
+com.github.pshirshov.izumi.r2	fastparse-shaded_2.12		0.7.3	6
+com.linecorp.centraldogma	centraldogma-client-armeria-shaded		0.32.1	6
+com.michaelpollmeier	scala-repl-pp-shaded-libs_3		0.5.7	6
+com.uber.motif	motif		0.4.0-alpha06	6
+com.uber.motif	motif-ast		0.4.0-alpha06	6
+com.uber.rib	rib-uava		0.9.2	6
+de.bwaldvogel	mongo-java-server	all	1.47.0	6
+dev.lukebemish	unmergetool	all	0.1.1	6
+org.apache.felix	org.apache.felix.http.bundle		3.0.0	6
+org.apache.flink	flink-ml-uber-1.17		2.3.0	6
+org.apache.flink	flink-shaded-hadoop-2-uber		2.8.3-10.0	6
+org.apache.openejb.patch	openejb-cxf-bundle		2.5.2	6
+org.apache.pinot	pinot-confluent-avro	shaded	1.5.0	6
+org.apache.pinot	pinot-thrift	shaded	1.5.0	6
+org.apache.seatunnel	seatunnel-shade-hadoop3-uber		3.1.4-3.0.0	6
+org.dm.gradle	gradle-bundle-plugin		0.10.0	6
+org.eclipse.kapua	kapua-device-bundle-api		0.3.2	6
+org.hansken.plugin.extraction	common	shaded	0.9.8	6
+org.jetbrains.intellij	plugin-repository-rest-client	all	2.0.47	6
+org.objectweb.joram	joram-shared-bundle		5.3.0	6
+org.plumelib	plume-util	all	1.11.0	6
+org.scijava	jython-shaded		2.7.1.1	6
+pl.touk.nussknacker	nussknacker-standalone-api_2.12		1.1.1	6
+za.co.absa.shaded	absa-shaded-jackson-module-scala_2.11		0.0.2	6
+ai.h2o	h2o-algos	all	3.46.0.7	5
+ch.cern.hbase	hbase-shaded-client		2.2.4_1	5
+com.aliyun.openservices	tablestore-shaded-httpasyncclient		4.0.2	5
+com.aliyun.openservices	tablestore-shaded-protobuf		4.28.2	5
+com.atlan	package-toolkit-config	jar-with-dependencies	5.2.2	5
+com.clickhouse	jdbc-v2	all	0.8.6	5
+com.clickhouse	jdbc-v2	shaded	0.8.6	5
+com.eed3si9n	shaded-asynchttpclient		0.9.3	5
+com.huaweicloud	esdk-obs-java-bundle		3.25.5	5
+com.ibm.cics	cics-bundle-common		2.0.2	5
+com.kohlschutter.jdk.compiler	standalone-jdk11		1.1.3	5
+com.kohlschutter.jdk.compiler	standalone-jdk21		1.1.3	5
+com.linecorp.centraldogma	centraldogma-client-armeria-legacy-shaded		0.32.1	5
+com.typesafe.conductr	scala-conductr-bundle-lib_2.12		2.2.0	5
+com.uber.javaxextras	javax-extras		0.1.0	5
+com.uber.motif	motif-models		0.4.0-alpha06	5
+com.uber.rib	rib-base		0.16.3	5
+eu.cloudnetservice.cloudnet	driver	all	4.0.0-RC11.2	5
+io.gitlab.arturbosch.detekt	detekt-cli	all	1.23.8	5
+io.gravitee.node	gravitee-node-cache-plugin-standalone		7.9.1	5
+io.gravitee.node	gravitee-node-cluster-plugin-standalone		7.9.1	5
+io.johnsonlee.exec	fetch	all	0.9.0	5
+io.mongock	mongock-standalone		5.5.1	5
+ml.combust.bundle	bundle-hdfs_2.11		0.17.0	5
+ml.combust.bundle	bundle-hdfs_2.12		0.23.3	5
+net.md-5	SpecialSource	shaded	1.11.5	5
+org.apache.atlas	hbase-shaded-client-fixed		2.5.0	5
+org.apache.hbase	hbase-shaded-client		3.0.0-beta-1	5
+org.apache.reef	reef-runtime-standalone		0.16.0	5
+org.apache.seatunnel	seatunnel-hadoop3-3.1.4-uber		2.3.13	5
+org.apache.shardingsphere	shardingsphere-standalone-mode-repository-jdbc		5.5.3	5
+org.apache.skywalking	cluster-standalone-plugin		10.1.0	5
+org.eclipse.ecsp	device-common	shaded	1.0.0	5
+org.jboss.narayana.lra	lra-coordinator-jar	jar-with-dependencies	1.0.1.Final	5
+org.objectweb.joram	joram-rt-bundle		5.3.0	5
+org.sonatype.sisu	sisu-bundle-launcher		1.11.0-01	5
+org.webjars.npm	bundle-name		4.1.0	5
+ru.yandex.qatools.allure	allure-bundle		1.5.4	5
+be.fluid-it.microservice.bundle	microservice-bundle-api		0.1-16	4
+be.orbinson.aem	aem-groovy-console-bundle		19.0.8	4
+com.adobe.acs	acs-aem-commons-bundle		6.14.0	4
+com.aliyun	dingtalk	shaded	2.2.25	4
+com.aliyun.odps	odps-sdk-mapred	shaded	0.52.3-public	4
+com.aliyun.odps	odps-sdk-udf	shaded	0.52.3-public	4
+com.aliyun.openservices	tablestore	jar-with-dependencies	5.17.6	4
+com.amazonaws	aws-athena-federation-sdk	shaded	2025.15.1	4
+com.baidu.hugegraph	hbase-shaded-endpoint		2.0.6	4
+com.clickhouse	clickhouse-jdbc	shaded	0.8.6	4
+com.eed3si9n	shaded-scalajson_2.10		1.0.0-M4	4
+com.gitee.l0km	sql2java-velocity	standalone	3.4.0	4
+com.jalalkiswani	j-framework-standalone		7.0.0-PRE-RELEASE	4
+com.linecorp.armeria	armeria-logback-shaded		0.75.0	4
+com.netflix.eureka	eureka2-client-shaded		2.0.0-rc.2	4
+com.typesafe.play	play-ws-standalone-json_2.13.0-RC2		2.1.0-M2	4
+com.typesafe.play	play-ws-standalone-xml_2.12		2.1.11	4
+com.typesafe.play	play-ws-standalone-xml_2.13.0-RC2		2.1.0-M2	4
+com.uber.motif	motif-core		0.4.0-alpha06	4
+dev.zio	izumi-reflect-thirdparty-boopickle-shaded_native0.4.0-M2_2.11		1.0.0-M12	4
+io.karatelabs	karate-core	all	1.5.2.RC4	4
+io.lionweb.lionweb-java	lionweb-java-2024.1-core	all	0.4.5	4
+izpack	standalone-compiler		3.8.0	4
+org.aksw.beast	beast-bundle		1.0.0	4
+org.apache.felix	org.apache.felix.webconsole	all	4.9.10	4
+org.apache.hive	hive-standalone-metastore-server		4.2.0	4
+org.apache.iceberg	iceberg-aws-bundle		1.11.0	4
+org.apache.ignite	ignite-jdbc	all	3.1.0	4
+org.apache.myfaces.extensions.scripting	extscript-myfaces20-bundle		1.0.6	4
+org.apache.pinot	pinot-jdbc-client	shaded	1.5.0	4
+org.apache.pulsar	pulsar-client-admin-shaded-for-functions		2.0.1-incubating	4
+org.choco-solver	choco-solver	jar-with-dependencies	5.0.0-beta.1	4
+org.conductoross	conductor-client	all	4.0.11	4
+org.eclipse.edc	federatedcatalog-dcp-bom	all	0.13.0	4
+org.eclipse.kapua	kapua-device-bundle-internal		0.3.2	4
+org.eclipse.kapua	kapua-device-management-bundle-internal		1.6.12	4
+org.fitnesse	fitnesse	standalone	20250223	4
+org.harctoolbox	IrpTransmogrifier	jar-with-dependencies	1.2.14	4
+org.opensearch.migrations.trafficcapture	RFS	all	0.2.4.2	4
+org.osgi	org.knopflerfish.bundle.useradmin		4.1.1	4
+org.prompto	Standalone		0.1.57	4
+org.protelis	protelis-interpreter	all	18.1.1	4
+org.telegram	telegrambots-longpolling	jar-with-dependencies	9.0.0	4
+org.wildfly.prospero	prospero-cli	shaded	1.1.18.Final	4
+org.xerial	fluentd-standalone		0.1.2	4
+pl.touk.nussknacker	nussknacker-standalone-engine_2.11		0.4.3	4
+ai.h2o	mojo2-runtime-api	all	2.8.9	3
+be.fluid-it.microservice.bundle	microservice-bundle-core		0.1-16	3
+be.ugent.idlab.knows	function-agent-java	jar-with-dependencies	1.2.1	3
+com.aliyun.odps	odps-common-local	shaded	0.52.3-public	3
+com.aliyun.odps	odps-lot-proto	shaded	0.52.3-public	3
+com.bazaarvoice.dropwizard	dropwizard-configurable-assets-bundle		0.2.2	3
+com.betfair.cougar	cougar-standalone-ev		3.2.1	3
+com.codenameone	codenameone-javase	jar-with-dependencies	7.0.182	3
+com.force.api	force-wsc	uber	64.0.3	3
+com.github.nfalco79	junit4osgi-bundle		1.2.15	3
+com.github.twitch4j	twitch4j-helix	all	1.25.0	3
+com.github.xuwei-k	play-ws-standalone_2.13		2.1.7-fork-2	3
+com.google.cloud.bigtable	protobuf-java-format-shaded		2.18.3	3
+com.google.cloud.flink	flink-1.17-connector-bigquery	shaded	1.0.0	3
+com.jalalkiswani	jk-framework-standalone		7.0.0-M7	3
+com.konghq	unirest-java-core	standalone	4.0.13	3
+com.manydesigns	portofino-spring-boot	standalone	5.3.4	3
+com.rnkrsoft.framework	framework-standalone		1.0.2	3
+com.scylladb	scylla-driver-core	shaded	3.11.5.7	3
+com.soterianetworks	spase-standalone		0.9.46	3
+com.starrocks	jprotobuf-starrocks	jar-with-dependencies	1.0.0	3
+com.typesafe.conductr	akka24-conductr-bundle-lib_2.11		2.2.0	3
+com.typesafe.conductr	akka25-conductr-bundle-lib_2.11		2.2.0	3
+com.typesafe.conductr	akka25-conductr-bundle-lib_2.12		2.2.0	3
+com.typesafe.play	play-ahc-ws-standalone_2.13.0-RC2		2.1.0-M2	3
+com.typesafe.play	play-ws-standalone_2.13.0-M3		2.0.0	3
+com.typesafe.play	play-ws-standalone_2.13.0-M5		2.0.4	3
+com.uber.artist	artist-api		0.4.9	3
+com.uber.crumb	crumb-annotations		0.1.0	3
+com.uber.jaeger	jaeger-context		0.27.0	3
+com.uber.motif	motif-errormessage		0.4.0-alpha06	3
+com.vaadin	vaadin-prod-bundle		24.7.4	3
+com.yugabyte	java-driver-core-shaded		4.19.0-yb-1	3
+de.fraunhofer.iem	CryptoAnalysisScopes	jar-with-dependencies	5.0.0	3
+eu.europa.ec.joinup.sat	jdplus-sa-cli-plugin	uber	3.5.0	3
+io.7mind.izumi	fastparse-shaded_2.12		0.8.6	3
+io.apicurio	apicurio-registry-app	all	3.0.8	3
+io.arenadata.hive	hive-jdbc	standalone	2.3.9_arenadata5	3
+io.cdap.cdap	cdap-support-bundle		6.11.0	3
+io.github.nunumao	standalone-common		0.0.2	3
+io.gravitee.apim.gateway.standalone	gravitee-apim-gateway-standalone-container		4.8.0	3
+io.gravitee.standalone	gravitee-standalone-bootstrap		0.1.0	3
+io.gravitee.standalone	gravitee-standalone-container		0.1.0	3
+io.helidon.security	helidon-security-bundle		0.10.6	3
+io.mantisrx	mantis-publish-netty	all	3.4.0	3
+io.quarkiverse.operatorsdk	quarkus-operator-sdk-bundle-generator		7.1.1	3
+io.scalajs.npm	expressjs-bundle_sjs0.6_2.11		0.3.0.3	3
+io.scalajs.npm	expressjs-bundle_sjs0.6_2.12		0.3.0.3	3
+io.selendroid	selendroid-standalone		0.17.0	3
+io.spring.javaformat	spring-javaformat-formatter-shaded		0.0.47	3
+io.streamnative.connectors	managed-ledger-shaded		2.7.6	3
+io.vertx	vertx-web-templ-jade	shaded	4.5.14	3
+ml.bundle	bundle-ml_2.10		0.1.1	3
+ml.bundle	bundle-ml_2.11		0.1.1	3
+ml.karmaconfigs	KarmaAPI-Bundle		1.3.2	3
+net.colesico.framework	colesico-bundle-base		5.3.0	3
+net.robyf	dbpatcher	standalone	1.0.6	3
+net.sf.tsl2nano	tsl2.nano.h5	standalone	2.5.4b	3
+net.sourceforge.jadex	jadex-platform-standalone		2.1	3
+net.tascalate.javaflow	net.tascalate.javaflow.tools.jar	shaded	2.7.8	3
+org.apache.eventmesh	eventmesh-connector-standalone		1.8.0-release	3
+org.apache.gravitino	gravitino-spark-3.4_2.12	all	1.2.1	3
+org.apache.gravitino	gravitino-spark-3.4_2.13	all	1.2.1	3
+org.apache.hive	hive-jdbc	standalone	4.2.0	3
+org.apache.james	apache-mailet-crypto	jar-with-dependencies	3.9.0	3
+org.apache.nifi.registry	nifi-registry-ranger-jersey-bundle		2.0.0-M2	3
+org.apache.pulsar	pulsar-io-kinesis-kpl-shaded		4.2.2	3
+org.apache.pulsar	pulsar-io-kinesis-kpl-shaded	shaded	4.0.11	3
+org.codehaus.fabric3.standalone	fabric3-standalone-admin		1.7	3
+org.codehaus.fabric3.standalone	fabric3-standalone-api		1.1	3
+org.codehaus.fabric3.standalone	standalone-api		0.1	3
+org.codehaus.izpack	izpack-standalone-compiler		4.3.5	3
+org.eclipse.ecsp	services-common	shaded	1.0.2	3
+org.eclipse.ecsp	sql-dao	shaded	1.1.2	3
+org.hibernate.search	hibernate-search-mapper-pojo-standalone		8.0.0.Final	3
+org.into-cps.maestro	maestro	jar-with-dependencies	4.0.0	3
+org.jomc.standalone	jomc-standalone-model		1.0-beta-2	3
+org.ninjaframework	ninja-standalone		7.0.0	3
+org.objectweb.joram	joram-mom-bundle		5.3.0	3
+org.openwms	org.openwms.common.service.lib	all	3.0.0	3
+org.openwms	org.openwms.core.process.execution	all	0.1.0	3
+org.openwms	org.openwms.tms.transportation	all	2.0.0	3
+org.ow2.joram	joram-tools-jakartatool	jar-with-dependencies	5.24.0	3
+org.ow2.joram	joram-tools-jmscheck	jar-with-dependencies	5.24.0	3
+org.ow2.joram	joram-tools-jmstool	jar-with-dependencies	5.24.0	3
+org.sonatype.sisu	sisu-bundle-launcher-servlet		1.11.0-01	3
+org.telegram	telegrambots-webhook	jar-with-dependencies	9.0.0	3
+org.wso2.am.analytics.publisher	org.wso2.am.analytics.publisher.client	jar-with-dependencies	1.2.36	3
+pl.touk.nussknacker	nussknacker-standalone-util_2.11		0.4.3	3
+uk.co.real-logic	artio-binary-entrypoint-codecs	all	0.168	3
+xyz.jpenilla	reflection-remapper	all	0.1.3	3
+biz.netcentric.cq.tools.accesscontroltool	accesscontroltool-bundle		3.6.2	2
+ch.cern.hbase	hbase-shaded-client-byo-hadoop		2.2.4_1	2
+ch.cern.hbase	hbase-shaded-mapreduce		2.2.4_1	2
+ch.cern.hbase.connectors.spark	hbase-spark-protocol-shaded		1.0.1_spark-3.0.1_4	2
+com.alibaba.hologres	hologres-connector-flink-base	jar-with-dependencies	1.5.1	2
+com.alibaba.ververica	ververica-connector-jdbc	jar-with-dependencies	1.20-vvr-11.1.2-jdk11	2
+com.aliyun	dysmsapi20170525	shaded	4.1.1	2
+com.aliyun	fc20230330	shaded	4.3.5	2
+com.aliyun	fc_open20210406	shaded	2.1.0	2
+com.aliyun.odps	odps-sdk-lot	shaded	0.52.3-public	2
+com.aliyun.openservices	aliyun-log	jar-with-dependencies	0.6.126	2
+com.amazon.emr	emr-dynamodb-hadoop	shaded	5.6.0	2
+com.amazonaws	aws-java-sdk-bundle		1.12.797	2
+com.assertthat.plugins	assertthat-bdd-standalone		1.9.12	2
+com.axway.ats.framework.agent.standalone	ats-agent-monitoring		4.0.0-SHAPSHOT	2
+com.bazaarvoice.dropwizard	dropwizard-caching-bundle		2.0.5	2
+com.codenameone	codenameone-javase-svg	jar-with-dependencies	7.0.182	2
+com.documents4j	documents4j-util-standalone		1.1.13	2
+com.gitee.l0km	cassdk-bridge	standalone	2.1.1	2
+com.gitee.l0km	cassdk-wrapper	standalone	2.1.1	2
+com.github.aquality-automation	aquality-selenium-core	jar-with-dependencies	4.6.0	2
+com.github.ldaniels528	scalajs-nodejs-bundle_sjs0.6_2.11		0.2.3.2	2
+com.github.marschall	zipfilesystem-standalone		1.0.1	2
+com.github.tototoshi	play-ws-standalone-json4s-core_2.11		0.3.1	2
+com.github.tototoshi	play-ws-standalone-json4s-core_2.12		0.3.1	2
+com.github.tototoshi	play-ws-standalone-json4s-core_2.13		0.3.1	2
+com.google.cloud	google-cloud-nio	shaded	0.133.0	2
+com.google.cloud.bigtable	bigtable-hbase-2.x-shaded		2.18.3	2
+com.guardsquare	proguard-gradle	all	7.7.0	2
+com.intel.qat	parquet-hive-binding-bundle		1.10.0	2
+com.joliciel.ljtrad	yivo-transcriber	shaded	1.0.1	2
+com.khubla.antlr4formatter	antlr4-formatter-standalone		1.2.1	2
+com.kohlschutter.jdk	standalone-home		1.0.0	2
+com.luhuiguo.grpc	grpc-netty-shaded		1.43.2.GM	2
+com.mastfrog	simplevalidation-standalone		1.14.1	2
+com.michaelpollmeier	scala-repl-pp-shaded-libs_3.5.2		0.4.12	2
+com.michaelpollmeier	scala-repl-pp-shaded-libs_3.6.4		0.4.13	2
+com.orientechnologies	orientdb-jdbc	all	3.2.41	2
+com.pinterest.ktlint	ktlint-cli	all	1.6.0	2
+com.scanoss	scanoss	jar-with-dependencies	0.11.0	2
+com.seeq	seeq-sdk	all	65.1.15-v202506231912	2
+com.softwaremill.sttp.tapir	tapir-swagger-ui-bundle_3		1.11.25	2
+com.stripe	rainier-shaded-asm_2.12		0.1.2	2
+com.typesafe.conductr	akka23-conductr-bundle-lib_2.11		1.9.4	2
+com.typesafe.conductr	play25-conductr-bundle-lib_2.11		2.2.0	2
+com.typesafe.conductr	play26-conductr-bundle-lib_2.11		2.2.0	2
+com.typesafe.conductr	play26-conductr-bundle-lib_2.12		2.2.0	2
+com.uber.autodispose2	autodispose		2.2.1	2
+com.uber.concurrency-loadbalancer	concurrency-loadbalancer-core		0.1.5	2
+com.uber.hoodie	hoodie-hadoop-mr-bundle		0.4.7	2
+com.uber.jaeger	jaeger-jaxrs2		0.27.0	2
+com.uber.motif	motif-core2		0.0.18	2
+com.uber.nullaway	nullaway		0.12.7	2
+com.uber.sdk	uber-core		0.8.5	2
+com.vaadin	flow-migration	standalone	2.11.5	2
+com.walmartlabs.concord.runtime.v2	concord-runner-v2	jar-with-dependencies	2.27.0	2
+de.adorsys	datasafe-migration-shaded-0.6.1		1.0.3.2	2
+de.adorsys	datasafe-migration-shaded-1.0.0		0.6.0	2
+de.adorsys	datasafe-migration-shaded-1.0.1		1.0.0.1	2
+de.adorsys	datasafe-migration-shaded-1.0.3		1.0.3.2	2
+de.darmstadt.tu.crossing.CrySL	de.darmstadt.tu.crossing.CrySL.ide	jar-with-dependencies	4.0.4	2
+de.fraunhofer.iem	CryptoAnalysis	jar-with-dependencies	5.0.0	2
+de.qaware.tools.openapi-generator-for-spring	openapi-generator-for-spring-shaded		6.0.0	2
+eu.maveniverse.maven.mima.runtime	standalone-shared		3.0.0-alpha-3	2
+fr.insee.trevas	vtl-engine	jar-with-dependencies	1.9.0	2
+fr.jetoile.hadoop	hadoop-unit-standalone-common		1.5	2
+io.apiman	apiman-gateway-platforms-war-standalone-common		1.2.1.Final	2
+io.appform.ranger	ranger-server-bundle		1.1-RC5	2
+io.delta	delta-standalone_2.12		3.3.2	2
+io.get-coursier	coursier-cli_2.12	standalone	1.1.0-M14-7	2
+io.github.astonbitecode	j4rs	jar-with-dependencies	0.22.0	2
+io.gravitee.apim.gateway.standalone	gravitee-apim-gateway-standalone-bootstrap		4.8.0	2
+io.gravitee.apim.rest.api.standalone	gravitee-apim-rest-api-standalone-bootstrap		4.8.0	2
+io.gravitee.apim.rest.api.standalone	gravitee-apim-rest-api-standalone-container		4.8.0	2
+io.gravitee.gateway.standalone	gravitee-gateway-standalone-bootstrap		3.13.1	2
+io.gravitee.gateway.standalone	gravitee-gateway-standalone-container		3.13.1	2
+io.gravitee.management.standalone	gravitee-management-api-standalone-bootstrap		1.30.31	2
+io.gravitee.management.standalone	gravitee-management-api-standalone-container		1.30.31	2
+io.gravitee.rest.api.management.standalone	gravitee-rest-api-management-standalone-bootstrap		3.0.0-alpha	2
+io.gravitee.rest.api.management.standalone	gravitee-rest-api-management-standalone-container		3.0.0-alpha	2
+io.gravitee.rest.api.portal.standalone	gravitee-rest-api-portal-standalone-bootstrap		3.0.0-alpha	2
+io.gravitee.rest.api.portal.standalone	gravitee-rest-api-portal-standalone-container		3.0.0-alpha	2
+io.gravitee.rest.api.standalone	gravitee-rest-api-standalone-bootstrap		3.10.0	2
+io.gravitee.rest.api.standalone	gravitee-rest-api-standalone-container		3.10.0	2
+io.hyperfoil.tools	yaup	uber	0.9.2	2
+io.johnsonlee.kx	fetch	all	1.1.0	2
+io.mosip.demosdk	demosdk	jar-with-dependencies	1.3.0-beta.1	2
+io.mvnpm	esbuild-java-bundle-scss		1.5.2	2
+io.nosqlbench	driver-cql-shaded		4.15.102	2
+io.prometheus	protobuf-shaded		1.0.0-alpha-1	2
+io.sightly	io.sightly.tck	standalone	1.4.5	2
+io.vertigo	vertigo-studio	standalone	4.3.1	2
+io.vertx	vertx-maven-service-factory	shaded	4.5.14	2
+io.vertx	vertx-web-templ-freemarker	shaded	5.0.0.CR7	2
+io.vertx	vertx-web-templ-handlebars	shaded	5.0.0.CR7	2
+io.vertx	vertx-web-templ-thymeleaf	shaded	5.0.0.CR7	2
+jakarta.validation	beanvalidation-standalone-container-adapter		3.0.1	2
+me.hsgamer	uni-hologram-spigot-bundle		2.5.0	2
+net.jawr	jawr-bundle-processor		1.4.2	2
+net.jawr.tools	jawr-bundle-processor		3.9	2
+net.karneim	pojobuilder	jar-with-dependencies	4.3.1	2
+net.neoforged	jarcompatibilitychecker	all	0.1.13	2
+net.open-esb.runtime.standalone	openesb-standalone-container		3.0.6	2
+net.welen.jmole	jmole-cdi	jar-with-dependencies	2.0.4	2
+nl.martijndwars	web-push	all	5.1.2	2
+org.apache.atlas	atlas-hbase-client-shaded		1.2.0	2
+org.apache.drill.contrib.storage-hive	drill-hive-exec-shaded		1.22.0	2
+org.apache.eventmesh	eventmesh-storage-standalone		1.12.0-release	2
+org.apache.flink	flink-ml-uber		2.2.0	2
+org.apache.flink	flink-shaded-curator-recipes		1.3.3	2
+org.apache.flink	statefun-flink-io-bundle		3.3.0	2
+org.apache.flink	statefun-protobuf-shaded		3.3.0	2
+org.apache.gravitino	gravitino-hive-metastore-common	all	1.2.1	2
+org.apache.hbase	hbase-shaded-client-byo-hadoop		3.0.0-beta-1	2
+org.apache.hbase	hbase-shaded-mapreduce		3.0.0-beta-1	2
+org.apache.hbase.connectors.spark	hbase-spark-protocol-shaded		1.0.1	2
+org.apache.hive	hive-standalone-metastore-rest-catalog		4.2.0	2
+org.apache.inlong	sort-standalone-common		2.3.0	2
+org.apache.james	james-server-rate-limiter	jar-with-dependencies	3.9.0	2
+org.apache.myfaces.extensions.cdi.bundles	myfaces-extcdi-bundle-jsf20		1.0.6	2
+org.apache.pulsar	pulsar-client-reactive-producer-cache-caffeine-shaded		0.7.0	2
+org.apache.skywalking	collector-cluster-standalone-provider		5.0.0-GA	2
+org.choco-solver	choco-parsers	jar-with-dependencies	5.0.0-beta.1	2
+org.cogchar	ext.bundle.ops4j.pax.web		1.1.4	2
+org.dellroad	leveldb	uber	0.12	2
+org.dominokit	domino-ui-shared-shaded		1.0.7-SHADED-1	2
+org.eclipse.jetty	jetty-start	shaded	12.0.21	2
+org.eclipse.kapua	kapua-device-management-bundle-job		1.6.12	2
+org.eclipse.xtext	org.eclipse.xtext.standalone		2.4.3	2
+org.foundationdb	fdb-relational-server	all	4.3.6.0	2
+org.glassfish.hk2	contract-bundle		4.0.0-M3	2
+org.glassfish.jersey.examples.osgi-helloworld-webapp	additional-bundle		4.0.0-M2	2
+org.glassfish.jersey.examples.osgi-helloworld-webapp	alternate-version-bundle		4.0.0-M2	2
+org.glassfish.tyrus.bundles	tyrus-standalone-client-jdk		2.2.0	2
+org.graylog2	graylog2-server	shaded	6.1.12	2
+org.hansken.plugin.extraction	client	shaded	0.9.8	2
+org.hansken.plugin.extraction	server	shaded	0.9.8	2
+org.hpccsystems	commons-hpcc	jar-with-dependencies	9.6.104-1	2
+org.javastro.vodsl	vodslparser	standalone	0.4.9	2
+org.jboss.weld.se	weld-se-shaded		6.0.2.Final	2
+org.jetbrains	marketplace-zip-signer	all	0.1.38	2
+org.joinedworkz.profile	org.joinedworkz.profile.standalone		1.3.60	2
+org.jolokia	jolokia-client-jmx-adapter	standalone	2.2.9	2
+org.jvnet.hudson	selenium-grid-hub-standalone		1.0.7-hudson-1	2
+org.keycloak	spring-boot-container-bundle		25.0.3	2
+org.kie.server	kie-server-controller-standalone-impl		7.74.1.Final	2
+org.kill-bill.billing	killbill-client-java	jar-with-dependencies	1.3.8	2
+org.lestr.astenn.astenn-examples.standalone-cxf	api		1.0.3	2
+org.odpi.egeria	jdbc-resource-connector	jar-with-dependencies	5.3	2
+org.odpi.egeria	postgres-server-connectors	jar-with-dependencies	5.3	2
+org.odpi.egeria	unity-catalog-connectors	jar-with-dependencies	5.3	2
+org.opencb.opencga	opencga-storage-hadoop-core	jar-with-dependencies	2.12.9	2
+org.opencb.opencga	opencga-storage-hadoop-lib-hdp3.1	jar-with-dependencies	3.5.0	2
+org.openl.rules	org.openl.security.standalone		5.27.11	2
+org.ops4j.pax.url	pax-url-war	uber	3.0.0	2
+org.ow2.frascati.examples	ohloh-proxy-standalone		1.4	2
+org.protelis	protelis-lang	all	18.1.1	2
+org.quattor.pan	panc	jar-with-dependencies	10.8	2
+org.rhq	rhq-ant-bundle-common		4.13.0	2
+org.rhq	rhq-filetemplate-bundle-common		4.13.0	2
+org.sonarsource.sonarqube	sonar-scanner-engine-shaded		7.0	2
+org.sonatype.plexus	plexus-bundle-publisher		1.1	2
+org.spf4j	spf4j-zel	uber	8.10.0	2
+org.tango-controls	JTangoServer	jar-with-dependencies	9.7.4	2
+org.typesense	typesense-java	all	1.3.0	2
+org.webjars.npm	is-standalone-pwa		0.1.1	2
+org.webjars.npm	vue-bundle-renderer		1.0.0	2
+org.wiremock	wiremock-grpc-extension-standalone		0.11.0	2
+org.wso2.carbon.identity.developer	org.wso2.carbon.identity.developer.java-agent	jar-with-dependencies	0.6.2	2
+pl.touk.nussknacker	nussknacker-standalone-engine_2.12		1.1.1	2
+pl.touk.nussknacker	nussknacker-standalone-util_2.12		1.1.1	2
+uk.co.gresearch.dgraph	dgraph4j-shaded		21.12.0-0	2
+uk.co.real-logic	artio-binary-entrypoint-impl	all	0.168	2
+ai.h2o	h2o-ext-target-encoder	all	3.46.0.7	1
+ai.h2o	mojo2-runtime-h2o3-impl	all	2.8.9	1
+be.fluid-it.microservice.bundle	microservice-bundle-showcase		0.1-16	1
+be.fluid-it.microservice.bundle	microservice-bundle-showcase-cfg		0.1-16	1
+be.fluid-it.reactive-microservice.bundle	bootique-vertx		0.1-8	1
+be.fluid-it.reactive-microservice.bundle	reactive-microservice-bundle-api		0.1-8	1
+biz.netcentric.cq.tools.accesscontroltool	accesscontroltool-startuphook-bundle		3.6.2	1
+ca.ibodrov.mica	mica-standalone		0.0.30	1
+ch.exense.step	step-grid-agent	jar-with-dependencies	2.3.0	1
+ch.fortysix	resource-bundle-annotation		0.0.3	1
+co.cask.cdap	cdap-standalone		5.1.2	1
+co.zsmb	requirektx-bundle		2.0.0-alpha02	1
+com.adobe.acs	acs-aem-commons-bundle-cloud		6.14.0	1
+com.adobe.acs	acs-aem-commons-bundle-onprem		6.14.0	1
+com.alibaba.blink	flink-shaded-curator		1.5.1	1
+com.alibaba.blink	flink-shaded-hadoop2-uber		1.5.1	1
+com.alibaba.blink	flink-shaded-hadoop3-uber		blink-3.7.0	1
+com.alibaba.hologres	hologres-connector-spark-base_2.12_spark3	jar-with-dependencies	1.5.3	1
+com.alibaba.lindorm.thirdparty	avatica-standalone-server		1.13.7	1
+com.alibaba.otter	connector.kafka	jar-with-dependencies	1.1.8	1
+com.alibaba.otter	connector.pulsarmq	jar-with-dependencies	1.1.8	1
+com.alibaba.otter	connector.rabbitmq	jar-with-dependencies	1.1.8	1
+com.alibaba.otter	connector.rocketmq	jar-with-dependencies	1.1.8	1
+com.alibaba.ververica	ververica-connector-hadoop-shaded		1.15-vvr-6.0.2-3	1
+com.alibaba.ververica	ververica-connector-jdbc-common	jar-with-dependencies	1.20-vvr-11.1.2-jdk11	1
+com.alibaba.ververica	ververica-connector-odps	jar-with-dependencies	1.20-vvr-11.1.2-jdk11	1
+com.aliyun.calcite.avatica	ali-avatica-standalone-server		1.13.5	1
+com.aliyun.odps	odps-mapred-bridge	shaded	0.52.3-public	1
+com.aliyun.odps	odps-sdk-graph	shaded	0.52.3-public	1
+com.aliyun.odps	odps-udf-example	shaded	0.52.3-public	1
+com.almende.eve	eve-bundle-full		3.1.1	1
+com.ascentstream.pulsar	jclouds-shaded		3.0.8.0-SNAPSHOT-16a7bcc	1
+com.ascentstream.pulsar	pulsar-client-2x-shaded		3.0.8.0-SNAPSHOT-16a7bcc	1
+com.axway.ats.framework.agent.standalone	ats-agent-standalone-containerstarter		4.0.8	1
+com.bazaarvoice.emodb	emodb-shaded-clients-core		6.3.2	1
+com.beeproduced	bee.functional	all	0.6.1	1
+com.cerner.bunsen	bunsen-shaded		1.4.7	1
+com.cerner.bunsen	bunsen-spark-shaded		0.6.0	1
+com.charlyghislain.belcotax	belcotax-2024-validation	shaded	2025.0.2	1
+com.codenameone	codenameone-designer	jar-with-dependencies	7.0.182	1
+com.codenameone	codenameone-ios	jar-with-dependencies	7.0.182	1
+com.codenameone	codenameone-parparvm	jar-with-dependencies	7.0.182	1
+com.datadoghq	datadog-api-client	jar-with-dependencies	2.38.0	1
+com.disneystreaming.smithy	smithytranslate-formatter-jvm-shaded		0.3.15	1
+com.disneystreaming.smithy	smithytranslate-formatter-shaded		0.5.7	1
+com.enterprisedb	edb-jdbc	all	42.7.3.3	1
+com.gitee.l0km	cassdk-service	standalone	2.1.1	1
+com.gitee.l0km	cassdk-wrapper-service	standalone	2.1.1	1
+com.gitee.l0km	codegen-decorator	standalone	1.0.11	1
+com.gitee.l0km	codegen-thrift	standalone	1.0.11	1
+com.gitee.l0km	idl-generator-cli	standalone	1.27	1
+com.gitee.l0km	sql2java-generator	standalone	5.3.10	1
+com.github.alonsodomin.colog	colog-standalone_sjs0.6_2.11		0.1.1	1
+com.github.alonsodomin.colog	colog-standalone_sjs0.6_2.12		0.1.1	1
+com.github.alonsodomin.colog	colog-standalone_sjs0.6_2.13		0.1.1	1
+com.github.bordertech.wcomponents	wcomponents-bundle		1.5.36	1
+com.github.broadinstitute	picard	all	3.4.0	1
+com.github.cafdataprocessing.workers.languagedetection	language-detection-cld2	jar-with-dependencies	6.0.1-1534	1
+com.github.cloudyrock.changock	changock-standalone-runner		1.2.7	1
+com.github.dreamhead	moco-runner	standalone	1.5.0	1
+com.github.harbby	es-shaded		6.4.0-1	1
+com.github.ie3-institute	PowerSystemDataModel	all	7.0.0	1
+com.github.kwart.jsign	jsignpdf	jar-with-dependencies	2.3.0	1
+com.github.ldaniels528	scalajs-angularjs-bundle_sjs0.6_2.11		0.2.3.2	1
+com.github.ldaniels528	scalajs-bundle-canvas_sjs0.6_2.11		0.2.3.2	1
+com.github.ldaniels528	scalajs-bundle-social_sjs0.6_2.11		0.2.3.2	1
+com.github.ldaniels528	scalajs-npm-bundle_sjs0.6_2.11		0.2.3.2	1
+com.github.ldaniels528	scalajs-npm-mean-bundle-minimal_sjs0.6_2.11		0.2.3.2	1
+com.github.mygreen	standalone-el		0.2	1
+com.github.nbbrd.sdmx-dl	sdmx-dl-standalone		3.0.0-beta.14	1
+com.github.os72	protobuf-java-shaded-3-11-1		0.9	1
+com.github.os72	protobuf-java-shaded-360		0.9	1
+com.github.oshi	oshi-core-shaded		6.1.0	1
+com.github.tsantalis	refactoring-miner	all	3.0.11	1
+com.github.twitch4j	twitch4j-chat	all	1.25.0	1
+com.github.twitch4j	twitch4j-eventsub-websocket	all	1.25.0	1
+com.github.twitch4j	twitch4j-pubsub	all	1.25.0	1
+com.glue42	java-glue42-shaded		1.7.7	1
+com.gojek.parquet	parquet-hive-binding-bundle		1.11.9	1
+com.google.cloud	proto-google-cloud-firestore-bundle-v1		3.43.0	1
+com.google.cloud.bigdataoss	gcs-connector	shaded	3.1.17	1
+com.google.cloud.bigtable	bigtable-hbase-1.x-shaded		2.18.3	1
+com.googlecode.blaisemath	promptkt	jar-with-dependencies	0.11.0	1
+com.grookage.apps	iosave-as-dw-bundle		0.0.1	1
+com.guardsquare	proguard-retrace	all	7.7.0	1
+com.halibobor	leveldb	uber	1.18.3	1
+com.hortonworks.registries	ranger-shaded		0.9.1	1
+com.hotels	heat-bundle		4.0.4	1
+com.ibm.cics	cics-bundle-gradle		1.0.7	1
+com.ibm.whitelistmasker	Masker	jar-with-dependencies	1.2.7	1
+com.icegreen	greenmail-standalone		2.1.3	1
+com.ig.us.otc	quickfixj-examples-banzai	standalone	1.0.23	1
+com.ig.us.otc	quickfixj-examples-executor	standalone	1.0.23	1
+com.ig.us.otc	quickfixj-examples-ordermatch	standalone	1.0.23	1
+com.impetus.fabric	fabric-jdbc-driver-shaded		1.1.0	1
+com.intuit.quickbooks-online	ipp-v3-java-data	shaded	6.7.0	1
+com.jalalkiswani	smart-cloud-standalone		5.4.7-R2	1
+com.launchdarkly	launchdarkly-openfeature-serverprovider	all	1.1.1	1
+com.liferay	com.liferay.portal.tools.bundle.support		3.7.7	1
+com.linecorp.armeria	armeria-spring-boot-autoconfigure-shaded		0.75.0	1
+com.linecorp.armeria	armeria-spring-boot1-autoconfigure-shaded		0.75.0	1
+com.linecorp.centraldogma	centraldogma-client-spring-boot-autoconfigure-shaded		0.32.1	1
+com.linecorp.centraldogma	centraldogma-client-spring-boot1-autoconfigure-shaded		0.32.1	1
+com.linecorp.centraldogma	centraldogma-server-shaded		0.32.1	1
+com.linkedin.pegasus	restli-server-standalone		27.7.18	1
+com.manydesigns	portofino-spring-boot-with-dispatcher	standalone	5.3.3	1
+com.microsoft.azure.kusto	kusto-data	jar-with-dependencies	6.0.2	1
+com.numdata	numdata-socket-tool	standalone	1.22	1
+com.seeq.shaded	websocket-client		57.2.0-v202208021320-BETA	1
+com.silanis.esl	sdk	jar-with-dependencies	11.63.0	1
+com.sksamuel.jqm4gwt	jqm4gwt-standalone		1.4.7	1
+com.soartech	jsoar-debugger	uber	4.1.3	1
+com.stripe	rainier-shaded-asm_2.11		0.1.2	1
+com.sun.jersey.glassfish.v3.osgi	jersey-gf-bundle		1.2	1
+com.taboola	taboola-cronyx-bundle-examples		1.0-RELEASE	1
+com.telesign	telesign	all	2.5.0	1
+com.twitter	parquet-hive-binding-bundle		1.6.0	1
+com.twosigma.webtau	webtau-shaded		1.20	1
+com.twosigma.znai	znai-shaded		1.29	1
+com.typesafe.play	shaded-asynchttpclient_2.12		1.0.0-M2	1
+com.typesafe.play	shaded-oauth_2.12		1.0.0-M2	1
+com.uber.cadence	cadence-client		3.12.7	1
+com.uber.cherami	cherami-client-java		4.0.1	1
+com.uber.crumb	crumb-compiler-api		0.1.0	1
+com.uber.crumb	crumb-core		0.1.0	1
+com.uber.hoodie	hoodie-utilities		0.4.7	1
+com.uber.jaeger	jaeger-b3		0.27.0	1
+com.uber.motif	motif-ast-intellij		0.4.0-alpha06	1
+com.uber.motif	motif-ir		0.0.7	1
+com.uber.rib	rib-compiler-app		0.16.3	1
+com.uber.rxdogtag	rxdogtag		1.0.2	1
+com.uber.rxdogtag2	rxdogtag		2.0.2	1
+com.uber.stylist	resources-poet		0.0.1	1
+com.uber.tchannel	tchannel-hyperbahn		0.8.30	1
+com.walmartlabs.concord.k8s	concord-agent-operator	uber	2.27.0	1
+com.webforj	webforj-install-bbj-plugin	jar-with-dependencies	25.01	1
+com.weedow	schema-org-generator	jar-with-dependencies	0.9.0	1
+de.darmstadt.tu.crossing.CrySL	de.darmstadt.tu.crossing.CrySL.ui	jar-with-dependencies	4.0.4	1
+de.sciss	mellite-bundle_2.13		3.14.1	1
+dev.aurelium	slate	all	1.1.13	1
+dev.zio	izumi-reflect-thirdparty-boopickle-shaded_0.24		1.0.0-M4	1
+dev.zio	izumi-reflect-thirdparty-boopickle-shaded_0.26		1.0.0-M6	1
+dev.zio	izumi-reflect-thirdparty-boopickle-shaded_2.11		3.0.3	1
+dev.zio	izumi-reflect-thirdparty-boopickle-shaded_3.0.0-M1		1.0.0-M10	1
+dev.zio	izumi-reflect-thirdparty-boopickle-shaded_3.0.0-M2		1.0.0-M11	1
+dev.zio	izumi-reflect-thirdparty-boopickle-shaded_3.0.0-M3		1.0.0-M14	1
+dev.zio	izumi-reflect-thirdparty-boopickle-shaded_native0.4_2.11		2.3.8	1
+dev.zio	izumi-reflect-thirdparty-boopickle-shaded_native0.5_2.12		3.0.3	1
+dev.zio	izumi-reflect-thirdparty-boopickle-shaded_native0.5_2.13		3.0.3	1
+dev.zio	izumi-reflect-thirdparty-boopickle-shaded_native0.5_3		3.0.3	1
+dev.zio	izumi-reflect-thirdparty-boopickle-shaded_sjs1_2.11		2.3.8	1
+dev.zio	zio-http-shaded_2.12		3.3.3	1
+dev.zio	zio-http-shaded_2.13		3.3.3	1
+dev.zio	zio-http-shaded_3		3.3.3	1
+eu.europa.ec.joinup.sat	jdplus-spreadsheet-cli-plugin	uber	3.5.0	1
+eu.europa.ec.joinup.sat	jdplus-sql-cli-plugin	uber	3.5.0	1
+eu.europa.ec.joinup.sat	jdplus-text-cli-plugin	uber	3.5.0	1
+eu.europa.ec.joinup.sat	jdplus-tramoseats-cli-plugin	uber	3.5.0	1
+eu.europa.ec.joinup.sat	jdplus-x13-cli-plugin	uber	3.5.0	1
+eu.maveniverse.maven.mima.runtime	standalone-static-uber		3.0.0-alpha-3	1
+eu.stamp-project	evosuite-shaded		1.1.0	1
+fish.payara.security.connectors	openid-standalone		4.0.0.Alpha3	1
+fr.inria.corese	corese-core	jar-with-dependencies	4.6.3	1
+fr.inria.gforge.spoon	spoon-core	jar-with-dependencies	11.2.2-beta-2	1
+fr.lirmm.graphik	integraal-api	jar-with-dependencies	1.7.2	1
+gov.nasa.pds	pds4-jparser	jar-with-dependencies	2.11.0	1
+io.7mind.izumi	fundamentals-thirdparty-boopickle-shaded_2.11		0.10.3-M1	1
+io.7mind.izumi	fundamentals-thirdparty-boopickle-shaded_native0.4.0-M2_2.11		0.10.3-M1	1
+io.7mind.izumi	fundamentals-thirdparty-boopickle-shaded_sjs0.6_2.11		0.10.3-M1	1
+io.appform.ranger	ranger-http-server-bundle		1.1-RC1	1
+io.appform.ranger	ranger-hub-server-bundle		1.1-RC5	1
+io.appform.ranger	ranger-zk-server-bundle		1.1-RC1	1
+io.camunda.connector	connector-runtime-bundle		8.8.0-alpha5	1
+io.cdap.cdap	cdap-standalone		6.11.0	1
+io.debezium	debezium-connector-cassandra-3	jar-with-dependencies	3.2.0.Alpha1	1
+io.debezium	debezium-connector-cassandra-4	jar-with-dependencies	3.2.0.Alpha1	1
+io.debezium	debezium-connector-cassandra-5	jar-with-dependencies	3.2.0.Alpha1	1
+io.debezium	debezium-connector-dse	jar-with-dependencies	3.2.0.Alpha1	1
+io.delta	delta-standalone_2.11		0.6.0	1
+io.delta	delta-standalone_2.13		3.3.2	1
+io.dropwizard-bundles	dropwizard-redirect-bundle		1.3.5	1
+io.edurt.datacap	datacap-shaded-neo4j		2025.1.0	1
+io.edurt.datacap	datacap-shaded-ydb		2025.1.0	1
+io.gatling	gatling-bundle		3.10.5	1
+io.get-coursier	interface-scala-2.12-shaded		1.0.29-M1	1
+io.gitee.lyf20200320	fast-common-all-standalone		1.3.4	1
+io.github.amayaframework	open-ui-bundle		1.0.2	1
+io.github.cmu-phil	tetrad-lib	shaded	7.6.8	1
+io.github.effiban	scala2java-core_2.13	all	10.2.1	1
+io.github.egonw	nanojava	jar-with-dependencies	2.0.3	1
+io.github.halibobor	leveldb	uber	1.23.1	1
+io.github.hanseter	bundle-gen		0.3	1
+io.github.nunumao	standalone-core		0.0.2	1
+io.github.nunumao	standalone-security		0.0.2	1
+io.github.oewntk	parse_wndb	uber	2.3.2	1
+io.github.palexdev.playwright	driver-bundle		1.30.1	1
+io.github.stephenc.docker	docker-client-shaded		8.11.1.0	1
+io.github.tronprotocol	leveldb	uber	1.18.2	1
+io.github.vdaburon	jmeter-otel-apm	jar-with-dependencies	1.0	1
+io.javalin	javalin-bundle		6.7.0	1
+io.johnsonlee.exec	json2csv	all	0.9.0	1
+io.johnsonlee.exec	save-cookies	all	0.9.0	1
+io.johnsonlee.kx	html2csv	all	0.1.0	1
+io.johnsonlee.kx	xml2json	all	0.1.0	1
+io.kamon	kamon-bundle_3		2.7.5	1
+io.liftwizard	liftwizard-bundle-clock		2.1.32	1
+io.liftwizard	liftwizard-bundle-dynamic-bundles		2.1.32	1
+io.liftwizard	liftwizard-bundle-environment-config		2.1.32	1
+io.liftwizard	liftwizard-bundle-timezone		2.1.12	1
+io.liftwizard	liftwizard-bundle-uuid		2.1.32	1
+io.lionweb.lionweb-java	lionweb-java-2024.1-repo-client	all	0.4.5	1
+io.nosqlbench	driver-cqld3-shaded		4.15.102	1
+io.nosqlbench	driver-dsegraph-shaded		4.15.102	1
+io.orangebeard	java-client	jar-with-dependencies	3.0.10	1
+io.orkes.conductor	orkes-conductor-client	all	4.0.11	1
+io.prometheus	prometheus-metrics-shaded-opentelemetry		1.3.1	1
+io.quarkiverse.operatorsdk	quarkus-operator-sdk-bundle-generator-deployment		7.1.1	1
+io.quarkus	quarkus-hibernate-search-standalone-elasticsearch		3.23.0	1
+io.scalajs	angularjs-bundle_sjs0.6_2.11		0.3.0.6	1
+io.scalajs	angularjs-bundle_sjs0.6_2.12		0.3.0.5	1
+io.scalajs	social-bundle_sjs0.6_2.11		0.3.0.3	1
+io.scalajs	social-bundle_sjs0.6_2.12		0.3.0.3	1
+io.scalajs.npm	angular-bundle_sjs0.6_2.11		1.6.3-1	1
+io.scalajs.npm	angular-bundle_sjs0.6_2.12		1.6.3-1	1
+io.scalajs.npm	mean-stack-bundle_sjs0.6_2.11		0.3.0.3	1
+io.scalajs.npm	mean-stack-bundle_sjs0.6_2.12		0.3.0.3	1
+io.scalajs.npm	npm-bundle_sjs0.6_2.11		0.3.0.3	1
+io.scalajs.npm	npm-bundle_sjs0.6_2.12		0.3.0.3	1
+io.streamnative	jclouds-shaded		4.0.5.2	1
+io.streamnative	pulsar-client-2x-shaded		4.0.0-SNAPSHOT.ursa	1
+io.warp10	warp10-warpstudio-server	all	2.1.10	1
+izpack	izpack-standalone-compiler		3.7.2	1
+jakarta.validation	validation-standalone-container-adapter		3.1.1	1
+jp.try0.wicket	wicket-resource-bundle-core		0.0.3	1
+lv.ailab.morphology	tagger	jar-with-dependencies	2.5.12	1
+me.2bab	bundle-tool-plugin		1.3.0	1
+me.redaalaoui.gerrit_rest_java_client	gerrit-rest-java-client-shaded		0.9.4.0	1
+me.redaalaoui.sonar_ws	sonar-ws-shaded		7.7.0	1
+net.colesico.framework	colesico-bundle-l10n		5.3.0	1
+net.colesico.framework	colesico-bundle-rest		4.1.1	1
+net.databinder	pilot-app-bundle_2.7.7		0.1.1	1
+net.open-esb.runtime.standalone	openesb-standalone-bootstrap		3.0.6	1
+net.rossonet.waldot	waldot-namespace	all	0.1.1	1
+net.sansa-stack	sansa-rdf-spark-bundle_2.11		0.3.0	1
+net.sf.atmodem4j	spsw-nativelibs-bundle		0.0.7	1
+net.tirasa.connid.bundles	net.tirasa.connid.bundles.ldap		1.5.10	1
+net.trustyuri	trustyuri	jar-with-dependencies	1.21	1
+network.oxalis	oxalis-ng-standalone		1.2.0-RC2	1
+network.quant	overledger-sdk-bundle		1.0.0-alpha.2	1
+nl.hsac	hsac-fitnesse-fixtures	standalone	5.3.20	1
+nl.praegus	fitnesse-bootstrap-plus-theme	jar-with-dependencies	2.0.19	1
+no.difi.oxalis	oxalis-standalone		4.1.2	1
+org.aksw.jena-sparql-api	jena-sparql-api-server-standalone		3.17.0-1	1
+org.aksw.jenax	jenax-arq-plugins-bundle		5.2.0-1	1
+org.aksw.jenax	jenax-server-standalone		5.2.0-1	1
+org.apache	apache-jar-resource-bundle		1.4	1
+org.apache.abdera	abdera-bundle		1.1.3	1
+org.apache.aries.application	application-modeller-standalone		1.0.0	1
+org.apache.bookkeeper.metadata.drivers	jetcd-core-shaded		4.17.3	1
+org.apache.bookkeeper.metadata.drivers	jetcd-core-shaded	shaded	4.17.3	1
+org.apache.camel	camel-bundle		2.0-M3	1
+org.apache.dolphinscheduler	dolphinscheduler-standalone-server		3.4.2	1
+org.apache.flink	flink-kubernetes-shaded		1.2.0	1
+org.apache.flink	flink-kubernetes-standalone		1.15.0	1
+org.apache.flink	flink-shaded-curator		1.10.3	1
+org.apache.flink	flink-shaded-force-shading		21.0	1
+org.apache.flink	flink-shaded-hadoop-2		2.8.3-10.0	1
+org.apache.flink	flink-shaded-hadoop2		2.8.3-1.8.3	1
+org.apache.flink	statefun-protocol-shaded		3.3.0	1
+org.apache.grails.forge	grails-forge-cli	all	7.0.0-M5	1
+org.apache.gravitino	gravitino-spark-3.3_2.12	all	1.2.1	1
+org.apache.gravitino	gravitino-spark-3.3_2.13	all	1.2.1	1
+org.apache.gravitino	gravitino-spark-3.5_2.12	all	1.2.1	1
+org.apache.gravitino	gravitino-spark-3.5_2.13	all	1.2.1	1
+org.apache.hugegraph	hg-pd-cli	jar-with-dependencies	1.7.0	1
+org.apache.iceberg	iceberg-azure-bundle		1.11.0	1
+org.apache.iceberg	iceberg-gcp-bundle		1.11.0	1
+org.apache.inlong	sort-standalone-source		2.3.0	1
+org.apache.james	apache-james-clamav	jar-with-dependencies	3.9.0	1
+org.apache.james	apache-james-elasticsearch	jar-with-dependencies	3.9.0	1
+org.apache.james	apache-james-rspamd	jar-with-dependencies	3.9.0	1
+org.apache.james	apache-james-spamassassin	jar-with-dependencies	3.9.0	1
+org.apache.james	james-server-guice-custom-mailets	jar-with-dependencies	3.9.0	1
+org.apache.james	james-server-rate-limiter-redis	jar-with-dependencies	3.9.0	1
+org.apache.james.examples	custom-imap	jar-with-dependencies	3.8.2	1
+org.apache.james.examples	metrics-graphite	jar-with-dependencies	3.8.2	1
+org.apache.jclouds	jclouds-gson-shaded		2.2.1	1
+org.apache.myfaces.core	myfaces-shaded-impl		2.1.1	1
+org.apache.myfaces.core.internal	myfaces-shaded-impl		2.1.9	1
+org.apache.myfaces.extensions.cdi.bundles	myfaces-extcdi-bundle-alternative-configuration		1.0.4	1
+org.apache.myfaces.extensions.cdi.bundles	myfaces-extcdi-bundle-jsf12		1.0.6	1
+org.apache.myfaces.extensions.scripting	extscript-myfaces12-bundle		1.0.2	1
+org.apache.openwebbeans.arquillian	owb-arquillian-standalone		4.1.0	1
+org.apache.parquet	parquet-hadoop-bundle		1.17.1	1
+org.apache.parquet	parquet-hive-binding-bundle		1.11.2	1
+org.apache.phoenix	phoenix-mapreduce-byo-shaded-hbase-hbase-2.5		5.3.1	1
+org.apache.pulsar	pulsar-client-2x-shaded		4.0.0-preview.1	1
+org.apache.ratis	ratis-hadoop-shaded		0.2.0	1
+org.apache.servicecomb	java-chassis-spring-boot-starter-standalone		3.3.0	1
+org.apache.servicecomb	spring-boot2-starter-standalone		1.3.11	1
+org.apache.shardingsphere	shardingsphere-standalone-mode-repository-h2		5.1.2	1
+org.apache.shardingsphere	shardingsphere-standalone-mode-repository-jdbc-mysql		5.3.2	1
+org.apache.sling	org.apache.sling.commons.log	all	6.1.0	1
+org.apache.sling	org.apache.sling.scripting.bundle.tracker		0.1.0	1
+org.arquillian.ape	arquillian-ape-sql-standalone-dbunit		2.0.0-alpha.7	1
+org.arquillian.ape	arquillian-ape-sql-standalone-flyway		2.0.0-alpha.7	1
+org.beryx.viewreka	viewreka-bundle-axis		0.2.1-alpha-3	1
+org.beryx.viewreka	viewreka-bundle-chart-html		0.2.1-alpha-3	1
+org.beryx.viewreka	viewreka-bundle-chart-xy		0.2.1-alpha-3	1
+org.beryx.viewreka	viewreka-bundle-derby		0.2.1-alpha-2	1
+org.beryx.viewreka	viewreka-bundle-parameter		0.2.1-alpha-3	1
+org.beryx.viewreka	viewreka-bundle-sql		0.2.1-alpha-3	1
+org.blobit	blobit-cli	uber	0.5.1	1
+org.bonitasoft.engine	bonita-engine-standalone		10.2.0	1
+org.camunda.bpm.extension.dmn.scala	dmn-engine-standalone		1.7.4	1
+org.cassandraunit	cassandra-unit-shaded		4.3.1.0	1
+org.codehaus.fabric3.standalone	fabric3-standalone-host		1.1	1
+org.codehaus.fabric3.standalone	fabric3-standalone-server		2.0.1	1
+org.codehaus.fabric3.standalone	fabric3-standalone-shutdown		2.0.1	1
+org.commonjava.cartographer.deploy	cartographer-standalone-rest		0.12.2	1
+org.coosproject.messaging	standalone		1.3.1	1
+org.cs124	gradleoverlay	all	2025.2.0	1
+org.cs124.gradlegrader	plugin	all	2025.2.2	1
+org.dominokit	mdi-icons-processor-shaded		1.0.7-SHADED-1	1
+org.eclipse.tractusx.edc	edc-controlplane-postgresql-azure-vault	all	0.8.1	1
+org.eclipse.tractusx.edc	edc-controlplane-postgresql-hashicorp-vault	all	0.10.0	1
+org.eclipse.tractusx.edc	edc-dataplane-azure-vault	all	0.8.1	1
+org.eclipse.tractusx.edc	edc-dataplane-hashicorp-vault	all	0.10.0	1
+org.eclipse.tractusx.edc	edc-runtime-memory	all	0.10.0	1
+org.elasticsearch.distribution.shaded	elasticsearch		2.0.0-beta1	1
+org.ethelred	standalone		0.1	1
+org.ethelred.cgi	standalone		0.5	1
+org.evosuite	evosuite-shaded		1.0.6	1
+org.fcrepo.migration	migration-utils	shaded	6.5.1	1
+org.finos.legend.engine	legend-engine-server-http-server	shaded	4.88.8	1
+org.finos.legend.sdlc	legend-sdlc-server	shaded	0.195.0	1
+org.gaul	s3proxy	jar-with-dependencies	2.6.0	1
+org.geneweaver	gweaver-stream-io	jar-with-dependencies	2.8.5	1
+org.glassfish	verifier-jdk-extension-bundle		3.2-b06	1
+org.glassfish.hk2	no-hk2-bundle		4.0.0-M3	1
+org.glassfish.hk2	sdp-management-bundle		4.0.0-M3	1
+org.glassfish.jersey.examples.osgi-helloworld-webapp	lib-bundle		4.0.0-M2	1
+org.harctoolbox	Jirc	jar-with-dependencies	2.2.14	1
+org.herddb	herddb-jdbc	uber	0.29.0	1
+org.hibernate.beanvalidation.tck	beanvalidation-standalone-container-adapter		2.0.6	1
+org.homio	homio-bundle-api		1.2.4	1
+org.hpccsystems	wsclient	jar-with-dependencies	9.6.104-1	1
+org.hudsonci.plugins	jdom-shaded-library		1.0	1
+org.immutables	value-standalone		1.1.3	1
+org.jboss.mod_cluster	mod_cluster-container-catalina-standalone		1.3.22.Final	1
+org.jetbrains.androidx.core	core-bundle		1.1.0-alpha03	1
+org.jetbrains.androidx.core	core-bundle-desktop		1.1.0-alpha03	1
+org.jetbrains.kotlinx	kotlinx-rpc-compiler-plugin-k2	all	2.1.0-0.5.0	1
+org.jetbrains.kotlinx.dataframe	dataframe-compiler-plugin-core	all	1.0.0-dev-7570	1
+org.jminix	jminix	standalone	1.3.5	1
+org.joinedworkz.cmn	org.joinedworkz.cmn.standalone		1.3.60	1
+org.jolokia	jolokia-jmx-adapter	standalone	1.7.2	1
+org.kevoree.platform	org.kevoree.platform.standalone		5.4.0	1
+org.keycloak	spring-boot-legacy-container-bundle		18.0.2	1
+org.kie	business-central-webapp	standalone	7.74.1.Final	1
+org.kie	business-monitoring-webapp	standalone	7.74.1.Final	1
+org.kuali.student.db	ks-standalone-db		1.2.2-M4	1
+org.mongodb.spark	mongo-spark-connector_2.13	all	10.5.0	1
+org.mvnpm	webpack-bundle-analyzer		4.10.2	1
+org.mycontroller.standalone	mycontroller-core		1.3.0.Final	1
+org.ndviet	robot-keywords-webui	shaded	25.3.0	1
+org.nervos.ckb	ckb	all	4.0.0	1
+org.odpi.egeria	core-content-pack	jar-with-dependencies	5.3	1
+org.odpi.egeria	governance-leadership-sample	jar-with-dependencies	5.3	1
+org.odpi.egeria	governance-subject-area-sample	jar-with-dependencies	5.3	1
+org.odpi.egeria	governance-zone-create-sample	jar-with-dependencies	5.3	1
+org.opendaylight.netconf	shaded-exificient-jar		1.6.1	1
+org.opengis.cite.xerces	xercesImpl-xsd11-shaded		2.12-beta-r1667115	1
+org.openidentityplatform.openam.shaded	jato-shaded		15.1.6	1
+org.openl.rules	org.openl.rules.security.standalone		5.21.0	1
+org.openpreservation.odf	odf-apps	jar-with-dependencies	0.18.4	1
+org.openwms	org.openwms.core.preferences.lib	all	1.0.0	1
+org.ow2.jotm	jotm-standalone		2.3.1-M1	1
+org.plumelib	javac-parse	all	0.2.0	1
+org.protelis	protelis.parser.ide	all	12.4.0	1
+org.quickfixj	quickfixj-examples-banzai	standalone	2.3.2	1
+org.quickfixj	quickfixj-examples-executor	standalone	2.3.2	1
+org.quickfixj	quickfixj-examples-ordermatch	standalone	2.3.2	1
+org.rapidoid	rapidoid-standalone		5.2.4	1
+org.sakaiproject.edu-services.sections	sections-impl-standalone		12.1	1
+org.sonatype.sisu	sisu-bundle-launcher-jetty		1.11.0-01	1
+org.spf4j	spf4j-jdiff-maven-plugin	uber	8.10.0	1
+org.spf4j	spf4j-ui	uber	8.10.0	1
+org.streampipes	streampipes-container-standalone		0.65.0	1
+org.streampipes	streampipes-wrapper-standalone		0.65.0	1
+org.telegram	telegrambots-abilities	jar-with-dependencies	9.0.0	1
+org.telegram	telegrambots-client	jar-with-dependencies	9.0.0	1
+org.telegram	telegrambots-extensions	jar-with-dependencies	9.0.0	1
+org.telegram	telegrambots-springboot-longpolling-starter	jar-with-dependencies	9.0.0	1
+org.telegram	telegrambots-springboot-webhook-starter	jar-with-dependencies	9.0.0	1
+org.testingisdocumenting.webtau	webtau-shaded		2.4	1
+org.testingisdocumenting.znai	znai-shaded		1.73	1
+org.tuxdevelop	spring-batch-lightmin-server-standalone		2.2.1	1
+org.webjars.npm	babel-standalone		6.26.0	1
+org.webjars.npm	webpack-bundle-analyzer		4.0.0-rc1	1
+org.wso2.appserver.shade.commons-httpclient	commons-httpclient-shaded		3.1.0.wso2v1-m3	1
+org.wso2.appserver.shade.commons-logging	commons-logging-shaded		1.2.0.wso2v1-m3	1
+org.wso2.appserver.shade.log4j	log4j-shaded		1.2.17.wso2v1-m3	1
+org.wso2.appserver.shade.net.shibboleth.utilities	shibboleth-java-support-shaded		7.2.0.wso2v1-m3	1
+org.wso2.appserver.shade.org.apache.santuario	santuario-xmlsec-shaded		2.0.6.wso2v1-m3	1
+org.wso2.appserver.shade.org.apache.thrift	libthrift-shaded		0.9.3.wso2v1-m3	1
+org.wso2.appserver.shade.org.jaggeryjs	org.jaggeryjs.hostobjects.file-shaded		0.13.0.wso2v1-m3	1
+org.wso2.appserver.shade.org.jaggeryjs	org.jaggeryjs.hostobjects.jaggeryparser-shaded		0.13.0.wso2v1-m3	1
+org.wso2.appserver.shade.org.jaggeryjs	org.jaggeryjs.hostobjects.log-shaded		0.13.0.wso2v1-m3	1
+org.wso2.appserver.shade.org.jaggeryjs	org.jaggeryjs.hostobjects.stream-shaded		0.13.0.wso2v1-m3	1
+org.wso2.appserver.shade.org.jaggeryjs	org.jaggeryjs.hostobjects.uri-shaded		0.13.0.wso2v1-m3	1
+org.wso2.appserver.shade.org.jaggeryjs	org.jaggeryjs.hostobjects.web-shaded		0.13.0.wso2v1-m3	1
+org.wso2.appserver.shade.org.jaggeryjs	org.jaggeryjs.hostobjects.xhr-shaded		0.13.0.wso2v1-m3	1
+org.wso2.appserver.shade.org.jaggeryjs	org.jaggeryjs.hostobjects.xslt-shaded		0.13.0.wso2v1-m3	1
+org.wso2.appserver.shade.org.jaggeryjs	org.jaggeryjs.jaggery.core-shaded		0.13.0.wso2v1-m3	1
+org.wso2.appserver.shade.org.jaggeryjs	org.jaggeryjs.scriptengine-shaded		0.13.0.wso2v1-m3	1
+org.wso2.appserver.shade.org.opensaml	opensaml-core-shaded		3.2.0.wso2v1-m3	1
+org.wso2.appserver.shade.org.opensaml	opensaml-messaging-api-shaded		3.2.0.wso2v1-m3	1
+org.wso2.appserver.shade.org.opensaml	opensaml-profile-api-shaded		3.2.0.wso2v1-m3	1
+org.wso2.appserver.shade.org.opensaml	opensaml-saml-api-shaded		3.2.0.wso2v1-m3	1
+org.wso2.appserver.shade.org.opensaml	opensaml-saml-impl-shaded		3.2.0.wso2v1-m3	1
+org.wso2.appserver.shade.org.opensaml	opensaml-security-api-shaded		3.2.0.wso2v1-m3	1
+org.wso2.appserver.shade.org.opensaml	opensaml-security-impl-shaded		3.2.0.wso2v1-m3	1
+org.wso2.appserver.shade.org.opensaml	opensaml-soap-api-shaded		3.2.0.wso2v1-m3	1
+org.wso2.appserver.shade.org.opensaml	opensaml-soap-impl-shaded		3.2.0.wso2v1-m3	1
+org.wso2.appserver.shade.org.opensaml	opensaml-storage-api-shaded		3.2.0.wso2v1-m3	1
+org.wso2.appserver.shade.org.opensaml	opensaml-xmlsec-api-shaded		3.2.0.wso2v1-m3	1
+org.wso2.appserver.shade.org.opensaml	opensaml-xmlsec-impl-shaded		3.2.0.wso2v1-m3	1
+org.wso2.appserver.shade.org.springframework	spring-beans-shaded		4.2.5.wso2v1-m3	1
+org.wso2.appserver.shade.org.springframework	spring-context-shaded		4.2.5.wso2v1-m3	1
+org.wso2.appserver.shade.org.springframework	spring-core-shaded		4.2.5.wso2v1-m3	1
+org.wso2.appserver.shade.org.springframework	spring-web-shaded		4.2.5.wso2v1-m3	1
+org.wso2.appserver.shade.org.wso2.carbon.analytics-common	org.wso2.carbon.databridge.agent-shaded		5.0.8.wso2v1-m3	1
+org.wso2.appserver.shade.org.wso2.carbon.analytics-common	org.wso2.carbon.databridge.commons-shaded		5.0.8.wso2v1-m3	1
+org.wso2.appserver.shade.slf4j	slf4j-shaded		1.7.21.wso2v1-m3	1
+org.wso2.carbon.identity.developer	org.wso2.carbon.identity.developer.language-server	jar-with-dependencies	0.6.2	1
+org.zapodot	hystrix-dropwizard-bundle		1.0.2	1
+pl.touk.nussknacker	nussknacker-engine-standalone_2.11		0.0.6	1
+se.kth.infosys.ug	standalone-ugclient		1.0.5	1
+tech.b180.cordaptor	glassfish-javax-json-shaded		1.1	1
+tech.tablesaw	tablesaw-arrow	shaded	0.44.4	1
+uk.co.real-logic	artio-ilink3-codecs	all	0.168	1
+uk.co.real-logic	artio-ilink3-impl	all	0.168	1
+uk.gov.gchq.gaffer	tinkerpop	jar-with-dependencies	2.3.2	1

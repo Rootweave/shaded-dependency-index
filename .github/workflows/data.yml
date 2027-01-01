@@ -1,6 +1,7 @@
 name: data
 
-# Daily: scans the newest releases of the seed artifacts (data/seeds.tsv) that the index does not have yet, with
+# Daily: scans the newest releases of the seed artifacts (data/seeds.tsv) that the index does not have yet, and the
+# latest release of the next discovered candidates (data/candidates.tsv; those that embed libraries become seeds), with
 # shaded-jar-audit checked out at a pinned commit; refreshes the advisories of every record from OSV; checks the index
 # and writes the packaged copy (src/shaded_dependency_index/data/index.jsonl.gz); commits both when they changed.
 # Two jobs: "build" parses untrusted jars from Maven Central with a read-only token; "commit" only writes the
@@ -48,8 +49,14 @@ jobs:
         run: |
           mkdir -p ../work
           python3 -I scripts/select_targets.py data/seeds.tsv ../work/targets.tsv --latest 3 --backfill 2 --index data/index.jsonl || echo "::warning::some seeds could not be read"
+          # Discovery: the latest release of the next 60 candidates (data/candidates.tsv, most-depended-upon first) that
+          # have no indexed version yet - after the seeds' targets, within the same budget.
+          python3 -I scripts/promote_seeds.py targets data/candidates.tsv ../work/candidate-targets.tsv --top 60 --index data/index.jsonl
+          cat ../work/candidate-targets.tsv >> ../work/targets.tsv
           python3 -I scripts/build_index.py ../work/targets.tsv data/index.jsonl --jars ../work/jars --jobs 3 --budget-minutes 150 --tool "shaded-jar-audit@$(git -C ../shaded-jar-audit rev-parse --short=12 HEAD)" --sja "uv run --project ../shaded-jar-audit shaded-jar-audit" || echo "::warning::some artifacts could not be scanned"
           python3 -I scripts/refresh_advisories.py data/index.jsonl
+          # Candidates whose scanned release embeds libraries become seeds (then followed release by release).
+          python3 -I scripts/promote_seeds.py seeds data/index.jsonl data/candidates.tsv data/seeds.tsv
           python3 -I scripts/package_data.py data/index.jsonl src/shaded_dependency_index/data/index.jsonl.gz
           uv run --with pytest==9.2.0 pytest -q
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
@@ -57,6 +64,7 @@ jobs:
           name: data
           path: |
             shaded-dependency-index/data/index.jsonl
+            shaded-dependency-index/data/seeds.tsv
             shaded-dependency-index/src/shaded_dependency_index/data/index.jsonl.gz
           if-no-files-found: error
 
@@ -78,12 +86,15 @@ jobs:
       - name: Check the index again and commit it if it changed
         run: |
           cp work/data/data/index.jsonl data/index.jsonl
+          # Seeds may only grow by lines of group, artifact and an optional classifier (or comments).
+          python3 -I -c "import re,sys; [sys.exit('bad seed line: ' + l) for l in open('work/data/data/seeds.tsv') if l.strip() and not l.startswith('#') and not re.fullmatch(r'[A-Za-z0-9_.-]+\t[A-Za-z0-9_.-]+(\t[A-Za-z0-9_.-]+)?\n?', l)]"
+          cp work/data/data/seeds.tsv data/seeds.tsv
           python3 -I scripts/package_data.py data/index.jsonl src/shaded_dependency_index/data/index.jsonl.gz
           cmp src/shaded_dependency_index/data/index.jsonl.gz work/data/src/shaded_dependency_index/data/index.jsonl.gz
           rm -rf work
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/index.jsonl src/shaded_dependency_index/data/index.jsonl.gz
+          git add data/index.jsonl data/seeds.tsv src/shaded_dependency_index/data/index.jsonl.gz
           if git diff --cached --quiet; then echo "data unchanged"; exit 0; fi
           git commit -m "Data: $(date -u +%Y-%m-%d)"
           # Pushes to main during the build: rebase on them (data/ is written only by this workflow).

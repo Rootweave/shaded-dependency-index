@@ -65,8 +65,9 @@ the component that embeds it.
 
 The index so far: the latest 3 releases of 52 seed artifacts (68 seeds now; `data/seeds.tsv`),
 scanned with shaded-jar-audit 0.2.1 (50 libraries, relocated or not); the
-daily workflow adds new releases and 2 older ones per artifact and run, and
-refreshes the advisories.
+daily workflow adds new releases and 2 older ones per artifact and run,
+scans 60 more of 1,193 discovered fat-jar candidates per run (those that
+embed libraries become seeds), and refreshes the advisories.
 
 Measured on that index (2027-01-01, `scripts/measure_coverage.py`,
 `scripts/measure_precision.py`):
