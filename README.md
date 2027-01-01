@@ -68,8 +68,21 @@ refreshes the advisories.
 Measured on that index (2027-01-01, `scripts/measure_coverage.py`,
 `scripts/measure_precision.py`):
 
-- MEASURE_COVERAGE
-- MEASURE_PRECISION
+- Of 154 indexed artifact versions (52 artifacts), 136 embed at least one
+  known library and 92 embed libraries with OSV advisories - 2,322
+  advisory findings in all. None of those 92 artifact versions has an
+  advisory of its own in OSV, so a scanner that looks up the SBOM's
+  coordinates reports none of them.
+- 24 of the indexed artifact versions publish a CycloneDX SBOM on Maven
+  Central. Of the embedded libraries the index identified in them that
+  their SBOM lists, 350 of 387 single copies have the SBOM's version
+  (90.4%), and for 78 libraries with several copies the SBOM's version is
+  among them. The 37 that differ: 35 are copies under
+  `org/apache/hbase/thirdparty/` (from HBase's shaded third-party
+  artifacts; the SBOM lists Hadoop's versions of those libraries, which
+  these jars do not ship) and 2 are Jetty versions that avro-tools' own
+  `pom.properties` names. 85 identified libraries are not in the SBOMs at
+  all (copies inside other dependencies).
 
 Design: [docs/design.md](docs/design.md). Why, who needs it, and what exists today: [docs/why.md](docs/why.md).
 
