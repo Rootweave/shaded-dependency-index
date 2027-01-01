@@ -43,3 +43,12 @@ as Avatica's Jackson inside hive-exec) are counted separately, not as errors.
 - Only seed artifacts are indexed; an artifact that is not in the index gets no answer (the CLI says how many
   components were found in the index).
 - Jars over 400 MB are not downloaded (software.amazon.awssdk:bundle).
+
+## Security of the data workflow
+
+- The build job parses untrusted jars with a read-only token and no stored credentials; the commit job checks every
+  record against strict patterns (`scripts/package_data.py`), checks seed lines, compares the packaged copy, and only
+  then commits. Both jobs run for `main` only.
+- Accepted risk: the cache of release jars (`~/.cache/shaded-jar-audit`, actions/cache) is written by the job that
+  parses untrusted jars. A code-execution bug in the jar parsing could poison it for later runs; shaded-jar-audit
+  checks cached jars only for being zip files. The parsing is Python's zipfile and a bounds-checked class-file reader.
