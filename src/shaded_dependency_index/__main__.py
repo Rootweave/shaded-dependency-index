@@ -9,6 +9,8 @@ output, or a list of purls / group:artifact:version lines ("-" reads standard in
   --cyclonedx OUT write the CycloneDX SBOM given as FILE with the embedded libraries added (nested components with
                   purls, and their advisories as vulnerabilities)
   --index PATH    use another index file (index.jsonl[.gz])
+  --latest-index  download the index as last rebuilt (daily) from the project's repository instead of the snapshot
+                  shipped with this version (cached in ~/.cache/shaded-dependency-index)
 
 Exit status: 0 no embedded library with advisories, 1 some, 2 a file could not be read or wrong usage."""
 
@@ -20,7 +22,7 @@ from typing import Any
 
 from . import __version__
 from .augment import augment
-from .index import Index
+from .index import Index, fetch_latest
 from .inputs import parse
 
 HELP = __doc__ or ""
@@ -46,7 +48,7 @@ def main(argv: list[str] | None = None) -> int:
             opts[a] = args[i + 1]
             i += 2
             continue
-        if a in ("--json", "--all"):
+        if a in ("--json", "--all", "--latest-index"):
             flags.add(a)
         elif a.startswith("-") and a != "-":
             return _usage(f"unknown option {a}")
@@ -58,8 +60,10 @@ def main(argv: list[str] | None = None) -> int:
     if "--cyclonedx" in opts and len(files) != 1:
         return _usage("--cyclonedx takes exactly one CycloneDX input file")
     try:
+        if "--latest-index" in flags and "--index" not in opts:
+            opts["--index"] = str(fetch_latest())
         index = Index.load(opts.get("--index"))
-    except (OSError, ValueError) as e:
+    except (OSError, ValueError, EOFError) as e:
         print(f"shaded-dependency-index: cannot read the index: {e}", file=sys.stderr)
         return 2
     failed = False

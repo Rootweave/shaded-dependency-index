@@ -115,3 +115,30 @@ def test_cyclonedx_augmentation(tmp_path, capsys):
     assert main(["--index", str(tmp_path / "index.jsonl"), "--cyclonedx", str(out), str(sbom)]) == 1
     assert len(json.loads(out.read_text())["components"][0]["components"]) == 3
     assert "3 embedded components added" in capsys.readouterr().err
+
+
+def test_fetch_latest_checks_the_download(tmp_path, monkeypatch):
+    import gzip
+    import io
+    import urllib.request
+
+    from shaded_dependency_index import index as idx
+
+    class Answer(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    payloads = [gzip.compress((json.dumps(RECORD) + "\n").encode()), gzip.compress(b"{broken\n"), b"not gzip"]
+    monkeypatch.setattr(urllib.request, "urlopen", lambda req, timeout: Answer(payloads.pop(0)))
+    path = idx.fetch_latest(cache=tmp_path)
+    assert len(Index.load(path)) == 1
+    for _ in range(2):
+        try:
+            idx.fetch_latest(cache=tmp_path)
+            raise AssertionError("accepted a bad download")
+        except (ValueError, OSError, EOFError):
+            pass
+    assert len(Index.load(path)) == 1  # the good copy is kept

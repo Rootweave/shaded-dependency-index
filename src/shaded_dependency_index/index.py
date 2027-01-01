@@ -14,6 +14,8 @@ from __future__ import annotations
 
 import gzip
 import json
+import os
+import urllib.request
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
 from importlib import resources
@@ -105,3 +107,28 @@ class Index:
         raw = p.read_bytes()
         text = gzip.decompress(raw).decode("utf-8") if raw[:2] == b"\x1f\x8b" else raw.decode("utf-8")
         return cls(read(text.splitlines()))
+
+
+LATEST_URL = "https://raw.githubusercontent.com/Rootweave/shaded-dependency-index/main/src/shaded_dependency_index/data/index.jsonl.gz"
+MAX_INDEX = 256 * 1024 * 1024
+
+
+def fetch_latest(cache: Path | None = None, url: str = LATEST_URL) -> Path:
+    """Downloads the index the data workflow last committed (it is rebuilt daily; releases ship a snapshot) into the
+    cache (default ~/.cache/shaded-dependency-index) and returns its path. The download must be a gzip file of valid
+    records before it replaces the cached copy."""
+    base = cache if cache is not None else Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "shaded-dependency-index"
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "shaded-dependency-index"}), timeout=120) as r:
+        data = r.read(MAX_INDEX + 1)
+    if len(data) > MAX_INDEX:
+        raise ValueError("the index download is too large")
+    text = gzip.decompress(data).decode("utf-8")
+    lines = [line for line in text.splitlines() if line.strip()]
+    if sum(1 for _ in read(lines)) != len(lines):
+        raise ValueError("the downloaded index has unreadable records")
+    base.mkdir(parents=True, exist_ok=True)
+    target = base / "index.jsonl.gz"
+    tmp = base / f"index.jsonl.gz.{os.getpid()}.tmp"
+    tmp.write_bytes(data)
+    os.replace(tmp, target)
+    return target

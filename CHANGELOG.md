@@ -7,4 +7,5 @@
   to all candidates of a tie; modules of one artifact merged; at least 5 identical classes for a version; libraries
   embedded without relocation via shaded-jar-audit --unrelocated; the artifact itself left out).
 - CLI: CycloneDX/SPDX JSON SBOMs, Gradle lockfiles, `mvn dependency:list` output and coordinate lists in; text/JSON out;
-  `--cyclonedx OUT` adds the embedded libraries as nested components with their advisories.
+  `--cyclonedx OUT` adds the embedded libraries as nested components with their advisories; `--latest-index` uses the
+  index as last rebuilt (checked before use) instead of the shipped snapshot.
