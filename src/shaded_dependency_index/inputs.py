@@ -1,5 +1,5 @@
 """Maven coordinates from what projects already have: CycloneDX JSON SBOMs, SPDX JSON SBOMs, Gradle lockfiles,
-`mvn dependency:list` output, and plain lists of purls or group:artifact:version lines."""
+`mvn dependency:list` / `dependency:tree` output, and plain lists of purls or group:artifact:version lines."""
 
 from __future__ import annotations
 
@@ -109,8 +109,11 @@ def _parse(text: str) -> tuple[str, list[Coordinate]]:
     out = []
     for line in lines:
         s = line.strip()
-        # mvn dependency:list: "[INFO]    g:a:jar:v:compile" (possibly with " -- module ..." after it)
-        s = re.sub(r"^\[INFO\]\s*", "", s).split(" -- ")[0].split()[0] if s else s
+        # mvn dependency:list: "[INFO]    g:a:jar:v:compile" (possibly with " -- module ..." after it);
+        # mvn dependency:tree: "[INFO] |  +- g:a:jar:v:compile" (the tree drawing before the coordinates).
+        s = re.sub(r"^\[INFO\]\s*", "", s)
+        s = re.sub(r"^[|+\\\s-]+", "", s)
+        s = s.split(" -- ")[0].split()[0] if s.strip() else ""
         if not s or s.startswith("#"):
             continue
         c = from_purl(s) if s.startswith("pkg:") else from_gav(s)

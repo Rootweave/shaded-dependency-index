@@ -35,7 +35,7 @@ shaded-dependency-index will be:
 
 ```
 uv run shaded-dependency-index bom.json            # CycloneDX or SPDX JSON, gradle.lockfile,
-                                                   # `mvn dependency:list` output, purls, g:a:v lines
+                                                   # `mvn dependency:list`/`:tree` output, purls, g:a:v lines
 uv run shaded-dependency-index bom.json --cyclonedx bom-with-embedded.json
 ```
 

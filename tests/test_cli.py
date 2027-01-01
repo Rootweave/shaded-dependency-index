@@ -54,6 +54,8 @@ def test_inputs_of_each_kind():
     assert parse(lock) == ("Gradle lockfile", [Coordinate("a", "b", "1")])
     mvn = "[INFO] The following files have been resolved:\n[INFO]    a:b:jar:1:compile -- module b\n[INFO]    a:b:jar:1:compile\n"
     assert parse(mvn) == ("list", [Coordinate("a", "b", "1")])
+    tree = "[INFO] com.example:app:jar:1.0\n[INFO] +- a:b:jar:1:compile\n[INFO] |  \\- c:d:jar:all:2:runtime\n[INFO] \\- e:f:jar:3:test\n"
+    assert parse(tree) == ("list", [Coordinate("com.example", "app", "1.0"), Coordinate("a", "b", "1"), Coordinate("c", "d", "2", "all"), Coordinate("e", "f", "3")])
     assert parse("{not json") == ("unknown", [])
 
 

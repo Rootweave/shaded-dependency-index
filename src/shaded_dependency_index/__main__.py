@@ -2,7 +2,7 @@
 
 The libraries that the Maven artifacts in FILE embed (shaded jars, fat jars, -all jars), from the index shipped with
 this package, and their advisories. FILE: a CycloneDX or SPDX JSON SBOM, a Gradle lockfile, `mvn dependency:list`
-output, or a list of purls / group:artifact:version lines ("-" reads standard input).
+or `mvn dependency:tree` output, or a list of purls / group:artifact:version lines ("-" reads standard input).
 
   --json          machine-readable output
   --all           list every embedded library (default: those with advisories)
