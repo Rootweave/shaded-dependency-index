@@ -45,7 +45,7 @@ jobs:
         working-directory: shaded-dependency-index
         run: |
           mkdir -p ../work
-          python3 -I scripts/select_targets.py data/seeds.tsv ../work/targets.tsv --latest 3 --index data/index.jsonl || echo "::warning::some seeds could not be read"
+          python3 -I scripts/select_targets.py data/seeds.tsv ../work/targets.tsv --latest 3 --backfill 2 --index data/index.jsonl || echo "::warning::some seeds could not be read"
           python3 -I scripts/build_index.py ../work/targets.tsv data/index.jsonl --jars ../work/jars --jobs 4 --budget-minutes 150 --sja "uv run --project ../shaded-jar-audit shaded-jar-audit" || echo "::warning::some artifacts could not be scanned"
           python3 -I scripts/refresh_advisories.py data/index.jsonl
           python3 -I scripts/package_data.py data/index.jsonl src/shaded_dependency_index/data/index.jsonl.gz

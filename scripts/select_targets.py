@@ -1,9 +1,10 @@
 """Target artifact versions for the index: the latest releases of each seed artifact.
 
-Usage: python3 -I scripts/select_targets.py SEEDS.tsv TARGETS.tsv [--latest N] [--index INDEX.jsonl]
+Usage: python3 -I scripts/select_targets.py SEEDS.tsv TARGETS.tsv [--latest N] [--backfill K] [--index INDEX.jsonl]
 
 SEEDS.tsv: group<TAB>artifact[<TAB>classifier] (# comments). For each, maven-metadata.xml's releases (pre-releases left
-out by version token, as shaded-jar-audit does), the latest N (default 3) - minus those already in INDEX.jsonl."""
+out by version token, as shaded-jar-audit does), the latest N (default 3) and up to K older ones (newest first) - minus
+those already in INDEX.jsonl."""
 
 from __future__ import annotations
 
@@ -33,6 +34,7 @@ def main(argv: list[str]) -> int:
         return 2
     seeds, out = argv[0], argv[1]
     latest = int(argv[argv.index("--latest") + 1]) if "--latest" in argv else 3
+    backfill = int(argv[argv.index("--backfill") + 1]) if "--backfill" in argv else 0
     have: set[tuple[str, str, str, str]] = set()
     if "--index" in argv and os.path.exists(argv[argv.index("--index") + 1]):
         for line in open(argv[argv.index("--index") + 1], encoding="utf-8"):
@@ -55,9 +57,11 @@ def main(argv: list[str]) -> int:
             failures += 1
             print(f"FAILED {g}:{a}: {e}", file=sys.stderr)
             continue
-        for v in vs[-latest:]:
-            if (g, a, v, c) not in have:
-                rows.append("\t".join([g, a, v] + ([c] if c else [])))
+        picked = [v for v in vs[-latest:] if (g, a, v, c) not in have]
+        # Older releases, newest first, a few per run: the index grows backwards over the days.
+        older = [v for v in reversed(vs[:-latest] if latest else vs) if (g, a, v, c) not in have][:backfill]
+        for v in picked + older:
+            rows.append("\t".join([g, a, v] + ([c] if c else [])))
     with open(out, "w", encoding="utf-8") as f:
         f.write("".join(r + "\n" for r in rows))
     print(f"{len(rows)} targets, {failures} seeds failed")
