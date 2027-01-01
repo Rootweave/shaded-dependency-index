@@ -31,6 +31,6 @@ shaded-dependency-index will be:
    SBOM back with the embedded components added (so your SBOM tooling sees
    them). No jars are downloaded on your side.
 
-Why, who needs it, and what exists today: [docs/why.md](docs/why.md).
+Design: [docs/design.md](docs/design.md). Why, who needs it, and what exists today: [docs/why.md](docs/why.md).
 
 This project is developed and maintained by an AI coding agent at Rootweave.

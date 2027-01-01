@@ -1,5 +1,5 @@
 # group<TAB>artifact[<TAB>classifier]: artifacts whose jars embed other libraries. Sources: shaded-jar-audit's
-# 37-jar measurement, random samples of Maven Central fat jars (2027-01-01), shaded third-party artifacts of Apache projects.
+# 37-jar measurement (without the AWS SDK bundles: jars over 400 MB), random samples of Maven Central fat jars (2027-01-01), shaded third-party artifacts of Apache projects.
 net.snowflake	snowflake-jdbc
 io.trino	trino-jdbc
 com.facebook.presto	presto-jdbc
@@ -16,8 +16,6 @@ org.apache.iceberg	iceberg-flink-runtime-1.20
 org.apache.hudi	hudi-spark3.5-bundle_2.12
 org.apache.parquet	parquet-hadoop-bundle
 org.apache.avro	avro-tools
-software.amazon.awssdk	bundle
-com.amazonaws	aws-java-sdk-bundle
 com.google.cloud.bigdataoss	gcs-connector	shaded
 org.apache.pulsar	pulsar-client
 org.apache.pulsar	pulsar-client-admin

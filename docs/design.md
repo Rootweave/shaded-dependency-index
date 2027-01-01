@@ -1,0 +1,39 @@
+# Design notes
+
+## Pipeline (data workflow, daily)
+
+1. **Targets** (`scripts/select_targets.py`): for each seed artifact (`data/seeds.tsv`: fat jars, shaded jars, `-all`
+   jars, shaded third-party artifacts), its latest 3 releases from `maven-metadata.xml` (pre-releases left out) that the
+   index does not have yet.
+2. **Scan** (`scripts/build_index.py`): the jar from Maven Central (checked against its `.sha1`), scanned by
+   [shaded-jar-audit](https://github.com/Rootweave/shaded-jar-audit) (`--json --unrelocated`, pinned commit) in a job
+   with a read-only token. Each relocated or unrelocated copy of a known library becomes an embedded entry; modules of
+   multi-artifact libraries (Netty, Jetty, gRPC, Bouncy Castle, ...) one by one; modules that resolve to one artifact
+   merged; the artifact itself left out. A 4-hour job has a 150-minute scan budget; what is left waits for the next run.
+3. **Evidence rules**: a version is recorded when shaded-jar-audit claims it (most identical classes, at least half of
+   the copy's classes, more than any other release) or fills it from the library's other modules (marked
+   `version_from`), and at least 5 classes are identical. Ties keep their candidates and no version.
+4. **Advisories** (`scripts/refresh_advisories.py`, every run, for every record): OSV for the version under the
+   artifact name and the name it stands in for (`also_as`: okhttp for okhttp-jvm, netty-codec for the 4.1 compression
+   classes); ties get the advisories common to all candidates; no version and no candidates, none.
+5. **Package** (`scripts/package_data.py`): every record checked; `data/index.jsonl` copied deterministically into
+   `src/shaded_dependency_index/data/index.jsonl.gz`, which the package ships. The commit job checks again and commits.
+
+## Record
+
+See `src/shaded_dependency_index/index.py`.
+
+## Precision
+
+`scripts/measure_precision.py` compares the index with the CycloneDX SBOMs that projects publish next to their jars on
+Maven Central. A jar can hold several copies of one library (its own, and copies inside shaded third-party
+dependencies, which those dependencies' SBOMs list), so single copies are compared one to one, and for several copies
+the SBOM's version must be among theirs. Libraries an SBOM does not list at all (copies inside other dependencies, such
+as Avatica's Jackson inside hive-exec) are counted separately, not as errors.
+
+## Known limits
+
+- Only libraries in shaded-jar-audit's table (24 widely shaded libraries) are found.
+- Only seed artifacts are indexed; an artifact that is not in the index gets no answer (the CLI says how many
+  components were found in the index).
+- Jars over 400 MB are not downloaded (AWS SDK bundles).
