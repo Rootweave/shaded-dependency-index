@@ -175,3 +175,37 @@ def test_output_escapes_control_characters_and_reads_bom(tmp_path, capsys):
     assert main(["--index", str(p), str(deps)]) == 1
     out = capsys.readouterr().out
     assert "\x1b" not in out and "evil\\x1b[2J/" in out
+
+
+def test_second_review_fixes(tmp_path, capsys):
+    idx_path = write_index(tmp_path)
+    idx = Index.load(idx_path)
+    # Re-running on its own output adds nothing and keeps vulnerability ids unique; metadata.component is augmented.
+    doc = {"bomFormat": "CycloneDX", "specVersion": "1.6",
+           "metadata": {"component": {"bom-ref": "m", "purl": "pkg:maven/org.apache.hive/hive-exec@4.0.1"}},
+           "vulnerabilities": [{"id": "GHSA-aaaa", "affects": [{"ref": "elsewhere"}]}]}
+    once, added = augment(doc, idx)
+    assert added == 3 and len(once["metadata"]["component"]["components"]) == 3
+    twice, added2 = augment(once, idx)
+    ids = [v["id"] for v in twice["vulnerabilities"]]
+    assert added2 == 0 and len(ids) == len(set(ids))
+    a = next(v for v in twice["vulnerabilities"] if v["id"] == "GHSA-aaaa")
+    assert a["affects"][0] == {"ref": "elsewhere"} and len(a["affects"]) == 2
+    # CycloneDX 1.2: no component properties.
+    old, _ = augment({"bomFormat": "CycloneDX", "specVersion": "1.2", "components": [{"purl": "pkg:maven/org.apache.hive/hive-exec@4.0.1"}]}, idx)
+    assert all("properties" not in c for c in old["components"][0]["components"])
+    # Inputs: Maven 4 scopes, plugin headers, old Gradle lockfiles.
+    assert parse("[INFO] --- dependency:3.7.0:list (default-cli) @ app ---\n[INFO]    a:b:jar:1:compile-only\n") == ("list", [Coordinate("a", "b", "1")])
+    assert parse("# This is a Gradle generated file for dependency locking.\na:b:1\n") == ("Gradle lockfile", [Coordinate("a", "b", "1")])
+    # A classified index entry is pointed out for an input without classifier (not counted as a finding).
+    rec = json.loads(json.dumps(RECORD))
+    rec["classifier"] = "all"
+    p = tmp_path / "c.jsonl"
+    p.write_text(json.dumps(rec) + "\n")
+    lst = tmp_path / "l.txt"
+    lst.write_text("org.apache.hive:hive-exec:4.0.1\n")
+    assert main(["--index", str(p), str(lst)]) == 0
+    assert "its all jar is and embeds libraries with advisories" in capsys.readouterr().out
+    empty = tmp_path / "e.txt"
+    empty.write_text("")
+    assert main(["--index", str(p), str(empty)]) == 2

@@ -26,6 +26,8 @@ class Coordinate:
         return f"pkg:maven/{urllib.parse.quote(self.group)}/{urllib.parse.quote(self.artifact)}@{urllib.parse.quote(self.version)}{q}"
 
 
+#: Maven 3 and Maven 4 dependency scopes (as the last segment of dependency:list / tree lines).
+SCOPES = ("compile", "runtime", "provided", "test", "system", "import", "compile-only", "test-only", "test-runtime", "none")
 _NAME = re.compile(r"[A-Za-z0-9_.\-]+")
 _VERSION = re.compile(r"[A-Za-z0-9_.\-+]+")
 
@@ -67,7 +69,7 @@ def from_gav(text: str) -> Coordinate | None:
     elif len(parts) == 5:
         # g:a:type:version:scope (dependency:list) or g:a:type:classifier:version
         g, a, t = parts[0], parts[1], parts[2]
-        if parts[4] in ("compile", "runtime", "provided", "test", "system", "import"):
+        if parts[4] in SCOPES:
             v, c = parts[3], ""
         else:
             c, v = parts[3], parts[4]
@@ -104,7 +106,8 @@ def _parse(text: str) -> tuple[str, list[Coordinate]]:
     lines = text.splitlines()
     if any(line.startswith("# This is a Gradle generated file") for line in lines[:3]):
         # group:artifact:version=configuration,...
-        parsed = [from_gav(line.split("=", 1)[0]) for line in lines if "=" in line and not line.startswith(("#", "empty="))]
+        # Gradle 6+: g:a:v=configurations; Gradle 4.8-5 (one file per configuration): g:a:v
+        parsed = [from_gav(line.split("=", 1)[0]) for line in lines if line.strip() and not line.startswith(("#", "empty="))]
         return "Gradle lockfile", [c for c in parsed if c]
     out = []
     for line in lines:
@@ -112,7 +115,9 @@ def _parse(text: str) -> tuple[str, list[Coordinate]]:
         # mvn dependency:list: "[INFO]    g:a:jar:v:compile" (possibly with " -- module ..." after it);
         # mvn dependency:tree: "[INFO] |  +- g:a:jar:v:compile" (the tree drawing before the coordinates).
         s = re.sub(r"^\[INFO\]\s*", "", s)
-        s = re.sub(r"^[|+\\\s-]+", "", s)
+        if s.startswith("---"):  # a plugin header: "--- dependency:3.7.0:list (default-cli) @ app ---"
+            continue
+        s = re.sub(r"^(?:[|+\\]-? ?|\s|-)+(?=\S)", "", s)
         s = s.split(" -- ")[0].split()[0] if s.strip() else ""
         if not s or s.startswith("#"):
             continue

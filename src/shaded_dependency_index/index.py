@@ -17,6 +17,7 @@ import io
 import json
 import os
 import urllib.request
+import zlib
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
 from importlib import resources
@@ -94,6 +95,11 @@ class Index:
         """The entry of exactly this artifact version (and classifier)."""
         return self._by.get(c)
 
+    def classifier_variants(self, c: Coordinate) -> list[Entry]:
+        """Entries of the same group:artifact:version with another classifier (SBOMs from Syft and Gradle lockfiles
+        drop classifiers, so a dependency on the "all" jar may arrive without one)."""
+        return [e for k, e in self._by.items() if (k.group, k.artifact, k.version) == (c.group, c.artifact, c.version) and k.classifier != c.classifier]
+
     def knows_artifact(self, c: Coordinate) -> bool:
         """Other versions of this artifact are indexed (this version may not be yet)."""
         return (c.group, c.artifact, c.classifier) in self._versions
@@ -117,8 +123,11 @@ MAX_INDEX_TEXT = 2 * 1024 * 1024 * 1024
 
 def _gunzip(data: bytes) -> str:
     """Decompressed text, at most MAX_INDEX_TEXT bytes (a small download must not expand without bound)."""
-    with gzip.GzipFile(fileobj=io.BytesIO(data)) as g:
-        text = g.read(MAX_INDEX_TEXT + 1)
+    try:
+        with gzip.GzipFile(fileobj=io.BytesIO(data)) as g:
+            text = g.read(MAX_INDEX_TEXT + 1)
+    except zlib.error as e:  # a corrupt deflate stream: not an OSError
+        raise ValueError(f"corrupt gzip data: {e}") from e
     if len(text) > MAX_INDEX_TEXT:
         raise ValueError("the index expands beyond 2 GB")
     return text.decode("utf-8")
@@ -134,7 +143,7 @@ def cached_latest(cache: Path | None = None) -> Path | None:
     return p if p.is_file() else None
 
 
-def fetch_latest(cache: Path | None = None, url: str = LATEST_URL) -> Path:
+def fetch_latest(cache: Path | None = None, url: str = LATEST_URL, minimum: int = 1) -> Path:
     """Downloads the index the data workflow last committed (it is rebuilt daily; releases ship a snapshot) into the
     cache (default ~/.cache/shaded-dependency-index) and returns its path. The download must be a gzip file of valid
     records before it replaces the cached copy."""
@@ -147,6 +156,9 @@ def fetch_latest(cache: Path | None = None, url: str = LATEST_URL) -> Path:
     lines = [line for line in text.splitlines() if line.strip()]
     if sum(1 for _ in read(lines)) != len(lines):
         raise ValueError("the downloaded index has unreadable records")
+    # A download far smaller than the snapshot this version ships is not the index as rebuilt.
+    if len(lines) < minimum:
+        raise ValueError(f"the downloaded index has {len(lines)} records, fewer than expected")
     base.mkdir(parents=True, exist_ok=True)
     target = base / "index.jsonl.gz"
     tmp = base / f"index.jsonl.gz.{os.getpid()}.tmp"

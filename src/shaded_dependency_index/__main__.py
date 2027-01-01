@@ -69,7 +69,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if "--latest-index" in flags and "--index" not in opts:
             try:
-                opts["--index"] = str(fetch_latest())
+                opts["--index"] = str(fetch_latest(minimum=max(1, len(Index.load()) // 2)))
             except (OSError, ValueError, EOFError) as e:
                 cached = cached_latest()
                 if cached is None:
@@ -98,15 +98,20 @@ def main(argv: list[str] | None = None) -> int:
             continue
         texts[f] = text
         kind, coords = parse(text)
-        if kind == "unknown" or (kind == "list" and not coords and text.strip()):
-            print(f"shaded-dependency-index: {f}: not a recognized SBOM, lockfile or coordinate list", file=sys.stderr)
+        if kind == "unknown" or (kind == "list" and not coords):
+            print(f"shaded-dependency-index: {f}: not a recognized SBOM, lockfile or coordinate list" + ("" if text.strip() else " (empty)"), file=sys.stderr)
             failed = True
             continue
+        if not coords:
+            print(f"shaded-dependency-index: {f}: no Maven components found in this {kind}", file=sys.stderr)
         for c in coords:
             entry = index.get(c)
             report.append({"file": f, "input": kind, "coordinate": str(c), "purl": c.purl,
                            "indexed": entry is not None,
                            "other_versions_indexed": entry is None and index.knows_artifact(c),
+                           "classifier_variants_indexed": [] if entry is not None else sorted(
+                               v.coordinate.classifier or "(none)" for v in index.classifier_variants(c)
+                               if any(e.advisories for e in v.embedded)),
                            "embedded": [] if entry is None else [
                                {"library": emb.name, "version": emb.version, "candidates": list(emb.candidates),
                                 "relocated_under": emb.relocated_under, "classes": emb.classes, "identical": emb.identical,
@@ -151,6 +156,9 @@ def main(argv: list[str] | None = None) -> int:
         total = len(report)
         indexed = sum(1 for r in report if r["indexed"])
         pending = sum(1 for r in report if r["other_versions_indexed"])
+        variants = [r for r in report if r["classifier_variants_indexed"]]
+        for r in variants:
+            print(_safe(f"{r['coordinate']}: not in the index without a classifier, but its {', '.join(r['classifier_variants_indexed'])} jar is and embeds libraries with advisories (if you use that jar, give it as group:artifact:jar:CLASSIFIER:version or a purl with ?classifier=)"))
         print(f"{total} Maven components; {indexed} in the index ({len(index)} artifact versions); {len(with_adv)} embed libraries with advisories."
               + (f" {pending} more are versions of indexed artifacts that are not indexed yet." if pending else ""))
     if failed:
