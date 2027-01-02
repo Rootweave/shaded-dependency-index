@@ -143,3 +143,59 @@ ai.platon.pulsar	pulsar-ql-common	shaded
 com.alibaba.fluss	fluss-shaded-jackson
 com.alibaba.fluss	fluss-shaded-netty
 com.twilio.sdk	twilio	jar-with-dependencies
+# Discovered 2027-01-02 (scripts/discover.py; their latest release embeds libraries):
+com.alibaba.ververica	ververica-connector-common	jar-with-dependencies
+com.github.samtools	htsjdk	all
+io.pinecone	pinecone-client	all
+org.apache.iotdb	trigger-api	jar-with-dependencies
+org.kiwiproject	consul-client	shaded
+com.aliyun.odps	odps-sdk-core	shaded
+com.uber.hoodie	hoodie-spark-bundle
+org.apache.gravitino	gravitino-spark-common	all
+org.apache.hudi	hudi-spark-bundle
+org.eclipse.ecsp	cache-enabler	shaded
+com.hortonworks.registries	jersey-shaded
+com.yahoo.vespa	config-application-package	jar-with-dependencies
+io.minio	minio-admin	all
+io.quarkus	quarkus-grpc-protoc-plugin	shaded
+org.alluxio	alluxio-shaded-client
+com.ascentstream.pulsar	kafka-connect-avro-converter-shaded
+com.github.nbbrd.spreadsheet4j	spreadsheet-standalone
+com.github.siom79.japicmp	japicmp	jar-with-dependencies
+com.hurence.logisland	logisland-elasticsearch-shaded
+io.streamnative	kafka-connect-avro-converter-shaded
+org.apache.pulsar	kafka-connect-avro-converter-shaded
+org.apache.tsfile	tsfile	jar-with-dependencies
+org.eclipse.ecsp	nosql-dao	shaded
+com.alibaba.blink	flink-shaded-hadoop3
+com.sparkutils	kogito_shaded
+cz.seznam.euphoria	shaded-guava
+gov.nih.ncats	molwitch-cdk	jar-with-dependencies
+io.openlineage	openlineage-java	all
+io.opentracing.contrib	jaeger-client-bundle
+org.apache.ratis	ratis-proto-shaded
+org.eclipse.jetty.aggregate	jetty-all	uber
+org.finos.legend.engine	legend-engine-xt-relationalStore-spanner-jdbc-shaded
+org.jboss.webbeans	webbeans-osgi-bundle
+org.openksavi.sponge	sponge-core-shaded
+org.opensearch.migrations.snapshots	RfsCommon	all
+org.telegram	telegrambots-meta	jar-with-dependencies
+com.alibaba.blink	flink-shaded-hadoop2
+com.atlan	atlan-java	jar-with-dependencies
+com.scalar-labs	scalardb-analytics-spark-scalardb-shaded
+de.gematik.test	tiger-httpbin	jar-with-dependencies
+org.apache.pinot	pinot-java-client	shaded
+org.apache.pinot	pinot-kafka-base	shaded
+org.apache.tephra	tephra-core-shaded
+org.apache.tomee	tomee-embedded	uber
+ch.leadrian.stubr	stubr-shaded-dependencies
+com.atlan	package-toolkit-runtime	jar-with-dependencies
+com.duosecurity	duo-client	jar-with-dependencies
+com.eed3si9n.remoteapis.shaded	shaded-remoteapis-java
+com.kakao.mango	mango-shaded_2.10
+com.kakao.mango	mango-shaded_2.11
+com.twitter	parquet-hive-bundle
+org.apache.zeppelin	zeppelin-jupyter-interpreter-shaded
+org.eclipse.ecsp	api-common	shaded
+org.foundationdb	fdb-record-layer-core	all
+org.opensearch.migrations.snapshots	SearchSnapshotExtractor	all
