@@ -84,7 +84,15 @@ jobs:
           name: data
           path: work/data
       - name: Check the index again and commit it if it changed
+        env:
+          BUILT_FROM: ${{ github.sha }}
         run: |
+          # The index was built from BUILT_FROM: if main's rules, scripts or data changed since, this index is stale
+          # (it would undo those changes) - the next run builds from the new state.
+          git fetch --quiet origin "$BUILT_FROM"
+          if ! git diff --quiet "$BUILT_FROM" HEAD -- data scripts src/shaded_dependency_index/data; then
+            echo "main's data or scripts changed during the build: not committing this index"; exit 0
+          fi
           cp work/data/data/index.jsonl data/index.jsonl
           # Seeds may only grow by lines of group, artifact and an optional classifier (or comments).
           python3 -I -c "import re,sys; [sys.exit('bad seed line: ' + l) for l in open('work/data/data/seeds.tsv') if l.strip() and not l.startswith('#') and not re.fullmatch(r'[A-Za-z0-9_.-]+\t[A-Za-z0-9_.-]+(\t[A-Za-z0-9_.-]+)?\n?', l)]"
